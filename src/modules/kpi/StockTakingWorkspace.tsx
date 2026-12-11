@@ -19,6 +19,8 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
   const [action, setAction] = useState<StockTakingReviewRecord["action"]>("continue");
   const [attributedPAPs, setAttributedPAPs] = useState("");
   const [reason, setReason] = useState("");
+  const [applicability, setApplicability] = useState<"applicable" | "not-applicable" | "">("");
+  const [applicabilityReason, setApplicabilityReason] = useState("");
   const selected = indicators.find(item => item.id === selectedId);
   const reviews = sip.stockTakingReviews ?? [];
   const filtered = indicators.filter(item =>
@@ -27,11 +29,20 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
   );
   const selectedReviews = reviews.filter(item => item.indicatorId === selectedId);
   const restricted = selected?.scope === "division" || selected?.scope === "regional";
+  const conditional = selected?.scope === "conditional";
+  const effectiveAction = conditional && applicability === "not-applicable" ? "not-applicable" : action;
   function addDecision() {
-    const record: StockTakingReviewRecord = { id: uid(), indicatorId: selectedId, component, action, attributedPAPs: attributedPAPs.trim(), reason: reason.trim() };
-    if (validateStockTakingReview(record).length || restricted) return;
+    const notApplicable = conditional && applicability === "not-applicable";
+    const record: StockTakingReviewRecord = {
+      id: uid(), indicatorId: selectedId, component,
+      action: notApplicable ? "not-applicable" : action,
+      attributedPAPs: notApplicable ? "" : attributedPAPs.trim(),
+      reason: notApplicable ? applicabilityReason.trim() : reason.trim(),
+      ...(conditional ? { applicability, applicabilityReason: applicabilityReason.trim() } : {})
+    };
+    if (validateStockTakingReview(record, Boolean(conditional)).length || restricted) return;
     onChange({ ...sip, stockTakingReviews: [...reviews, record] });
-    setAttributedPAPs(""); setReason("");
+    setAttributedPAPs(""); setReason(""); setApplicability(""); setApplicabilityReason("");
   }
   function removeDecision(id: string) {
     onChange({ ...sip, stockTakingReviews: reviews.filter(item => item.id !== id) });
@@ -49,7 +60,7 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
     <div className="improvement-layout">
       <aside className="improvement-list">
         <strong>QBEDP indicators</strong>
-        {filtered.map(item=><button type="button" key={item.id} className={selectedId===item.id?"active":""} onClick={()=>{setSelectedId(item.id);setComponent("");}}>
+        {filtered.map(item=><button type="button" key={item.id} className={selectedId===item.id?"active":""} onClick={()=>{setSelectedId(item.id);setComponent("");setApplicability("");setApplicabilityReason("");setReason("");setAttributedPAPs("");}}>
           <span>{item.no}. {item.title}</span><small>{getStockTakingOutcomeTitle(item.outcome)} · {reviews.filter(r=>r.indicatorId===item.id).length} decisions</small>
         </button>)}
       </aside>
@@ -61,15 +72,26 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
             {selected.components && <label>Sub-indicator / school level<select value={component} onChange={e=>setComponent(e.target.value)}>
               <option value="">Whole indicator</option>{selected.components.map(item=><option key={item} value={item}>{item}</option>)}
             </select></label>}
-            <div className="challenge-subsection"><h4>Decision</h4>
+            {conditional && <div className="challenge-subsection"><h4>School-level applicability</h4>
+              <label>Does this indicator apply to this school?<select value={applicability} onChange={e=>{setApplicability(e.target.value as "applicable" | "not-applicable" | "");setReason("");setAttributedPAPs("");}}>
+                <option value="">Select applicability</option><option value="applicable">Applicable to this school</option><option value="not-applicable">Not applicable to this school</option>
+              </select></label>
+              {applicability && <label>Applicability justification<textarea value={applicabilityReason} onChange={e=>setApplicabilityReason(e.target.value)} placeholder="Explain the school's grade offerings, program availability, or other basis."/></label>}
+            </div>}
+            {conditional && !applicability && <p className="field-warning">This is a conditional measure. Record and justify school-level applicability before making a stock-taking decision.</p>}
+            {conditional && applicability === "not-applicable" ? <div className="challenge-subsection">
+              <p className="muted small">This indicator will be retained in the record as Not Applicable and excluded from school-level Stop / Continue / Modify decisions.</p>
+              <button type="button" disabled={validateStockTakingReview({indicatorId:selectedId,action:effectiveAction,reason:applicabilityReason,applicability,applicabilityReason},true).length>0} onClick={addDecision}>Record as not applicable</button>
+            </div> : (!conditional || applicability === "applicable") && <div className="challenge-subsection"><h4>Decision</h4>
               <div className="finance-tabs">{actions.map(item=><button type="button" key={item.id} className={action===item.id?"active":""} onClick={()=>setAction(item.id)}>{item.label}</button>)}</div>
               <label>Interventions / attributed PAPs<textarea value={attributedPAPs} onChange={e=>setAttributedPAPs(e.target.value)} placeholder="List the existing or proposed intervention / attributed PAPs."/></label>
               <label>Reason / justification / modification<textarea value={reason} onChange={e=>setReason(e.target.value)} placeholder="Why should this be stopped, continued, or modified? Record the planning team's basis."/></label>
-              <button type="button" disabled={validateStockTakingReview({indicatorId:selectedId,action,reason}).length>0} onClick={addDecision}>Add decision</button>
-            </div>
+              <button type="button" disabled={validateStockTakingReview({indicatorId:selectedId,action,reason,applicability:conditional?applicability:undefined,applicabilityReason:conditional?applicabilityReason:undefined},Boolean(conditional)).length>0} onClick={addDecision}>Add decision</button>
+            </div>}
           </>}
           <div className="challenge-subsection"><h4>Recorded decisions</h4>
-            {selectedReviews.map(item=><article className="cause-card" key={item.id}><div><strong>{item.action.toUpperCase()} {item.component ? "· "+item.component : ""}</strong>
+            {selectedReviews.map(item=><article className="cause-card" key={item.id}><div><strong>{item.action === "not-applicable" ? "NOT APPLICABLE" : item.action.toUpperCase()} {item.component ? "· "+item.component : ""}</strong>
+              {item.applicabilityReason && <p><strong>Applicability:</strong> {item.applicabilityReason}</p>}
               {item.attributedPAPs && <p><strong>Interventions / attributed PAPs:</strong> {item.attributedPAPs}</p>}
               <p>{item.reason}</p></div><button type="button" className="text-button" onClick={()=>removeDecision(item.id)}>Remove</button></article>)}
             {selectedReviews.length===0 && <p className="muted small">No decisions recorded for this indicator yet.</p>}
