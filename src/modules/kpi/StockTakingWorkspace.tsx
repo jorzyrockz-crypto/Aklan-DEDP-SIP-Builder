@@ -19,7 +19,7 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
   const [action, setAction] = useState<StockTakingReviewRecord["action"]>("continue");
   const [attributedPAPs, setAttributedPAPs] = useState("");
   const [reason, setReason] = useState("");
-  const [applicability, setApplicability] = useState<"applicable" | "not-applicable" | "">("");
+  const [applicability, setApplicability] = useState<"applicable" | "not-applicable" | undefined>(undefined);
   const [applicabilityReason, setApplicabilityReason] = useState("");
   const selected = indicators.find(item => item.id === selectedId);
   const reviews = sip.stockTakingReviews ?? [];
@@ -38,11 +38,11 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
       action: notApplicable ? "not-applicable" : action,
       attributedPAPs: notApplicable ? "" : attributedPAPs.trim(),
       reason: notApplicable ? applicabilityReason.trim() : reason.trim(),
-      ...(conditional ? { applicability, applicabilityReason: applicabilityReason.trim() } : {})
+      ...(conditional && applicability ? { applicability, applicabilityReason: applicabilityReason.trim() } : {})
     };
     if (validateStockTakingReview(record, Boolean(conditional)).length || restricted) return;
     onChange({ ...sip, stockTakingReviews: [...reviews, record] });
-    setAttributedPAPs(""); setReason(""); setApplicability(""); setApplicabilityReason("");
+    setAttributedPAPs(""); setReason(""); setApplicability(undefined); setApplicabilityReason("");
   }
   function removeDecision(id: string) {
     onChange({ ...sip, stockTakingReviews: reviews.filter(item => item.id !== id) });
@@ -73,7 +73,7 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
               <option value="">Whole indicator</option>{selected.components.map(item=><option key={item} value={item}>{item}</option>)}
             </select></label>}
             {conditional && <div className="challenge-subsection"><h4>School-level applicability</h4>
-              <label>Does this indicator apply to this school?<select value={applicability} onChange={e=>{setApplicability(e.target.value as "applicable" | "not-applicable" | "");setReason("");setAttributedPAPs("");}}>
+              <label>Does this indicator apply to this school?<select value={applicability ?? ""} onChange={e=>{setApplicability(e.target.value ? e.target.value as "applicable" | "not-applicable" : undefined);setReason("");setAttributedPAPs("");}}>
                 <option value="">Select applicability</option><option value="applicable">Applicable to this school</option><option value="not-applicable">Not applicable to this school</option>
               </select></label>
               {applicability && <label>Applicability justification<textarea value={applicabilityReason} onChange={e=>setApplicabilityReason(e.target.value)} placeholder="Explain the school's grade offerings, program availability, or other basis."/></label>}
