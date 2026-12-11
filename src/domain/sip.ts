@@ -69,6 +69,7 @@ export interface SchoolSIP {
 export interface ImprovementChallenge {
   id: string;
   indicatorId: string;
+  sourceSwotEntryId?: string;
   title: string;
   baseline: DataValue;
   target: DataValue;
