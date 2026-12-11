@@ -15,16 +15,18 @@ export function KPIWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (nex
   function addIndicator(id: string) {
     const existing = sip.targets[id];
     if (existing && existing.source !== "NA") return;
+    const targetCount = Math.max(1, sip.school.planningEndYear - sip.school.planningStartYear + 1);
+    const annualTargets = Array.from({ length: targetCount }, (_, index) => existing?.targets[index] ?? emptyValue());
     const target: TargetRecord = existing
-      ? { ...existing, source: "SIP", naReason: undefined }
-      : { indicatorId: id, source: "SIP", baseline: emptyValue(), targets: [emptyValue(), emptyValue(), emptyValue()], remarks: "" };
+      ? { ...existing, source: "SIP", targets: annualTargets, naReason: undefined }
+      : { indicatorId: id, source: "SIP", baseline: emptyValue(), targets: annualTargets, remarks: "" };
     onChange({ ...sip, targets: { ...sip.targets, [id]: target } });
   }
   function setNotApplicable(id: string) {
     const existing = sip.targets[id];
     const target: TargetRecord = existing
       ? { ...existing, source: "NA", naReason: existing.naReason ?? "" }
-      : { indicatorId: id, source: "NA", baseline: emptyValue(), targets: [emptyValue(), emptyValue(), emptyValue()], remarks: "", naReason: "" };
+      : { indicatorId: id, source: "NA", baseline: emptyValue(), targets: Array.from({ length: Math.max(1, sip.school.planningEndYear - sip.school.planningStartYear + 1) }, emptyValue), remarks: "", naReason: "" };
     onChange({ ...sip, targets: { ...sip.targets, [id]: target } });
   }
   return <section className="panel kpi-workspace">
