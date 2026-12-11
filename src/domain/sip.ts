@@ -57,6 +57,9 @@ export interface SIPNarrativeField { text: string; evidence: string; status: "dr
 export interface SIPPlanningTeamMember { name: string; role: string; sector: string; }
 export interface SIPMonitoringItem { id: string; indicatorId: string; measure: string; reviewSchedule: string; responsiblePerson: string; evidenceSource: string; adjustmentTrigger: string; }
 export interface SIPMonitoringReview { id: string; monitoringItemId: string; reviewDate: string; actual: string; status: "not-started" | "on-track" | "needs-adjustment" | "completed"; analysis: string; correctiveAction: string; evidence: string; }
+export function getActiveMonitoringItemId(items: SIPMonitoringItem[], selectedId: string): string {
+  return items.some(item => item.id === selectedId) ? selectedId : items[0]?.id ?? "";
+}
 export interface SIPRiskItem { id: string; risk: string; likelihood: string; impact: string; mitigation: string; contingency: string; owner: string; reviewTrigger: string; evidence: string; }
 export interface SIPCrossSWOTItem { id: string; quadrant: "SO" | "ST" | "WO" | "WT"; linkedEntryIds: string[]; strategy: string; evidence: string; }
 export interface SIPNarrative {
