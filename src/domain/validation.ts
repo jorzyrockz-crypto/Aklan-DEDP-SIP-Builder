@@ -35,7 +35,8 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
   }
   const ppaIds = new Set(sip.planningPPAs.map(p => p.id));
   const challengeIds = new Set(sip.challenges.map(challenge => challenge.id));
-  const swotIds = new Set((sip.swotEntries ?? []).map(entry => entry.id));
+  const allSwotEntries = [...(sip.swotEntries ?? []), ...(sip.organizationalSwotEntries ?? [])];
+  const swotIds = new Set(allSwotEntries.map(entry => entry.id));
   for (const [id, target] of Object.entries(sip.targets)) {
     if (target.indicatorId !== id) out.push({ severity: "error", path: "targets." + id + ".indicatorId", message: "Target record key and indicator ID must match." });
     if (target.source !== "NEW" && !findIndicator(sip.school.schoolLevel, target.indicatorId)) {
@@ -80,7 +81,7 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
   const ids = sip.financialPlan.aipActivities.map(a => a.id);
   if (new Set(ids).size !== ids.length) out.push({ severity: "error", path: "financialPlan.aipActivities", message: "Duplicate AIP activity IDs are not allowed." });
   if (sip.narrative) {
-    const swotById = new Map((sip.swotEntries ?? []).map(entry => [entry.id, entry]));
+    const swotById = new Map(allSwotEntries.map(entry => [entry.id, entry]));
     const quadrantCategories = {
       SO: ["strength", "opportunity"], ST: ["strength", "threat"],
       WO: ["weakness", "opportunity"], WT: ["weakness", "threat"]
