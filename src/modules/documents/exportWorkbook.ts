@@ -5,71 +5,109 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "Aklan DEDP SIP Builder";
   workbook.created = new Date(model.generatedAt);
+  workbook.subject = "School Improvement Plan, PPA, Financial Plan and Annual Implementation Plan";
+  const ppa = workbook.addWorksheet("PPA Directory");
+  ppa.columns = [
+    { header: "PPA Code", key: "code", width: 18 }, { header: "Program / Project", key: "name", width: 34 },
+    { header: "Acronym", key: "acronym", width: 16 }, { header: "QBEDP Outcome", key: "outcome", width: 16 },
+    { header: "Lead Person", key: "leadPerson", width: 24 }, { header: "Beneficiaries", key: "beneficiaries", width: 28 },
+    { header: "Description", key: "description", width: 42 }, { header: "Start Date", key: "startDate", width: 15 },
+    { header: "End Date", key: "endDate", width: 15 }, { header: "Linked Indicator IDs", key: "linkedIndicators", width: 28 },
+    { header: "Linked Challenge IDs", key: "linkedChallenges", width: 28 },
+    { header: "Expected Outputs (description | measure | target | verification)", key: "outputs", width: 60 },
+    { header: "Status", key: "status", width: 16 }
+  ];
+  model.ppaRows.forEach(r => ppa.addRow(r));
+  styleSheet(ppa);
   const financial = workbook.addWorksheet("Financial Plan");
   const fy = model.fiscalYears;
   financial.columns = [
-    { header: "Outcome", key: "outcome", width: 12 },
+    { header: "QBEDP Outcome", key: "outcome", width: 16 },
     { header: "QBEDP Indicator ID", key: "indicatorId", width: 20 },
-    { header: "QBEDP Indicator", key: "indicatorTitle", width: 36 },
-    { header: "PPA / Strategy", key: "ppaName", width: 32 },
-    { header: "Objective", key: "objective", width: 32 },
-    { header: "Expected Output", key: "expectedOutput", width: 32 },
-    { header: "Performance Indicator", key: "performanceIndicator", width: 28 },
-    ...fy.map(y => ({ header: `${y} Physical Target`, key: `physical_${y}`, width: 18 })),
-    ...fy.map(y => ({ header: `${y} Approved Budget (PHP)`, key: `budget_${y}`, width: 22 }))
+    { header: "QBEDP Indicator", key: "indicatorTitle", width: 38 },
+    { header: "PPA Code", key: "ppaCode", width: 18 },
+    { header: "PPA / Strategy", key: "ppaName", width: 34 },
+    { header: "Objective", key: "objective", width: 34 },
+    { header: "Expected Output", key: "expectedOutput", width: 34 },
+    { header: "Performance Indicator", key: "performanceIndicator", width: 30 },
+    ...fy.map(y => ({ header: `${y} Physical Target`, key: `physical_${y}`, width: 19 })),
+    ...fy.map(y => ({ header: `${y} Approved Budget (PHP)`, key: `budget_${y}`, width: 23 }))
   ];
   for (const r of model.financialRows) {
     const item: Record<string, string | number | null> = {
       outcome: r.outcome || "Not mapped", indicatorId: r.indicatorId, indicatorTitle: r.indicatorTitle,
-      ppaName: r.ppaName, objective: r.objective, expectedOutput: r.expectedOutput,
-      performanceIndicator: r.performanceIndicator
+      ppaCode: r.ppaCode, ppaName: r.ppaName, objective: r.objective,
+      expectedOutput: r.expectedOutput, performanceIndicator: r.performanceIndicator
     };
     for (const y of fy) {
       item[`physical_${y}`] = r.physicalTargets[y];
-      item[`budget_${y}`] = r.approvedCentavos[y] === null ? null : (r.approvedCentavos[y] ?? 0) / 100;
+      item[`budget_${y}`] = toPHP(r.approvedCentavos[y]);
     }
     financial.addRow(item);
   }
-  styleHeader(financial);
-  financial.views = [{ state: "frozen", ySplit: 1 }];
-  financial.autoFilter = { from: "A1", to: financial.getRow(1).getCell(financial.columnCount).address };
+  styleSheet(financial);
   const aip = workbook.addWorksheet("AIP");
   aip.columns = [
-    { header: "Year", key: "fiscalYear", width: 12 }, { header: "Program / Project", key: "project", width: 30 },
-    { header: "Output", key: "output", width: 28 }, { header: "Activity", key: "activity", width: 34 },
+    { header: "Fiscal Year", key: "fiscalYear", width: 14 }, { header: "Program / Project", key: "project", width: 32 },
+    { header: "Output", key: "output", width: 30 }, { header: "Activity", key: "activity", width: 36 },
     { header: "Physical Target", key: "physicalTarget", width: 22 }, { header: "MOOE (PHP)", key: "mooe", width: 18 },
     { header: "SEF (PHP)", key: "sef", width: 18 }, { header: "Others (PHP)", key: "others", width: 18 },
-    { header: "Total (PHP)", key: "total", width: 18 }, { header: "Linked PPA", key: "linkedPPA", width: 20 },
-    { header: "Responsible Person", key: "responsiblePerson", width: 24 }, { header: "Means of Verification", key: "meansOfVerification", width: 28 }
+    { header: "Total Approved (PHP)", key: "total", width: 22 }, { header: "Linked PPA Code", key: "linkedPPA", width: 20 },
+    { header: "Responsible Person", key: "responsiblePerson", width: 25 },
+    { header: "Means of Verification", key: "meansOfVerification", width: 32 }, { header: "Remarks", key: "remarks", width: 32 }
   ];
-  for (const r of model.aipRows) aip.addRow({
+  model.aipRows.forEach(r => aip.addRow({
     fiscalYear: r.fiscalYear, project: r.project, output: r.output, activity: r.activity,
     physicalTarget: r.physicalTarget, mooe: toPHP(r.mooeCentavos), sef: toPHP(r.sefCentavos),
     others: toPHP(r.othersCentavos), total: toPHP(r.totalCentavos), linkedPPA: r.linkedPPA,
-    responsiblePerson: r.responsiblePerson, meansOfVerification: r.meansOfVerification
-  });
-  styleHeader(aip);
-  aip.views = [{ state: "frozen", ySplit: 1 }];
-  aip.autoFilter = { from: "A1", to: aip.getRow(1).getCell(aip.columnCount).address };
+    responsiblePerson: r.responsiblePerson, meansOfVerification: r.meansOfVerification, remarks: r.remarks
+  }));
+  styleSheet(aip);
+  const funding = workbook.addWorksheet("Funding Ledger");
+  funding.columns = [
+    { header: "Section", key: "section", width: 18 }, { header: "Parent Record", key: "parent", width: 38 },
+    { header: "Fiscal Year", key: "fiscalYear", width: 14 }, { header: "Funding Source", key: "source", width: 18 },
+    { header: "Proposed (PHP)", key: "proposed", width: 20 }, { header: "Approved (PHP)", key: "approved", width: 20 },
+    { header: "Obligated (PHP)", key: "obligated", width: 20 }, { header: "Disbursed (PHP)", key: "disbursed", width: 20 },
+    { header: "Actual Expense (PHP)", key: "actual", width: 22 }, { header: "Liquidated (PHP)", key: "liquidated", width: 20 },
+    { header: "Evidence", key: "evidence", width: 36 }, { header: "Reference Number", key: "referenceNumber", width: 22 },
+    { header: "Remarks", key: "remarks", width: 34 }
+  ];
+  model.fundingRows.forEach(r => funding.addRow({
+    section: r.section, parent: r.parent, fiscalYear: r.fiscalYear, source: r.source,
+    proposed: toPHP(r.proposedCentavos), approved: toPHP(r.approvedCentavos),
+    obligated: toPHP(r.obligatedCentavos), disbursed: toPHP(r.disbursedCentavos),
+    actual: toPHP(r.actualExpenseCentavos), liquidated: toPHP(r.liquidatedCentavos),
+    evidence: r.evidence, referenceNumber: r.referenceNumber, remarks: r.remarks
+  }));
+  styleSheet(funding);
   const notes = workbook.addWorksheet("Export Notes");
   notes.addRows([
     ["School", model.school.name], ["School ID", model.school.schoolId],
+    ["School Level", model.school.schoolLevel], ["District", model.school.district],
     ["Planning Period", `${model.school.planningStartYear}–${model.school.planningEndYear}`],
     ["Generated", model.generatedAt],
-    ["Data Quality", "NDA means missing or not entered. Blank numeric cells are unknown, not zero."],
+    ["Data Quality", "Blank numeric cells mean unknown/not entered. A recorded 0 remains numeric zero. NDA in Word means not entered or unavailable."],
+    ["Financial Plan Rows", model.financialRows.length], ["AIP Activities", model.aipRows.length],
+    ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],
     ["Flagged Values", model.missingOrFlaggedValues]
   ]);
   for (const issue of model.issues) notes.addRow([issue.severity.toUpperCase(), issue.message]);
-  notes.getColumn(1).width = 24; notes.getColumn(2).width = 100;
+  notes.getColumn(1).width = 26; notes.getColumn(2).width = 110;
+  notes.views = [{ state: "frozen", ySplit: 1 }];
   const buffer = await workbook.xlsx.writeBuffer();
   return new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
 function toPHP(v: number | null): number | null { return v === null ? null : v / 100; }
-function styleHeader(sheet: ExcelJS.Worksheet): void {
+function styleSheet(sheet: ExcelJS.Worksheet): void {
   const header = sheet.getRow(1);
   header.font = { bold: true, color: { argb: "FFFFFFFF" } };
   header.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF17324D" } };
   header.alignment = { vertical: "middle", wrapText: true };
-  header.height = 32;
+  header.height = 34;
   sheet.eachRow(row => { row.alignment = { vertical: "top", wrapText: true }; });
+  sheet.views = [{ state: "frozen", ySplit: 1 }];
+  if (sheet.rowCount > 1 && sheet.columnCount > 0) {
+    sheet.autoFilter = { from: "A1", to: sheet.getRow(1).getCell(sheet.columnCount).address };
+  }
 }
