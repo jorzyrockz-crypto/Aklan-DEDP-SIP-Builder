@@ -35,9 +35,14 @@ export function SIPNarrativeWorkspace({ sip, onChange }: { sip: SchoolSIP; onCha
     onChange({ ...sip, narrative: { ...narrative, planningTeam: narrative.planningTeam.filter((_, i) => i !== index) } });
   }
   const completed = sections.filter(s => narrative[s.key].text.trim()).length;
-  const addMonitoring = () => onChange({ ...sip, narrative: { ...narrative, monitoringItems: [...narrative.monitoringItems, { id: `smea-${Date.now()}`, indicatorId: "", measure: "", reviewSchedule: "", responsiblePerson: "", evidenceSource: "", adjustmentTrigger: "" }] } });
-  const addRisk = () => onChange({ ...sip, narrative: { ...narrative, riskItems: [...narrative.riskItems, { id: `risk-${Date.now()}`, risk: "", likelihood: "", impact: "", mitigation: "", contingency: "", owner: "", reviewTrigger: "", evidence: "" }] } });
-  const addCross = (quadrant: "SO" | "ST" | "WO" | "WT") => onChange({ ...sip, narrative: { ...narrative, crossSWOTItems: [...narrative.crossSWOTItems, { id: `cross-${Date.now()}`, quadrant, linkedEntryIds: [], strategy: "", evidence: "" }] } });
+  const addMonitoring = () => onChange({ ...sip, narrative: { ...narrative, monitoringItems: [...narrative.monitoringItems, { id: `smea-${crypto.randomUUID()}`, indicatorId: "", measure: "", reviewSchedule: "", responsiblePerson: "", evidenceSource: "", adjustmentTrigger: "" }] } });
+  const addRisk = () => onChange({ ...sip, narrative: { ...narrative, riskItems: [...narrative.riskItems, { id: `risk-${crypto.randomUUID()}`, risk: "", likelihood: "", impact: "", mitigation: "", contingency: "", owner: "", reviewTrigger: "", evidence: "" }] } });
+  const removeMonitoring = (id: string) => onChange({ ...sip, narrative: {
+    ...narrative,
+    monitoringItems: narrative.monitoringItems.filter(item => item.id !== id),
+    monitoringReviews: (narrative.monitoringReviews ?? []).filter(review => review.monitoringItemId !== id)
+  } });
+  const addCross = (quadrant: "SO" | "ST" | "WO" | "WT") => onChange({ ...sip, narrative: { ...narrative, crossSWOTItems: [...narrative.crossSWOTItems, { id: `cross-${crypto.randomUUID()}`, quadrant, linkedEntryIds: [], strategy: "", evidence: "" }] } });
   return <section className="panel narrative-workspace">
     <div className="section-head"><div><p className="eyebrow">SIP CHAPTER BUILDER</p><h2>School Situation & Governance Narrative</h2>
       <p className="muted">Build the narrative chapters of the elementary SIP. Enter school-specific facts only when supported by records or stakeholder evidence. Empty sections remain marked for completion in exports.</p></div>
@@ -74,7 +79,7 @@ export function SIPNarrativeWorkspace({ sip, onChange }: { sip: SchoolSIP; onCha
       {narrative.monitoringItems.map((item, index) => <article className="narrative-structured-card" key={item.id}>
         <div className="narrative-member">
           {(["indicatorId","measure","reviewSchedule","responsiblePerson","evidenceSource","adjustmentTrigger"] as const).map(key => <label key={key}>{({indicatorId:"QBEDP Indicator ID",measure:"Measure / Target",reviewSchedule:"Review Schedule",responsiblePerson:"Responsible Person",evidenceSource:"Evidence Source",adjustmentTrigger:"Adjustment Trigger"})[key]}<input value={item[key]} onChange={e=>onChange({...sip,narrative:{...narrative,monitoringItems:narrative.monitoringItems.map((v,i)=>i===index?{...v,[key]:e.target.value}:v)}})}/></label>)}
-          <button type="button" className="text-button" onClick={()=>onChange({...sip,narrative:{...narrative,monitoringItems:narrative.monitoringItems.filter(v=>v.id!==item.id)}})}>Remove</button>
+          <button type="button" className="text-button" onClick={()=>removeMonitoring(item.id)}>Remove</button>
         </div>
       </article>)}
       {narrative.monitoringItems.length===0 && <p className="muted small">No SMEA measures entered.</p>}
