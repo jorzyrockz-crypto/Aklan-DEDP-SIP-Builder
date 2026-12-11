@@ -1,9 +1,14 @@
-import type { SchoolSIP, DataValue, FundingSource } from "./sip";
+import type { SchoolSIP, DataValue, FundingAllocation, FundingSource } from "./sip";
 import { findIndicator } from "./indicatorCatalog";
 
 export interface ExportIssue { severity: "error" | "warning"; message: string; }
+export interface ExportPPARow {
+  code: string; name: string; acronym: string; outcome: number; leadPerson: string;
+  beneficiaries: string; description: string; startDate: string; endDate: string;
+  linkedIndicators: string; linkedChallenges: string; outputs: string; status: string;
+}
 export interface ExportFinancialRow {
-  outcome: number; indicatorId: string; indicatorTitle: string; ppaName: string;
+  outcome: number; indicatorId: string; indicatorTitle: string; ppaName: string; ppaCode: string;
   objective: string; expectedOutput: string; performanceIndicator: string;
   physicalTargets: Record<number, number | null>;
   approvedCentavos: Record<number, number | null>;
@@ -13,12 +18,18 @@ export interface ExportAIPRow {
   fiscalYear: number; project: string; output: string; activity: string;
   physicalTarget: string; mooeCentavos: number | null; sefCentavos: number | null;
   othersCentavos: number | null; totalCentavos: number | null; linkedPPA: string;
-  responsiblePerson: string; meansOfVerification: string;
+  responsiblePerson: string; meansOfVerification: string; remarks: string;
+}
+export interface ExportFundingRow {
+  section: "Financial Plan" | "AIP"; parent: string; fiscalYear: number; source: FundingSource;
+  proposedCentavos: number | null; approvedCentavos: number | null; obligatedCentavos: number | null;
+  disbursedCentavos: number | null; actualExpenseCentavos: number | null; liquidatedCentavos: number | null;
+  evidence: string; referenceNumber: string; remarks: string;
 }
 export interface DocumentExportModel {
-  school: SchoolSIP["school"]; fiscalYears: number[]; financialRows: ExportFinancialRow[];
-  aipRows: ExportAIPRow[]; issues: ExportIssue[]; generatedAt: string;
-  missingOrFlaggedValues: number;
+  school: SchoolSIP["school"]; fiscalYears: number[]; ppaRows: ExportPPARow[];
+  financialRows: ExportFinancialRow[]; aipRows: ExportAIPRow[]; fundingRows: ExportFundingRow[];
+  issues: ExportIssue[]; generatedAt: string; missingOrFlaggedValues: number;
 }
 function addKnown(values: Array<number | null>): number | null {
   if (values.length === 0 || values.some(v => v === null)) return null;
@@ -34,32 +45,44 @@ export function valueForExport(v: DataValue): string {
   const value = v.value === null || v.value === "" ? "NDA" : String(v.value);
   return value + statusNote(v);
 }
+function fundingRow(section: ExportFundingRow["section"], parent: string, a: FundingAllocation): ExportFundingRow {
+  return { section, parent, fiscalYear: a.fiscalYear, source: a.source,
+    proposedCentavos: a.proposedCentavos, approvedCentavos: a.approvedCentavos,
+    obligatedCentavos: a.obligatedCentavos, disbursedCentavos: a.disbursedCentavos,
+    actualExpenseCentavos: a.actualExpenseCentavos, liquidatedCentavos: a.liquidatedCentavos,
+    evidence: a.evidence ?? "", referenceNumber: a.referenceNumber ?? "", remarks: a.remarks ?? "" };
+}
 export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
   const issues: ExportIssue[] = [];
-  const years = Array.from({ length: sip.financialPlan.periodEnd - sip.financialPlan.periodStart + 1 }, (_, i) => sip.financialPlan.periodStart + i);
+  const years = Array.from({ length: Math.max(0, sip.financialPlan.periodEnd - sip.financialPlan.periodStart + 1) }, (_, i) => sip.financialPlan.periodStart + i);
   const ppaById = new Map(sip.planningPPAs.map(p => [p.id, p]));
+  const ppaRows: ExportPPARow[] = sip.planningPPAs.map(p => ({
+    code: p.code, name: p.name, acronym: p.acronym, outcome: p.outcome, leadPerson: p.leadPerson,
+    beneficiaries: p.beneficiaries, description: p.description, startDate: p.startDate, endDate: p.endDate,
+    linkedIndicators: p.linkedIndicatorIds.join(", "), linkedChallenges: p.linkedChallengeIds.join(", "),
+    outputs: p.outputs.map(o => [o.description, o.measure, o.target, o.verificationSource].filter(Boolean).join(" | ")).join("\n"),
+    status: p.status
+  }));
+  const fundingRows: ExportFundingRow[] = [];
   const financialRows: ExportFinancialRow[] = sip.financialPlan.lines.map(line => {
     const indicator = findIndicator(sip.school.schoolLevel, line.indicatorId);
     if (!indicator) issues.push({ severity: "warning", message: `Indicator ${line.indicatorId} is not available in the loaded ${sip.school.schoolLevel} catalog.` });
-    const targets: Record<number, number | null> = {};
-    const approved: Record<number, number | null> = {};
-    const sources: Record<number, FundingSource[]> = {};
+    const targets: Record<number, number | null> = {}, approved: Record<number, number | null> = {}, sources: Record<number, FundingSource[]> = {};
     for (const year of years) {
       const pt = line.physicalTargets.filter(t => t.fiscalYear === year);
       targets[year] = pt.length === 0 || pt.some(t => t.value === null) ? null : pt.reduce((n, t) => n + (t.value ?? 0), 0);
       const allocations = line.allocations.filter(a => a.fiscalYear === year);
       approved[year] = addKnown(allocations.map(a => a.approvedCentavos));
-      sources[year] = [...new Set(allocations.filter(a => a.approvedCentavos !== null && a.approvedCentavos > 0).map(a => a.source))];
+      sources[year] = [...new Set(allocations.map(a => a.source))];
     }
     const ppa = ppaById.get(line.ppaId);
     if (!ppa) issues.push({ severity: "error", message: `Financial line ${line.id} references missing PPA ${line.ppaId}.` });
-    return {
-      outcome: indicator?.outcome && typeof indicator.outcome === "number" ? indicator.outcome : 0,
+    line.allocations.forEach(a => fundingRows.push(fundingRow("Financial Plan", `${line.objective} — ${ppa?.code ?? line.ppaId}`, a)));
+    return { outcome: indicator?.outcome && typeof indicator.outcome === "number" ? indicator.outcome : 0,
       indicatorId: line.indicatorId, indicatorTitle: indicator?.title ?? "Indicator title not loaded",
-      ppaName: ppa?.name ?? "PPA not found", objective: line.objective,
-      expectedOutput: line.expectedOutput, performanceIndicator: line.performanceIndicator,
-      physicalTargets: targets, approvedCentavos: approved, fundingSources: sources
-    };
+      ppaName: ppa?.name ?? "PPA not found", ppaCode: ppa?.code ?? line.ppaId,
+      objective: line.objective, expectedOutput: line.expectedOutput, performanceIndicator: line.performanceIndicator,
+      physicalTargets: targets, approvedCentavos: approved, fundingSources: sources };
   });
   const aipRows: ExportAIPRow[] = sip.financialPlan.aipActivities.map(activity => {
     const ppa = ppaById.get(activity.ppaId);
@@ -69,15 +92,18 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     const sef = addKnown(funding.filter(a => a.source === "SEF").map(a => a.approvedCentavos));
     const others = addKnown(funding.filter(a => !["MOOE", "SEF"].includes(a.source)).map(a => a.approvedCentavos));
     const total = [mooe, sef, others].every(v => v !== null) ? mooe! + sef! + others! : null;
+    activity.allocations.forEach(a => fundingRows.push(fundingRow("AIP", `${activity.activity} — ${ppa?.code ?? activity.ppaId}`, a)));
     return { fiscalYear: activity.fiscalYear, project: ppa?.name ?? "PPA not found", output: activity.output,
       activity: activity.activity, physicalTarget: activity.physicalTarget, mooeCentavos: mooe,
       sefCentavos: sef, othersCentavos: others, totalCentavos: total, linkedPPA: ppa?.code ?? "Unlinked",
-      responsiblePerson: activity.responsiblePerson, meansOfVerification: activity.meansOfVerification };
+      responsiblePerson: activity.responsiblePerson, meansOfVerification: activity.meansOfVerification,
+      remarks: activity.remarks ?? "" };
   });
   let flagged = 0;
   for (const target of Object.values(sip.targets)) {
     if (target.source === "NA") continue;
     [target.baseline, ...target.targets].forEach(v => { if (v.status !== "verified") flagged++; });
   }
-  return { school: sip.school, fiscalYears: years, financialRows, aipRows, issues, generatedAt: new Date().toISOString(), missingOrFlaggedValues: flagged };
+  return { school: sip.school, fiscalYears: years, ppaRows, financialRows, aipRows, fundingRows,
+    issues, generatedAt: new Date().toISOString(), missingOrFlaggedValues: flagged };
 }
