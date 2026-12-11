@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sumKnown, validateFundingAllocation } from "./finance";
+import { sumKnown, validateFundingAllocation, phpToCentavos, centavosToPHP } from "./finance";
 import type { FundingAllocation } from "./sip";
 describe("finance integrity", () => {
   it("preserves zero as a known amount", () => { expect(sumKnown([0, 0])).toBe(0); });
