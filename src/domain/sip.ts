@@ -55,7 +55,10 @@ export interface SWOTEntry {
 }
 export interface SIPNarrativeField { text: string; evidence: string; status: "draft" | "reviewed"; }
 export interface SIPPlanningTeamMember { name: string; role: string; sector: string; }
-export interface SIPMonitoringItem { id: string; indicatorId: string; measure: string; reviewSchedule: string; responsiblePerson: string; evidenceSource: string; adjustmentTrigger: string; }\nexport interface SIPRiskItem { id: string; risk: string; likelihood: string; impact: string; mitigation: string; contingency: string; owner: string; reviewTrigger: string; evidence: string; }\nexport interface SIPCrossSWOTItem { id: string; quadrant: "SO" | "ST" | "WO" | "WT"; linkedEntryIds: string[]; strategy: string; evidence: string; }\nexport interface SIPNarrative {
+export interface SIPMonitoringItem { id: string; indicatorId: string; measure: string; reviewSchedule: string; responsiblePerson: string; evidenceSource: string; adjustmentTrigger: string; }
+export interface SIPRiskItem { id: string; risk: string; likelihood: string; impact: string; mitigation: string; contingency: string; owner: string; reviewTrigger: string; evidence: string; }
+export interface SIPCrossSWOTItem { id: string; quadrant: "SO" | "ST" | "WO" | "WT"; linkedEntryIds: string[]; strategy: string; evidence: string; }
+export interface SIPNarrative {
   vision: SIPNarrativeField; mission: SIPNarrativeField; coreValues: SIPNarrativeField;
   schoolIntroduction: SIPNarrativeField; access: SIPNarrativeField; equityInclusion: SIPNarrativeField;
   quality: SIPNarrativeField; resilienceWellbeing: SIPNarrativeField; governance: SIPNarrativeField;
@@ -75,7 +78,8 @@ export interface SchoolSIP {
   targets: Record<string, TargetRecord>;
   ppas: PPARecord[];
   challenges: ImprovementChallenge[];
-  swotEntries?: SWOTEntry[];\n  narrative?: SIPNarrative;
+  swotEntries?: SWOTEntry[];
+  narrative?: SIPNarrative;
   planningPPAs: PlanningPPA[];
   financialPlan: FinancialPlan;
   legacyPayload?: Record<string, unknown>;
