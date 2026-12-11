@@ -1,6 +1,6 @@
 import type { SchoolSIP, SIPNarrativeField, SIPPlanningTeamMember } from "../../domain/sip";
 
-const sections: { key: keyof Omit<NonNullable<SchoolSIP["narrative"]>, "planningTeam" | "monitoringItems" | "riskItems" | "crossSWOTItems">; title: string; prompt: string }[] = [
+const sections: { key: keyof Omit<NonNullable<SchoolSIP["narrative"]>, "planningTeam" | "monitoringItems" | "monitoringReviews" | "riskItems" | "crossSWOTItems">; title: string; prompt: string }[] = [
   { key: "vision", title: "DepEd Vision", prompt: "Enter the official DepEd Vision text used by the school." },
   { key: "mission", title: "DepEd Mission", prompt: "Enter the official DepEd Mission text used by the school." },
   { key: "coreValues", title: "DepEd Core Values", prompt: "Enter the official DepEd Core Values." },
