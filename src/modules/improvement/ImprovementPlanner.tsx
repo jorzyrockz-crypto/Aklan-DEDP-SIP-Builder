@@ -17,7 +17,7 @@ function createChallenge(entry: SWOTEntry, sip: SchoolSIP): ImprovementChallenge
     strategicDirections: entry.strategicResponse.trim() ? [entry.strategicResponse] : [], status: "draft"
   };
 }
-function createIntervention(challenge: ImprovementChallenge, sip: SchoolSIP): PlanningPPA {
+function createIntervention(challenge: ImprovementChallenge): PlanningPPA {
   return {
     id: id("ppa"), code: "", name: challenge.title, acronym: "", description: "",
     linkedChallengeIds: [challenge.id], linkedIndicatorIds: challenge.indicatorId ? [challenge.indicatorId] : [],
@@ -69,7 +69,7 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
   }
   function createPPA() {
     if (!active) return;
-    const ppa = createIntervention(active, sip);
+    const ppa = createIntervention(active);
     onChange({...sip, planningPPAs: [...sip.planningPPAs, ppa]});
   }
   const linkedPPAs = active ? sip.planningPPAs.filter(ppa => ppa.linkedChallengeIds.includes(active.id)) : [];
