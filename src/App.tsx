@@ -6,6 +6,7 @@ import { Dashboard } from "./modules/dashboard/Dashboard";
 import { DocumentStudio } from "./modules/documents/DocumentStudio";
 import { SchoolProfileEditor } from "./modules/school/SchoolProfileEditor";
 import { KPIWorkspace } from "./modules/kpi/KPIWorkspace";
+import { StockTakingWorkspace } from "./modules/kpi/StockTakingWorkspace";
 import { TargetsWorkspace } from "./modules/targets/TargetsWorkspace";
 import { SWOTWorkspace } from "./modules/swot/SWOTWorkspace";
 import { ImprovementPlanner } from "./modules/improvement/ImprovementPlanner";
@@ -37,6 +38,7 @@ export default function App() {
         {page === "dashboard" && <Dashboard sip={sip}/>}
         {page === "documents" && <DocumentStudio sip={sip}/>}
         {page === "kpi" && <KPIWorkspace sip={sip} onChange={setSip}/>}
+        {page === "stock-taking" && <StockTakingWorkspace sip={sip} onChange={setSip}/>} 
         {page === "targets" && <TargetsWorkspace sip={sip} onChange={setSip}/>}
         {page === "swot" && <SWOTWorkspace sip={sip} onChange={setSip}/>}
         {page === "improvement" && <ImprovementPlanner sip={sip} onChange={setSip}/>}
