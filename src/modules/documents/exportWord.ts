@@ -81,17 +81,17 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
     new Paragraph({ text: "Programs, projects, and activities below are exported from the saved PPA records. Draft or review status is retained." })
   ];
   if (model.ppaRows.length) children.push(table(
-    ["PPA Code", "Program / Project", "Outcome", "Lead", "Beneficiaries", "Period", "Linked QBEDP Indicators", "Expected Outputs", "Status"],
-    model.ppaRows.map(p => row([p.code, p.name, String(p.outcome || "NDA"), p.leadPerson, p.beneficiaries,
+    ["PPA Code", "Program / Project", "Outcome", "Strategic Direction", "Strategic Intervention", "Lead", "Beneficiaries", "Period", "Linked QBEDP Indicators", "Expected Outputs", "Status"],
+    model.ppaRows.map(p => row([p.code, p.name, String(p.outcome || "NDA"), p.strategicDirection, p.strategicIntervention, p.leadPerson, p.beneficiaries,
       [p.startDate, p.endDate].filter(Boolean).join(" to ") || "NDA", p.linkedIndicators, p.outputs, p.status]))
   )); else children.push(new Paragraph({ text: "No PPA records have been entered." }));
   children.push(heading("Financial Plan"));
   children.push(new Paragraph({ text: "Annual approved budget is shown as NDA when allocations are absent or any included allocation remains unknown. See Funding Ledger for all funding stages and sources." }));
-  const financialHeaders = ["Outcome", "QBEDP Indicator", "PPA", "Objective", "Expected Output", "Performance Indicator",
+  const financialHeaders = ["Outcome", "QBEDP Indicator", "PPA", "Strategy", "Objectives and PPAs / Interventions", "Expected Output", "Performance Indicator",
     ...fiscalYears.map(y => `${y} Physical Target`), ...fiscalYears.map(y => `${y} Approved Budget`)];
   if (model.financialRows.length) children.push(table(financialHeaders, model.financialRows.map(r => row([
     r.outcome ? String(r.outcome) : "Not mapped", `${r.indicatorId} — ${r.indicatorTitle}`, `${r.ppaCode} — ${r.ppaName}`,
-    r.objective, r.expectedOutput, r.performanceIndicator,
+    r.strategy, r.objective, r.expectedOutput, r.performanceIndicator,
     ...fiscalYears.map(y => r.physicalTargets[y] === null ? "NDA" : String(r.physicalTargets[y])),
     ...fiscalYears.map(y => money(r.approvedCentavos[y] ?? null))
   ])))); else children.push(new Paragraph({ text: "No Financial Plan lines have been entered." }));
@@ -129,7 +129,7 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
   else children.push(new Paragraph({ text: "[No structured risk entries entered]" }));
   children.push(heading("VII. Appendices"));
   children.push(heading("A. SWOT Analysis", HeadingLevel.HEADING_2));
-  if (model.swotRows.length) children.push(table(["Category", "Title", "Analysis", "Evidence", "QBEDP Indicator", "Possible Root Cause", "Strategic Response", "Status"], model.swotRows.map(r => row([r.category, r.title, r.description, r.evidence, r.indicatorId, r.rootCause, r.strategicResponse, r.status]))));
+  if (model.swotRows.length) children.push(table(["Scope", "Category", "Title", "Existing Strategies / Attributed Interventions", "Analysis", "Evidence", "QBEDP Indicator", "Possible Root Cause", "Strategic Response", "Status"], model.swotRows.map(r => row([r.scope, r.category, r.title, r.attributedInterventions, r.description, r.evidence, r.indicatorId, r.rootCause, r.strategicResponse, r.status]))));
   else children.push(new Paragraph({ text: "[TO BE COMPLETED — no SWOT entries recorded]" }));
   children.push(heading("B. Cross-SWOT Analysis", HeadingLevel.HEADING_2));
   if (model.narrative.crossSWOTItems.length) children.push(table(["Quadrant", "Linked SWOT Entry IDs", "Strategy", "Evidence / Rationale"], model.narrative.crossSWOTItems.map(x => row([x.quadrant, x.linkedEntryIds.join(", "), x.strategy, x.evidence]))));
