@@ -42,7 +42,7 @@ export function validateDataValue(v: DataValue, path: string): ValidationIssue[]
       for (const id of item.linkedEntryIds) {
         const entry = swotById.get(id);
         if (!entry) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `Linked SWOT entry ${id} does not exist.` });
-        else if (!allowed.includes(entry.category as never)) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `SWOT category ${entry.category} does not belong in the ${item.quadrant} quadrant.` });
+        else if (!allowed.some(category => category === entry.category)) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `SWOT category ${entry.category} does not belong in the ${item.quadrant} quadrant.` });
       }
     }
   }
