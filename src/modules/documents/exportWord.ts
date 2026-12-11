@@ -36,6 +36,24 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
     heading("School Profile"),
     ...[`School: ${school.name}`, `School ID: ${school.schoolId}`, `School Level: ${school.schoolLevel}`,
       `District: ${school.district}`, `Division: ${school.division}`, `Region: ${school.region}`].map(text => new Paragraph({ text })),
+    heading("Acknowledgement"),
+    new Paragraph({ text: "[TO BE COMPLETED — acknowledge the School Planning Team, teachers and staff, learners, parents, community stakeholders, and partners who contributed to SIP development. Personalize this section before official release.]" }),
+    heading("Table of Contents"),
+    ...[
+      "I. DepEd Vision, Mission and Core Values",
+      "II. School's Current Situation",
+      "    A. Introducing the School",
+      "    B. School Concerns on Access",
+      "    C. School Concerns on Equity and Inclusion",
+      "    D. School Concerns on Quality",
+      "    E. School Concerns on Resilience and Wellbeing",
+      "    F. School Concerns on Governance",
+      "III. Improvement Plan — Key Performance Indicators",
+      "IV. Financial Plan — Six-Year Indicative Financial Plan and Year 1 AIP",
+      "V. School Monitoring, Evaluation and Adjustment (SMEA)",
+      "VI. Risk Management",
+      "VII. Appendices — SWOT, Cross-SWOT, and School Planning Team"
+    ].map(text => new Paragraph({ text, spacing: { after: 80 } })),
     heading("I. DepEd Vision, Mission and Core Values"),
     ...[
       ["DepEd Vision", model.narrative.vision], ["DepEd Mission", model.narrative.mission], ["Core Values", model.narrative.coreValues]
