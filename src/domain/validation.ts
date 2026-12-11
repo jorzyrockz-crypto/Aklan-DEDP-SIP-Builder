@@ -1,0 +1,45 @@
+import type { DataValue, SchoolSIP } from "./sip";
+
+export interface ValidationIssue {
+  severity: "error" | "warning";
+  path: string;
+  message: string;
+}
+export function isMissing(v: DataValue): boolean {
+  return v.status === "missing" || v.value === null || (typeof v.value === "string" && v.value.trim() === "");
+}
+export function validateDataValue(v: DataValue, path: string): ValidationIssue[] {
+  const out: ValidationIssue[] = [];
+  if (v.status === "missing" && !isMissing(v)) out.push({ severity: "error", path, message: "Missing status conflicts with a populated value." });
+  if (v.status !== "missing" && isMissing(v)) out.push({ severity: "error", path, message: "A non-missing status requires a value. Use 0 when zero is the actual value." });
+  if (v.status === "verified" && (v.source === "system-estimate" || v.source === "none")) out.push({ severity: "error", path, message: "A system estimate or no source cannot be marked verified." });
+  if (v.status === "verified" && !v.evidence?.trim()) out.push({ severity: "warning", path, message: "Verified value has no evidence reference." });
+  if (v.status === "estimated") out.push({ severity: "warning", path, message: "Estimated value must be visibly labelled in reports." });
+  if (v.status === "unverified") out.push({ severity: "warning", path, message: "Value has not been verified." });
+  return out;
+}
+export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
+  const out: ValidationIssue[] = [];
+  if (!sip.school.name.trim()) out.push({ severity: "error", path: "school.name", message: "School name is required." });
+  if (!sip.school.schoolId.trim()) out.push({ severity: "error", path: "school.schoolId", message: "School ID is required." });
+  for (const [id, target] of Object.entries(sip.targets)) {
+    if (target.source === "NA" && !target.naReason?.trim()) out.push({ severity: "error", path: `targets.${id}.naReason`, message: "Not-applicable indicators require a reason." });
+    if (target.source !== "NA") {
+      out.push(...validateDataValue(target.baseline, `targets.${id}.baseline`));
+      target.targets.forEach((v, i) => out.push(...validateDataValue(v, `targets.${id}.targets.${i}`)));
+    }
+  }
+  const ppaIds = new Set(sip.planningPPAs.map(p => p.id));
+  for (const [i, line] of sip.financialPlan.lines.entries()) {
+    if (!ppaIds.has(line.ppaId)) out.push({ severity: "error", path: `financialPlan.lines.${i}.ppaId`, message: "Financial plan line must link to an existing planning PPA." });
+    for (const allocation of line.allocations) {
+      for (const field of ["proposedCentavos", "approvedCentavos", "obligatedCentavos", "disbursedCentavos", "actualExpenseCentavos", "liquidatedCentavos"] as const) {
+        const amount = allocation[field];
+        if (amount !== null && (!Number.isSafeInteger(amount) || amount < 0)) out.push({ severity: "error", path: `financialPlan.lines.${i}.allocations.${field}`, message: "Funding amounts must be non-negative integer centavos or null." });
+      }
+    }
+  }
+  const ids = sip.financialPlan.aipActivities.map(a => a.id);
+  if (new Set(ids).size !== ids.length) out.push({ severity: "error", path: "financialPlan.aipActivities", message: "Duplicate AIP activity IDs are not allowed." });
+  return out;
+}
