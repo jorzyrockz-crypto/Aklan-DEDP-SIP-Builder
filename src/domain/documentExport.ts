@@ -1,8 +1,10 @@
 import type { SchoolSIP, DataValue, FundingAllocation, FundingSource, SIPNarrative, SIPNarrativeField } from "./sip";
 import { findIndicator } from "./indicatorCatalog";
+import { findStockTakingIndicator, getStockTakingOutcomeTitle } from "./qbedpStocktaking";
 
 export interface ExportIssue { severity: "error" | "warning"; message: string; }
 export interface ExportSWOTRow { scope: string; category: string; title: string; description: string; evidence: string; indicatorId: string; attributedInterventions: string; rootCause: string; strategicResponse: string; status: string; }
+export interface ExportStockTakingRow { outcome: number; outcomeTitle: string; indicatorId: string; indicatorTitle: string; component: string; action: string; attributedPAPs: string; reason: string; sourceSheet: string; sourceRow: number; }
 export interface ExportChallengeRow { indicatorId: string; indicatorTitle: string; keyMajorChallenge: string; immediateChallenge: string; baseline: string; target: string; actual: string; gapAnalysis: string; rootCauses: string; strategicDirections: string; status: string; }
 export interface ExportPPARow {
   code: string; name: string; acronym: string; outcome: number; leadPerson: string;
@@ -29,7 +31,7 @@ export interface ExportFundingRow {
   evidence: string; referenceNumber: string; remarks: string;
 }
 export interface DocumentExportModel {
-  school: SchoolSIP["school"]; fiscalYears: number[]; swotRows: ExportSWOTRow[]; challengeRows: ExportChallengeRow[]; ppaRows: ExportPPARow[];
+  school: SchoolSIP["school"]; fiscalYears: number[]; swotRows: ExportSWOTRow[]; stockTakingRows: ExportStockTakingRow[]; challengeRows: ExportChallengeRow[]; ppaRows: ExportPPARow[];
   financialRows: ExportFinancialRow[]; aipRows: ExportAIPRow[]; fundingRows: ExportFundingRow[];
   narrative: SIPNarrative; issues: ExportIssue[]; generatedAt: string; missingOrFlaggedValues: number;
 }
@@ -60,6 +62,10 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
   const ppaById = new Map(sip.planningPPAs.map(p => [p.id, p]));
   const allSwotEntries = [...(sip.swotEntries ?? []).map(entry => ({ ...entry, scope: entry.scope ?? "indicator" as const })), ...(sip.organizationalSwotEntries ?? []).map(entry => ({ ...entry, scope: "organizational" as const }))];
   const swotRows: ExportSWOTRow[] = allSwotEntries.map(entry => ({ scope: entry.scope, category: entry.category, title: entry.title, description: entry.description, evidence: entry.evidence, indicatorId: entry.indicatorId ?? "", attributedInterventions: entry.attributedInterventions ?? "", rootCause: entry.rootCause, strategicResponse: entry.strategicResponse, status: entry.status }));
+  const stockTakingRows: ExportStockTakingRow[] = (sip.stockTakingReviews ?? []).map(review => {
+    const indicator = findStockTakingIndicator(review.indicatorId);
+    return { outcome: indicator?.outcome ?? 0, outcomeTitle: indicator ? getStockTakingOutcomeTitle(indicator.outcome) : "", indicatorId: review.indicatorId, indicatorTitle: indicator?.title ?? "", component: review.component, action: review.action, attributedPAPs: review.attributedPAPs, reason: review.reason, sourceSheet: indicator?.sourceSheet ?? "", sourceRow: indicator?.sourceRow ?? 0 };
+  });
   const challengeRows: ExportChallengeRow[] = sip.challenges.map(challenge => ({
     indicatorId: challenge.indicatorId, indicatorTitle: findIndicator(sip.school.schoolLevel, challenge.indicatorId)?.title ?? "",
     keyMajorChallenge: challenge.keyMajorChallenge ?? challenge.title, immediateChallenge: challenge.immediateChallenge ?? challenge.challengeStatement,
@@ -135,6 +141,6 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     if (!field.text.trim() || field.status !== "reviewed") flagged++;
     if (field.status === "reviewed" && !field.evidence.trim()) issues.push({ severity: "warning", message: `Narrative section ${key} is marked reviewed but has no evidence reference.` });
   }
-  return { school: sip.school, fiscalYears: years, swotRows, challengeRows, ppaRows, financialRows, aipRows, fundingRows, narrative,
+  return { school: sip.school, fiscalYears: years, swotRows, stockTakingRows, challengeRows, ppaRows, financialRows, aipRows, fundingRows, narrative,
     issues, generatedAt: new Date().toISOString(), missingOrFlaggedValues: flagged };
 }
