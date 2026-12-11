@@ -18,34 +18,7 @@ export function validateDataValue(v: DataValue, path: string): ValidationIssue[]
   if (v.status === "estimated") out.push({ severity: "warning", path, message: "Estimated value must be visibly labelled in reports." });
   if (v.status === "unverified") out.push({ severity: "warning", path, message: "Value has not been verified." });
 
-  if (sip.narrative) {
-    const swotById = new Map((sip.swotEntries ?? []).map(entry => [entry.id, entry]));
-    const quadrantCategories = {
-      SO: ["strength", "opportunity"], ST: ["strength", "threat"],
-      WO: ["weakness", "opportunity"], WT: ["weakness", "threat"]
-    } as const;
-    for (const [i, item] of sip.narrative.monitoringItems.entries()) {
-      if (!item.indicatorId.trim() || !item.measure.trim() || !item.reviewSchedule.trim() || !item.responsiblePerson.trim()) {
-        out.push({ severity: "warning", path: `narrative.monitoringItems.${i}`, message: "SMEA measure should identify its indicator, measure, schedule, and responsible person." });
-      }
-    }
-    for (const [i, item] of sip.narrative.riskItems.entries()) {
-      if (!item.risk.trim() || !item.mitigation.trim() || !item.owner.trim()) {
-        out.push({ severity: "warning", path: `narrative.riskItems.${i}`, message: "Risk entry should include a risk statement, mitigation, and owner." });
-      }
-    }
-    for (const [i, item] of sip.narrative.crossSWOTItems.entries()) {
-      const allowed = quadrantCategories[item.quadrant];
-      if (!item.strategy.trim() || !item.evidence.trim() || item.linkedEntryIds.length < 2) {
-        out.push({ severity: "warning", path: `narrative.crossSWOTItems.${i}`, message: "Cross-SWOT strategy needs at least two linked SWOT entries, a strategy, and supporting rationale." });
-      }
-      for (const id of item.linkedEntryIds) {
-        const entry = swotById.get(id);
-        if (!entry) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `Linked SWOT entry ${id} does not exist.` });
-        else if (!allowed.some(category => category === entry.category)) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `SWOT category ${entry.category} does not belong in the ${item.quadrant} quadrant.` });
-      }
-    }
-  }
+
   return out;
 }
 export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
@@ -77,5 +50,33 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
   }
   const ids = sip.financialPlan.aipActivities.map(a => a.id);
   if (new Set(ids).size !== ids.length) out.push({ severity: "error", path: "financialPlan.aipActivities", message: "Duplicate AIP activity IDs are not allowed." });
+  if (sip.narrative) {
+    const swotById = new Map((sip.swotEntries ?? []).map(entry => [entry.id, entry]));
+    const quadrantCategories = {
+      SO: ["strength", "opportunity"], ST: ["strength", "threat"],
+      WO: ["weakness", "opportunity"], WT: ["weakness", "threat"]
+    } as const;
+    for (const [i, item] of sip.narrative.monitoringItems.entries()) {
+      if (!item.indicatorId.trim() || !item.measure.trim() || !item.reviewSchedule.trim() || !item.responsiblePerson.trim()) {
+        out.push({ severity: "warning", path: `narrative.monitoringItems.${i}`, message: "SMEA measure should identify its indicator, measure, schedule, and responsible person." });
+      }
+    }
+    for (const [i, item] of sip.narrative.riskItems.entries()) {
+      if (!item.risk.trim() || !item.mitigation.trim() || !item.owner.trim()) {
+        out.push({ severity: "warning", path: `narrative.riskItems.${i}`, message: "Risk entry should include a risk statement, mitigation, and owner." });
+      }
+    }
+    for (const [i, item] of sip.narrative.crossSWOTItems.entries()) {
+      const allowed = quadrantCategories[item.quadrant];
+      if (!item.strategy.trim() || !item.evidence.trim() || item.linkedEntryIds.length < 2) {
+        out.push({ severity: "warning", path: `narrative.crossSWOTItems.${i}`, message: "Cross-SWOT strategy needs at least two linked SWOT entries, a strategy, and supporting rationale." });
+      }
+      for (const id of item.linkedEntryIds) {
+        const entry = swotById.get(id);
+        if (!entry) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `Linked SWOT entry ${id} does not exist.` });
+        else if (!allowed.some(category => category === entry.category)) out.push({ severity: "error", path: `narrative.crossSWOTItems.${i}.linkedEntryIds`, message: `SWOT category ${entry.category} does not belong in the ${item.quadrant} quadrant.` });
+      }
+    }
+  }
   return out;
 }
