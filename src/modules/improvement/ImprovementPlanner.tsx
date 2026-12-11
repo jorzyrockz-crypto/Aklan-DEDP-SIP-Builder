@@ -13,8 +13,7 @@ function createChallenge(entry: SWOTEntry, sip: SchoolSIP): ImprovementChallenge
     id: id("challenge"), indicatorId: entry.indicatorId ?? "", sourceSwotEntryId: entry.id,
     title: entry.title, baseline: record?.baseline ? {...record.baseline} : blankValue(),
     target: record?.targets?.[0] ? {...record.targets[0]} : blankValue(), actual: blankValue(),
-    gapAnalysis: "", challengeStatement: entry.description, rootCauses: entry.rootCause.trim()
-      ? [{ id: id("cause"), statement: entry.rootCause, evidence: entry.evidence, category: "Other" }] : [],
+    gapAnalysis: "", challengeStatement: entry.description, rootCauses: [],
     strategicDirections: entry.strategicResponse.trim() ? [entry.strategicResponse] : [], status: "draft"
   };
 }
@@ -109,7 +108,7 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
                 const raw=e.target.value; updateChallenge({...active,[field]:{...active[field],value:raw===""?null:raw,status:raw===""?"missing":active[field].status==="missing"?"unverified":active[field].status,source:raw===""?"none":active[field].source==="none"?"manual-entry":active[field].source}});
               }} placeholder="Leave blank if unknown"/></label>)}
             </div>
-            <div className="challenge-subsection"><div><h4>Root-cause analysis</h4><p className="muted small">Record a contributing factor only when the team can explain and support it with evidence.</p></div>
+            <div className="challenge-subsection"><div><h4>Root-cause analysis</h4><p className="muted small">SWOT evidence supports the weakness, not automatically its cause. Add each contributing factor separately with its own evidence.</p></div>
               <div className="cause-entry">
                 <label>Cause category<select value={causeCategory} onChange={e=>setCauseCategory(e.target.value)}>{rootCategories.map(item=><option key={item}>{item}</option>)}</select></label>
                 <label>Possible root cause<input value={causeText} onChange={e=>setCauseText(e.target.value)} placeholder="What condition contributes to the challenge?"/></label>
