@@ -1,5 +1,6 @@
 import type { DataValue, SchoolSIP } from "./sip";
 import { validateFundingAllocation } from "./finance";
+import { findIndicator } from "./indicatorCatalog";
 
 export interface ValidationIssue {
   severity: "error" | "warning";
@@ -33,8 +34,32 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
     }
   }
   const ppaIds = new Set(sip.planningPPAs.map(p => p.id));
+  const challengeIds = new Set(sip.challenges.map(challenge => challenge.id));
+  const swotIds = new Set((sip.swotEntries ?? []).map(entry => entry.id));
+  for (const [id, target] of Object.entries(sip.targets)) {
+    if (target.indicatorId !== id) out.push({ severity: "error", path: "targets." + id + ".indicatorId", message: "Target record key and indicator ID must match." });
+    if (target.source !== "NEW" && !findIndicator(sip.school.schoolLevel, target.indicatorId)) {
+      out.push({ severity: "warning", path: "targets." + id + ".indicatorId", message: "Selected indicator is not present in the current school-level QBEDP catalog; verify the catalog mapping or mark the indicator as new." });
+    }
+  }
+  for (const [i, challenge] of sip.challenges.entries()) {
+    if (!findIndicator(sip.school.schoolLevel, challenge.indicatorId)) out.push({ severity: "error", path: "challenges." + i + ".indicatorId", message: "Improvement challenge must reference a valid QBEDP indicator for this school level." });
+    if (challenge.sourceSwotEntryId && !swotIds.has(challenge.sourceSwotEntryId)) out.push({ severity: "error", path: "challenges." + i + ".sourceSwotEntryId", message: "Improvement challenge references a SWOT entry that does not exist." });
+    if (!sip.targets[challenge.indicatorId]) out.push({ severity: "warning", path: "challenges." + i + ".indicatorId", message: "Add the linked QBEDP indicator to Targets & Baselines so the challenge can be traced to a baseline and annual targets." });
+  }
+  for (const [i, ppa] of sip.planningPPAs.entries()) {
+    for (const id of ppa.linkedChallengeIds) if (!challengeIds.has(id)) out.push({ severity: "error", path: "planningPPAs." + i + ".linkedChallengeIds", message: "PPA references missing improvement challenge " + id + "." });
+    for (const id of ppa.linkedIndicatorIds) if (!findIndicator(sip.school.schoolLevel, id)) out.push({ severity: "error", path: "planningPPAs." + i + ".linkedIndicatorIds", message: "PPA references QBEDP indicator " + id + " that is not in the current school-level catalog." });
+    for (const challengeId of ppa.linkedChallengeIds) {
+      const challenge = sip.challenges.find(item => item.id === challengeId);
+      if (challenge && !ppa.linkedIndicatorIds.includes(challenge.indicatorId)) out.push({ severity: "warning", path: "planningPPAs." + i + ".linkedIndicatorIds", message: "PPA should include the QBEDP indicator " + challenge.indicatorId + " linked to challenge " + challengeId + "." });
+    }
+  }
   for (const [i, line] of sip.financialPlan.lines.entries()) {
-    if (!ppaIds.has(line.ppaId)) out.push({ severity: "error", path: `financialPlan.lines.${i}.ppaId`, message: "Financial plan line must link to an existing planning PPA." });
+    const linkedPPA = sip.planningPPAs.find(ppa => ppa.id === line.ppaId);
+    if (!ppaIds.has(line.ppaId)) out.push({ severity: "error", path: "financialPlan.lines." + i + ".ppaId", message: "Financial plan line must link to an existing planning PPA." });
+    if (!findIndicator(sip.school.schoolLevel, line.indicatorId)) out.push({ severity: "error", path: "financialPlan.lines." + i + ".indicatorId", message: "Financial Plan line must reference a valid QBEDP indicator for this school level." });
+    if (linkedPPA && !linkedPPA.linkedIndicatorIds.includes(line.indicatorId)) out.push({ severity: "warning", path: "financialPlan.lines." + i + ".indicatorId", message: "Financial Plan indicator is not listed among the linked indicators of its PPA." });
     for (const allocation of line.allocations) {
       for (const field of ["proposedCentavos", "approvedCentavos", "obligatedCentavos", "disbursedCentavos", "actualExpenseCentavos", "liquidatedCentavos"] as const) {
         const amount = allocation[field];
@@ -45,7 +70,11 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
   const lineIds = new Set(sip.financialPlan.lines.map(line => line.id));
   for (const [i, activity] of sip.financialPlan.aipActivities.entries()) {
     if (!ppaIds.has(activity.ppaId)) out.push({ severity: "error", path: `financialPlan.aipActivities.${i}.ppaId`, message: "AIP activity must link to an existing planning PPA." });
-    if (activity.financialPlanLineId && !lineIds.has(activity.financialPlanLineId)) out.push({ severity: "error", path: `financialPlan.aipActivities.${i}.financialPlanLineId`, message: "AIP activity references a missing financial plan line." });
+    if (activity.financialPlanLineId && !lineIds.has(activity.financialPlanLineId)) out.push({ severity: "error", path: "financialPlan.aipActivities." + i + ".financialPlanLineId", message: "AIP activity references a missing financial plan line." });
+    if (activity.financialPlanLineId) {
+      const linkedLine = sip.financialPlan.lines.find(line => line.id === activity.financialPlanLineId);
+      if (linkedLine && linkedLine.ppaId !== activity.ppaId) out.push({ severity: "error", path: "financialPlan.aipActivities." + i + ".financialPlanLineId", message: "AIP activity and linked Financial Plan line must reference the same PPA." });
+    }
     activity.allocations.forEach((allocation, j) => validateFundingAllocation(allocation).forEach(message => out.push({ severity: "error", path: `financialPlan.aipActivities.${i}.allocations.${j}`, message })));
   }
   const ids = sip.financialPlan.aipActivities.map(a => a.id);
