@@ -14,7 +14,7 @@ export interface TargetRecord {
   indicatorId: string;
   source: "SIP" | "NEW" | "NA";
   baseline: DataValue;
-  targets: [DataValue, DataValue, DataValue];
+  targets: DataValue[];
   remarks: string;
   naReason?: string;
 }
