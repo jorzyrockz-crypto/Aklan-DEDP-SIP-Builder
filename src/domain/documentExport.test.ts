@@ -65,6 +65,24 @@ describe("document export mapping", () => {
     expect(model.stockTakingRows[0]).toMatchObject({ indicatorId: "stock_o1_1", action: "continue", attributedPAPs: "Project SALIKSIK Guro", sourceSheet: "Stock Taking -Outcome 1", sourceRow: 6 });
   });
 
+  it("preserves conditional school applicability decisions in document exports", () => {
+    const model = buildDocumentExportModel({
+      ...sip,
+      stockTakingReviews: [{
+        id: "stock-conditional", indicatorId: "stock_o4_3", component: "English",
+        action: "not-applicable", attributedPAPs: "",
+        reason: "The school offers Kindergarten to Grade 6 only.",
+        applicability: "not-applicable",
+        applicabilityReason: "Grade 10 is outside the school's grade offerings."
+      }]
+    });
+    expect(model.stockTakingRows[0]).toMatchObject({
+      action: "not-applicable",
+      applicability: "not-applicable",
+      applicabilityReason: "Grade 10 is outside the school's grade offerings."
+    });
+  });
+
   it("exports workbook-aligned challenge fields and root-cause evidence", () => {
     const model = buildDocumentExportModel(sip);
     expect(model.challengeRows[0]).toMatchObject({ keyMajorChallenge: "Persistent reading proficiency gap", immediateChallenge: "Limited guided reading sessions" });
