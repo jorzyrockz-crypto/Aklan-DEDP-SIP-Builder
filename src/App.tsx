@@ -4,6 +4,7 @@ import { loadSchool, saveSchool } from "./data/database";
 import { navigation, type NavigationId } from "./app/navigation";
 import { Dashboard } from "./modules/dashboard/Dashboard";
 import { DocumentStudio } from "./modules/documents/DocumentStudio";
+import { SchoolProfileEditor } from "./modules/school/SchoolProfileEditor";
 
 const initialSchool = {
   id: "new-school", name: "Your School Name", schoolId: "", schoolLevel: "K6" as const,
@@ -26,7 +27,7 @@ export default function App() {
       <div className="page-wrap">
         {page === "dashboard" && <Dashboard sip={sip}/>}
         {page === "documents" && <DocumentStudio sip={sip}/>}
-        {page === "school" && <section className="panel"><h2>School Profile</h2><label>School name<input value={sip.school.name} onChange={e => setSip(s => ({...s, school:{...s.school,name:e.target.value}}))}/></label><label>School ID<input value={sip.school.schoolId} onChange={e => setSip(s => ({...s, school:{...s.school,schoolId:e.target.value}}))}/></label><label>School head<input value={sip.school.schoolHead} onChange={e => setSip(s => ({...s, school:{...s.school,schoolHead:e.target.value}}))}/></label></section>}
+        {page === "school" && <SchoolProfileEditor sip={sip} onChange={setSip}/>}
         {!["dashboard","documents","school"].includes(page) && <section className="panel"><p className="eyebrow">{page.toUpperCase()}</p><h2>{navigation.find(n => n.id === page)?.label}</h2><p className="muted">This workspace module is being connected to the validated SIP data model.</p></section>}
       </div>
     </main>
