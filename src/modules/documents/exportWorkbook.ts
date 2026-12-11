@@ -11,7 +11,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     { header: "PPA Code", key: "code", width: 18 }, { header: "Program / Project", key: "name", width: 34 },
     { header: "Acronym", key: "acronym", width: 16 }, { header: "QBEDP Outcome", key: "outcome", width: 16 },
     { header: "Lead Person", key: "leadPerson", width: 24 }, { header: "Beneficiaries", key: "beneficiaries", width: 28 },
-    { header: "Description", key: "description", width: 42 }, { header: "Start Date", key: "startDate", width: 15 },
+    { header: "Description", key: "description", width: 42 }, { header: "Strategic Direction", key: "strategicDirection", width: 42 }, { header: "Strategic Intervention", key: "strategicIntervention", width: 42 }, { header: "Start Date", key: "startDate", width: 15 },
     { header: "End Date", key: "endDate", width: 15 }, { header: "Linked Indicator IDs", key: "linkedIndicators", width: 28 },
     { header: "Linked Challenge IDs", key: "linkedChallenges", width: 28 },
     { header: "Expected Outputs (description | measure | target | verification)", key: "outputs", width: 60 },
@@ -27,7 +27,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     { header: "QBEDP Indicator", key: "indicatorTitle", width: 38 },
     { header: "PPA Code", key: "ppaCode", width: 18 },
     { header: "PPA / Strategy", key: "ppaName", width: 34 },
-    { header: "Objective", key: "objective", width: 34 },
+    { header: "Strategy", key: "strategy", width: 38 }, { header: "Objectives and PPAs / Interventions", key: "objective", width: 42 },
     { header: "Expected Output", key: "expectedOutput", width: 34 },
     { header: "Performance Indicator", key: "performanceIndicator", width: 30 },
     ...fy.map(y => ({ header: `${y} Physical Target`, key: `physical_${y}`, width: 19 })),
@@ -36,7 +36,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   for (const r of model.financialRows) {
     const item: Record<string, string | number | null> = {
       outcome: r.outcome === null ? "Not mapped" : r.outcome, indicatorId: r.indicatorId, indicatorTitle: r.indicatorTitle,
-      ppaCode: r.ppaCode, ppaName: r.ppaName, objective: r.objective,
+      ppaCode: r.ppaCode, ppaName: r.ppaName, strategy: r.strategy, objective: r.objective,
       expectedOutput: r.expectedOutput, performanceIndicator: r.performanceIndicator
     };
     for (const y of fy) {
@@ -83,15 +83,27 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   styleSheet(funding);
   const swot = workbook.addWorksheet("SWOT Analysis");
   swot.columns = [
-    { header: "Category", key: "category", width: 18 }, { header: "Title", key: "title", width: 30 },
+    { header: "SWOT Scope", key: "scope", width: 20 }, { header: "Category", key: "category", width: 18 }, { header: "Title", key: "title", width: 30 },
     { header: "Analysis", key: "description", width: 56 }, { header: "Evidence / Source", key: "evidence", width: 38 },
-    { header: "QBEDP Indicator ID", key: "indicatorId", width: 22 },
+    { header: "QBEDP Indicator ID", key: "indicatorId", width: 22 }, { header: "Existing Strategies / Attributed Interventions", key: "attributedInterventions", width: 48 },
     { header: "Possible Root Cause", key: "rootCause", width: 38 },
     { header: "Strategic Response", key: "strategicResponse", width: 42 },
     { header: "Review Status", key: "status", width: 16 }
   ];
   model.swotRows.forEach(r => swot.addRow(r));
   styleSheet(swot);
+  const challenges = workbook.addWorksheet("Key and Immediate Challenges");
+  challenges.columns = [
+    { header: "QBEDP Indicator ID", key: "indicatorId", width: 22 }, { header: "QBEDP Indicator", key: "indicatorTitle", width: 40 },
+    { header: "Key Major Challenge (Strategic / Systemic)", key: "keyMajorChallenge", width: 48 },
+    { header: "Immediate Challenge (Operational)", key: "immediateChallenge", width: 48 },
+    { header: "Baseline", key: "baseline", width: 18 }, { header: "Target", key: "target", width: 18 },
+    { header: "Actual", key: "actual", width: 18 }, { header: "Gap Analysis", key: "gapAnalysis", width: 42 },
+    { header: "Root Causes and Evidence", key: "rootCauses", width: 48 }, { header: "Strategic Directions", key: "strategicDirections", width: 42 },
+    { header: "Status", key: "status", width: 16 }
+  ];
+  model.challengeRows.forEach(r => challenges.addRow(r));
+  styleSheet(challenges);
   const narrative = workbook.addWorksheet("SIP Narrative");
   narrative.columns = [
     { header: "SIP Chapter / Section", key: "section", width: 42 },
