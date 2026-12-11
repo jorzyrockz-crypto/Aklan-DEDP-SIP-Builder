@@ -195,7 +195,7 @@ export function createEmptyFinancialPlan(start: number, end: number): FinancialP
 export function createEmptySchoolSIP(school: SchoolProfile): SchoolSIP {
   return {
     id: school.id, version: 1, school, targets: {}, ppas: [], challenges: [],
-    planningPPAs: [], narrative: createEmptyNarrative(), financialPlan: createEmptyFinancialPlan(school.planningStartYear, school.planningEndYear),
+    planningPPAs: [], narrative: createEmptyNarrative(), financialPlan: createEmptyFinancialPlan(school.planningStartYear, Math.min(school.planningStartYear + 2, school.planningEndYear)),
     updatedAt: new Date().toISOString()
   };
 }
