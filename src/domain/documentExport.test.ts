@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDocumentExportModel } from "./documentExport";
-import { createEmptyNarrative, type SchoolSIP } from "./sip";
+import { createEmptyNarrative, createEmptySchoolSIP, type SchoolSIP } from "./sip";
 
 const sip: SchoolSIP = {
   id: "school-1", version: 1, updatedAt: "2026-12-11T00:00:00.000Z",
@@ -44,6 +44,20 @@ const sip: SchoolSIP = {
     }]
   }
 };
+
+describe("planning horizon and financial cycle", () => {
+  it("keeps the ten-year SIP horizon separate from the initial three-year financial plan", () => {
+    const school = {
+      id: "new-school", name: "Sample Elementary School", schoolId: "123456", schoolLevel: "K6" as const,
+      district: "Sample District", division: "Aklan", region: "VI", schoolHead: "",
+      schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2035
+    };
+    const created = createEmptySchoolSIP(school);
+    expect(created.school.planningEndYear).toBe(2035);
+    expect(created.financialPlan.periodStart).toBe(2026);
+    expect(created.financialPlan.periodEnd).toBe(2028);
+  });
+});
 
 describe("document export mapping", () => {
   it("exports PPA directory details and preserves linked records", () => {
