@@ -41,6 +41,18 @@ export interface PPARecord {
   description: string;
   status: "draft" | "for-review" | "approved" | "archived";
 }
+export type SWOTCategory = "strength" | "weakness" | "opportunity" | "threat";
+export interface SWOTEntry {
+  id: string;
+  category: SWOTCategory;
+  title: string;
+  description: string;
+  evidence: string;
+  indicatorId?: string;
+  rootCause: string;
+  strategicResponse: string;
+  status: "draft" | "validated";
+}
 export interface SchoolSIP {
   id: string;
   version: number;
@@ -48,6 +60,7 @@ export interface SchoolSIP {
   targets: Record<string, TargetRecord>;
   ppas: PPARecord[];
   challenges: ImprovementChallenge[];
+  swotEntries?: SWOTEntry[];
   planningPPAs: PlanningPPA[];
   financialPlan: FinancialPlan;
   legacyPayload?: Record<string, unknown>;
