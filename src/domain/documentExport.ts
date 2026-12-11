@@ -2,15 +2,16 @@ import type { SchoolSIP, DataValue, FundingAllocation, FundingSource, SIPNarrati
 import { findIndicator } from "./indicatorCatalog";
 
 export interface ExportIssue { severity: "error" | "warning"; message: string; }
-export interface ExportSWOTRow { category: string; title: string; description: string; evidence: string; indicatorId: string; rootCause: string; strategicResponse: string; status: string; }
+export interface ExportSWOTRow { scope: string; category: string; title: string; description: string; evidence: string; indicatorId: string; attributedInterventions: string; rootCause: string; strategicResponse: string; status: string; }
+export interface ExportChallengeRow { indicatorId: string; indicatorTitle: string; keyMajorChallenge: string; immediateChallenge: string; baseline: string; target: string; actual: string; gapAnalysis: string; rootCauses: string; strategicDirections: string; status: string; }
 export interface ExportPPARow {
   code: string; name: string; acronym: string; outcome: number; leadPerson: string;
-  beneficiaries: string; description: string; startDate: string; endDate: string;
+  beneficiaries: string; description: string; strategicDirection: string; strategicIntervention: string; startDate: string; endDate: string;
   linkedIndicators: string; linkedChallenges: string; outputs: string; status: string;
 }
 export interface ExportFinancialRow {
   outcome: number | null; indicatorId: string; indicatorTitle: string; ppaName: string; ppaCode: string;
-  objective: string; expectedOutput: string; performanceIndicator: string;
+  strategy: string; objective: string; expectedOutput: string; performanceIndicator: string;
   physicalTargets: Record<number, number | null>;
   approvedCentavos: Record<number, number | null>;
   fundingSources: Record<number, FundingSource[]>;
@@ -28,7 +29,7 @@ export interface ExportFundingRow {
   evidence: string; referenceNumber: string; remarks: string;
 }
 export interface DocumentExportModel {
-  school: SchoolSIP["school"]; fiscalYears: number[]; swotRows: ExportSWOTRow[]; ppaRows: ExportPPARow[];
+  school: SchoolSIP["school"]; fiscalYears: number[]; swotRows: ExportSWOTRow[]; challengeRows: ExportChallengeRow[]; ppaRows: ExportPPARow[];
   financialRows: ExportFinancialRow[]; aipRows: ExportAIPRow[]; fundingRows: ExportFundingRow[];
   narrative: SIPNarrative; issues: ExportIssue[]; generatedAt: string; missingOrFlaggedValues: number;
 }
@@ -57,10 +58,18 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
   const issues: ExportIssue[] = [];
   const years = Array.from({ length: Math.max(0, sip.financialPlan.periodEnd - sip.financialPlan.periodStart + 1) }, (_, i) => sip.financialPlan.periodStart + i);
   const ppaById = new Map(sip.planningPPAs.map(p => [p.id, p]));
-  const swotRows: ExportSWOTRow[] = (sip.swotEntries ?? []).map(entry => ({ category: entry.category, title: entry.title, description: entry.description, evidence: entry.evidence, indicatorId: entry.indicatorId ?? "", rootCause: entry.rootCause, strategicResponse: entry.strategicResponse, status: entry.status }));
+  const allSwotEntries = [...(sip.swotEntries ?? []).map(entry => ({ ...entry, scope: entry.scope ?? "indicator" as const })), ...(sip.organizationalSwotEntries ?? []).map(entry => ({ ...entry, scope: "organizational" as const }))];
+  const swotRows: ExportSWOTRow[] = allSwotEntries.map(entry => ({ scope: entry.scope, category: entry.category, title: entry.title, description: entry.description, evidence: entry.evidence, indicatorId: entry.indicatorId ?? "", attributedInterventions: entry.attributedInterventions ?? "", rootCause: entry.rootCause, strategicResponse: entry.strategicResponse, status: entry.status }));
+  const challengeRows: ExportChallengeRow[] = sip.challenges.map(challenge => ({
+    indicatorId: challenge.indicatorId, indicatorTitle: findIndicator(sip.school.schoolLevel, challenge.indicatorId)?.title ?? "",
+    keyMajorChallenge: challenge.keyMajorChallenge ?? challenge.title, immediateChallenge: challenge.immediateChallenge ?? challenge.challengeStatement,
+    baseline: valueForExport(challenge.baseline), target: valueForExport(challenge.target), actual: valueForExport(challenge.actual),
+    gapAnalysis: challenge.gapAnalysis, rootCauses: challenge.rootCauses.map(cause => `${cause.category}: ${cause.statement} (Evidence: ${cause.evidence})`).join("\n"),
+    strategicDirections: challenge.strategicDirections.join("\n"), status: challenge.status
+  }));
   const ppaRows: ExportPPARow[] = sip.planningPPAs.map(p => ({
     code: p.code, name: p.name, acronym: p.acronym, outcome: p.outcome, leadPerson: p.leadPerson,
-    beneficiaries: p.beneficiaries, description: p.description, startDate: p.startDate, endDate: p.endDate,
+    beneficiaries: p.beneficiaries, description: p.description, strategicDirection: p.strategicDirection ?? "", strategicIntervention: p.strategicIntervention ?? "", startDate: p.startDate, endDate: p.endDate,
     linkedIndicators: p.linkedIndicatorIds.join(", "), linkedChallenges: p.linkedChallengeIds.join(", "),
     outputs: p.outputs.map(o => [o.description, o.measure, o.target, o.verificationSource].filter(Boolean).join(" | ")).join("\n"),
     status: p.status
@@ -83,7 +92,7 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     return { outcome: indicator && typeof indicator.outcome === "number" ? indicator.outcome : null,
       indicatorId: line.indicatorId, indicatorTitle: indicator?.title ?? "Indicator title not loaded",
       ppaName: ppa?.name ?? "PPA not found", ppaCode: ppa?.code ?? line.ppaId,
-      objective: line.objective, expectedOutput: line.expectedOutput, performanceIndicator: line.performanceIndicator,
+      strategy: line.strategy ?? "", objective: line.objective, expectedOutput: line.expectedOutput, performanceIndicator: line.performanceIndicator,
       physicalTargets: targets, approvedCentavos: approved, fundingSources: sources };
   });
   const aipRows: ExportAIPRow[] = sip.financialPlan.aipActivities.map(activity => {
@@ -126,6 +135,6 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     if (!field.text.trim() || field.status !== "reviewed") flagged++;
     if (field.status === "reviewed" && !field.evidence.trim()) issues.push({ severity: "warning", message: `Narrative section ${key} is marked reviewed but has no evidence reference.` });
   }
-  return { school: sip.school, fiscalYears: years, swotRows, ppaRows, financialRows, aipRows, fundingRows, narrative,
+  return { school: sip.school, fiscalYears: years, swotRows, challengeRows, ppaRows, financialRows, aipRows, fundingRows, narrative,
     issues, generatedAt: new Date().toISOString(), missingOrFlaggedValues: flagged };
 }
