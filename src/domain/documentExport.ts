@@ -1,4 +1,4 @@
-import type { SchoolSIP, DataValue, FundingAllocation, FundingSource } from "./sip";
+import type { SchoolSIP, DataValue, FundingAllocation, FundingSource, SIPNarrative, SIPNarrativeField } from "./sip";
 import { findIndicator } from "./indicatorCatalog";
 
 export interface ExportIssue { severity: "error" | "warning"; message: string; }
@@ -29,7 +29,7 @@ export interface ExportFundingRow {
 export interface DocumentExportModel {
   school: SchoolSIP["school"]; fiscalYears: number[]; ppaRows: ExportPPARow[];
   financialRows: ExportFinancialRow[]; aipRows: ExportAIPRow[]; fundingRows: ExportFundingRow[];
-  issues: ExportIssue[]; generatedAt: string; missingOrFlaggedValues: number;
+  narrative: SIPNarrative; issues: ExportIssue[]; generatedAt: string; missingOrFlaggedValues: number;
 }
 function addKnown(values: Array<number | null>): number | null {
   if (values.length === 0 || values.some(v => v === null)) return null;
