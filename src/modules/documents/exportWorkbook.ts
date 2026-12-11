@@ -156,7 +156,9 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     ["Financial Plan Rows", model.financialRows.length], ["AIP Activities", model.aipRows.length],
     ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],
     ["Narrative Sections Drafted", narrativeSections.filter(([, value]) => value.text.trim()).length],
-    ["Planning Team Members", model.narrative.planningTeam.length],\n    ["SMEA Measures", model.narrative.monitoringItems.length], ["Risk Register Entries", model.narrative.riskItems.length],\n    ["Cross-SWOT Strategies", model.narrative.crossSWOTItems.length],
+    ["Planning Team Members", model.narrative.planningTeam.length],
+    ["SMEA Measures", model.narrative.monitoringItems.length], ["Risk Register Entries", model.narrative.riskItems.length],
+    ["Cross-SWOT Strategies", model.narrative.crossSWOTItems.length],
     ["Flagged Values", model.missingOrFlaggedValues]
   ]);
   for (const issue of model.issues) notes.addRow([issue.severity.toUpperCase(), issue.message]);
