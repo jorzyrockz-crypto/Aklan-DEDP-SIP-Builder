@@ -41,6 +41,14 @@ The original source data has been imported from `antoninotolentino2022-boop/akla
 - SWOT records are stored in the school's local SIP record. Older saved records without SWOT data remain compatible.
 - No sample narrative or invented school statistic is automatically inserted.
 
+## Improvement Planning delivered in foundation branch
+
+- Added a challenge workspace that can convert validated, evidence-backed SWOT weaknesses into improvement challenges without duplicating existing links.
+- Challenge records support a QBEDP indicator link, challenge statement, gap analysis, baseline/target/actual fields, documented root causes with category and evidence, and strategic directions.
+- When a weakness is linked to a selected QBEDP target, its baseline and first annual target are copied as starting references; actual remains blank. No numeric gap is calculated or invented.
+- Challenges can also be created manually and remain in draft until reviewed.
+- A challenge can create a linked draft PPA record. The draft is not treated as approved or funded; its outputs, lead, beneficiaries, dates, and other details still require completion.
+
 ## Data integrity rules
 
 - Never synthesize school enrolment, staffing, reading, nutrition, risk, or achievement data.
