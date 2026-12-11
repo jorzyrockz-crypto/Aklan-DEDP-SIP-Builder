@@ -81,6 +81,17 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     evidence: r.evidence, referenceNumber: r.referenceNumber, remarks: r.remarks
   }));
   styleSheet(funding);
+  const swot = workbook.addWorksheet("SWOT Analysis");
+  swot.columns = [
+    { header: "Category", key: "category", width: 18 }, { header: "Title", key: "title", width: 30 },
+    { header: "Analysis", key: "description", width: 56 }, { header: "Evidence / Source", key: "evidence", width: 38 },
+    { header: "QBEDP Indicator ID", key: "indicatorId", width: 22 },
+    { header: "Possible Root Cause", key: "rootCause", width: 38 },
+    { header: "Strategic Response", key: "strategicResponse", width: 42 },
+    { header: "Review Status", key: "status", width: 16 }
+  ];
+  model.swotRows.forEach(r => swot.addRow(r));
+  styleSheet(swot);
   const narrative = workbook.addWorksheet("SIP Narrative");
   narrative.columns = [
     { header: "SIP Chapter / Section", key: "section", width: 42 },
