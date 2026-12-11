@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { getIndicators } from "../../domain/indicatorCatalog";
 import type { SchoolSIP, SWOTCategory, SWOTEntry } from "../../domain/sip";
+import { validateSWOTEntry } from "../../domain/swot";
 
 const categories: { id: SWOTCategory; title: string; hint: string }[] = [
   { id: "strength", title: "Strengths", hint: "Internal capabilities or practices supported by evidence." },
@@ -21,7 +22,7 @@ export function SWOTWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (ne
   const indicators = useMemo(() => getIndicators(sip.school.schoolLevel), [sip.school.schoolLevel]);
   const selectedIndicator = (id?: string) => id ? indicators.find(item => item.id === id) : undefined;
   function saveEntry() {
-    if (!editing || !editing.title.trim() || !editing.description.trim() || !editing.evidence.trim()) return;
+    if (!editing || validateSWOTEntry(editing).length > 0) return;
     const next = entries.some(item => item.id === editing.id)
       ? entries.map(item => item.id === editing.id ? editing : item)
       : [...entries, editing];
@@ -52,7 +53,7 @@ export function SWOTWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (ne
       <label>Possible root cause / contributing factor<input value={editing.rootCause} onChange={e=>setEditing({...editing,rootCause:e.target.value})} placeholder="Leave blank if not yet established"/></label>
       <label>Strategic response / implication<input value={editing.strategicResponse} onChange={e=>setEditing({...editing,strategicResponse:e.target.value})} placeholder="Possible response for further planning"/></label>
       <div className="swot-editor-actions"><label className="swot-status">Review status<select value={editing.status} onChange={e=>setEditing({...editing,status:e.target.value as SWOTEntry["status"]})}><option value="draft">Draft</option><option value="validated">Validated</option></select></label>
-        <button type="button" onClick={saveEntry} disabled={!editing.title.trim() || !editing.description.trim() || !editing.evidence.trim()}>Save entry</button></div>
+        <button type="button" onClick={saveEntry} disabled={validateSWOTEntry(editing).length > 0}>Save entry</button></div>
       <p className="field-warning">Validation is a planning review status, not automatic proof. Confirm the evidence and interpretation with the school planning team.</p>
     </div>}
     <div className="swot-entry-list">{entries.filter(item=>item.category===category).map(item=><article className="swot-entry" key={item.id}>
