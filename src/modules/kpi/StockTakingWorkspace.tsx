@@ -60,7 +60,7 @@ export function StockTakingWorkspace({ sip, onChange }: { sip: SchoolSIP; onChan
     <div className="improvement-layout">
       <aside className="improvement-list">
         <strong>QBEDP indicators</strong>
-        {filtered.map(item=><button type="button" key={item.id} className={selectedId===item.id?"active":""} onClick={()=>{setSelectedId(item.id);setComponent("");setApplicability("");setApplicabilityReason("");setReason("");setAttributedPAPs("");}}>
+        {filtered.map(item=><button type="button" key={item.id} className={selectedId===item.id?"active":""} onClick={()=>{setSelectedId(item.id);setComponent("");setApplicability(undefined);setApplicabilityReason("");setReason("");setAttributedPAPs("");}}>
           <span>{item.no}. {item.title}</span><small>{getStockTakingOutcomeTitle(item.outcome)} · {reviews.filter(r=>r.indicatorId===item.id).length} decisions</small>
         </button>)}
       </aside>
