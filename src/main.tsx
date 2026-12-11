@@ -5,8 +5,8 @@ import "./styles.css";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
-      scope: import.meta.env.BASE_URL
+    void navigator.serviceWorker.register("./sw.js", {
+      scope: "./"
     }).catch(error => console.warn("Offline app-shell registration failed:", error));
   });
 }
