@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDocumentExportModel } from "./documentExport";
-import type { SchoolSIP } from "./sip";
+import { createEmptyNarrative, type SchoolSIP } from "./sip";
 
 const sip: SchoolSIP = {
   id: "school-1", version: 1, updatedAt: "2026-12-11T00:00:00.000Z",
@@ -71,6 +71,17 @@ describe("document export mapping", () => {
     expect(model.narrative.schoolIntroduction.status).toBe("draft");
     expect(model.narrative.planningTeam).toEqual([]);
     expect(model.swotRows).toEqual([]);
+  });
+
+  it("preserves structured SMEA, risk, and Cross-SWOT records", () => {
+    const narrative = createEmptyNarrative();
+    narrative.monitoringItems.push({ id: "m1", indicatorId: "QBEDP-1", measure: "Learners served", reviewSchedule: "Quarterly", responsiblePerson: "School Head", evidenceSource: "SMEA", adjustmentTrigger: "Target missed" });
+    narrative.riskItems.push({ id: "r1", risk: "Classroom access disruption", likelihood: "Medium", impact: "High", mitigation: "Preventive maintenance", contingency: "Temporary learning space", owner: "School Head", reviewTrigger: "Damage reported", evidence: "Risk assessment" });
+    narrative.crossSWOTItems.push({ id: "c1", quadrant: "SO", linkedEntryIds: ["sw1", "op1"], strategy: "Use community partnership to extend reading support", evidence: "Consultation minutes" });
+    const model = buildDocumentExportModel({ ...sip, narrative });
+    expect(model.narrative.monitoringItems[0].reviewSchedule).toBe("Quarterly");
+    expect(model.narrative.riskItems[0].mitigation).toBe("Preventive maintenance");
+    expect(model.narrative.crossSWOTItems[0].quadrant).toBe("SO");
   });
 
   it("exports all funding stages with source, evidence, and references", () => {
