@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SchoolSIP, SIPMonitoringReview } from "../../domain/sip";
-import { createEmptyNarrative } from "../../domain/sip";
+import { createEmptyNarrative, getActiveMonitoringItemId } from "../../domain/sip";
 
 const newReview = (monitoringItemId: string): SIPMonitoringReview => ({
   id: crypto.randomUUID(), monitoringItemId, reviewDate: new Date().toISOString().slice(0, 10),
@@ -11,7 +11,8 @@ export function MonitoringWorkspace({ sip, onChange }: { sip: SchoolSIP; onChang
   const narrative = sip.narrative ?? createEmptyNarrative();
   const [selectedId, setSelectedId] = useState(narrative.monitoringItems[0]?.id ?? "");
   const reviews = narrative.monitoringReviews ?? [];
-  const selected = narrative.monitoringItems.find(item => item.id === selectedId);
+  const activeSelectedId = getActiveMonitoringItemId(narrative.monitoringItems, selectedId);
+  const selected = narrative.monitoringItems.find(item => item.id === activeSelectedId);
   function updateReview(review: SIPMonitoringReview) {
     const exists = reviews.some(item => item.id === review.id);
     const next = exists ? reviews.map(item => item.id === review.id ? review : item) : [...reviews, review];
@@ -32,7 +33,7 @@ export function MonitoringWorkspace({ sip, onChange }: { sip: SchoolSIP; onChang
     {narrative.monitoringItems.length === 0 ? <div className="settings-card"><strong>No monitoring measures yet.</strong><p>Add QBEDP-linked measures in SIP Narrative Chapters before recording accomplishments.</p></div> : <>
       <div className="settings-card">
         <label>Select SMEA measure
-          <select value={selectedId} onChange={event => setSelectedId(event.target.value)}>
+          <select value={activeSelectedId} onChange={event => setSelectedId(event.target.value)}>
             {narrative.monitoringItems.map(item => <option key={item.id} value={item.id}>{item.indicatorId || "No indicator"} — {item.measure || "Untitled measure"}</option>)}
           </select>
         </label>
@@ -44,7 +45,7 @@ export function MonitoringWorkspace({ sip, onChange }: { sip: SchoolSIP; onChang
         </div>}
         <button type="button" disabled={!selected} onClick={addReview}>+ Record monitoring review</button>
       </div>
-      {reviews.filter(review => review.monitoringItemId === selectedId).sort((a,b)=>b.reviewDate.localeCompare(a.reviewDate)).map(review => <article className="narrative-structured-card" key={review.id}>
+      {reviews.filter(review => review.monitoringItemId === activeSelectedId).sort((a,b)=>b.reviewDate.localeCompare(a.reviewDate)).map(review => <article className="narrative-structured-card" key={review.id}>
         <div className="section-head"><strong>Review dated {review.reviewDate || "Date not set"}</strong><button type="button" className="text-button" onClick={()=>removeReview(review.id)}>Remove</button></div>
         <div className="narrative-meta">
           <label>Review date<input type="date" value={review.reviewDate} onChange={event=>updateReview({...review,reviewDate:event.target.value})}/></label>
