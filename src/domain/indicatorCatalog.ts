@@ -1,4 +1,5 @@
 import rawCatalog from "../data/indicator-catalog.json";
+import { findStockTakingIndicator } from "./qbedpStocktaking";
 
 export interface IndicatorRecord {
   id: string;
@@ -15,7 +16,9 @@ export interface IndicatorCatalogDocument {
 }
 const catalog = rawCatalog as IndicatorCatalogDocument;
 export function getIndicators(level: SchoolLevel): IndicatorRecord[] { return catalog.levels[level] ?? []; }
-export function findIndicator(level: SchoolLevel, id: string): IndicatorRecord | undefined { return getIndicators(level).find(item => item.id === id); }
+export function findIndicator(level: SchoolLevel, id: string): IndicatorRecord | undefined {
+  return getIndicators(level).find(item => item.id === id) ?? findStockTakingIndicator(id) as IndicatorRecord | undefined;
+}
 export function getIndicatorsByOutcome(level: SchoolLevel, outcome: number): IndicatorRecord[] { return getIndicators(level).filter(item => item.outcome === outcome); }
 export function getOutcomeTitle(outcome: number): string { return catalog.outcomes[String(outcome)] ?? `Outcome ${outcome}`; }
 export function getCatalogMetadata(): IndicatorCatalogDocument["metadata"] { return catalog.metadata; }
