@@ -71,6 +71,16 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
       if (review.status === "completed" && !review.evidence.trim()) out.push({ severity: "warning", path: `narrative.monitoringReviews.${i}.evidence`, message: "Completed monitoring reviews should include evidence." });
       if (review.status === "needs-adjustment" && !review.correctiveAction.trim()) out.push({ severity: "warning", path: `narrative.monitoringReviews.${i}.correctiveAction`, message: "A review marked as needing adjustment should record the agreed corrective action." });
     }
+    const monitoringIds = new Set(sip.narrative.monitoringItems.map(item => item.id));
+    const reviewIds = new Set<string>();
+    for (const [i, review] of (sip.narrative.monitoringReviews ?? []).entries()) {
+      if (reviewIds.has(review.id)) out.push({ severity: "error", path: `narrative.monitoringReviews.${i}.id`, message: "Duplicate monitoring review IDs are not allowed." });
+      reviewIds.add(review.id);
+      if (!monitoringIds.has(review.monitoringItemId)) out.push({ severity: "error", path: `narrative.monitoringReviews.${i}.monitoringItemId`, message: "Monitoring review references a measure that no longer exists." });
+      if (!review.reviewDate || !/^\\d{4}-\\d{2}-\\d{2}$/.test(review.reviewDate)) out.push({ severity: "warning", path: `narrative.monitoringReviews.${i}.reviewDate`, message: "Monitoring review should have a valid review date." });
+      if (review.status === "completed" && !review.evidence.trim()) out.push({ severity: "warning", path: `narrative.monitoringReviews.${i}.evidence`, message: "Completed monitoring reviews should include evidence." });
+      if (review.status === "needs-adjustment" && !review.correctiveAction.trim()) out.push({ severity: "warning", path: `narrative.monitoringReviews.${i}.correctiveAction`, message: "A review marked as needing adjustment should record the agreed corrective action." });
+    }
     for (const [i, item] of sip.narrative.riskItems.entries()) {
       if (!item.risk.trim() || !item.mitigation.trim() || !item.owner.trim()) {
         out.push({ severity: "warning", path: `narrative.riskItems.${i}`, message: "Risk entry should include a risk statement, mitigation, and owner." });
