@@ -13,6 +13,7 @@ import { PPADirectory } from "./modules/ppa/PPADirectory";
 import { FinanceWorkspace } from "./modules/finance/FinanceWorkspace";
 import { SIPNarrativeWorkspace } from "./modules/narrative/SIPNarrativeWorkspace";
 import { SettingsWorkspace } from "./modules/settings/SettingsWorkspace";
+import { MonitoringWorkspace } from "./modules/monitoring/MonitoringWorkspace";
 
 const initialSchool = {
   id: "new-school", name: "Your School Name", schoolId: "", schoolLevel: "K6" as const,
@@ -44,7 +45,7 @@ export default function App() {
         {page === "finance" && <FinanceWorkspace sip={sip} onChange={setSip}/>}
         {page === "school" && <SchoolProfileEditor sip={sip} onChange={setSip}/>}
         {page === "settings" && <SettingsWorkspace/>}
-        {page === "monitoring" && <section className="panel"><p className="eyebrow">MONITORING & EVALUATION</p><h2>School monitoring</h2><p className="muted">Use the structured SMEA register in SIP Narrative Chapters to define monitoring measures, responsible persons, review schedules, and adjustment triggers. Accomplishment tracking is the next workspace to be completed.</p></section>}
+        {page === "monitoring" && <MonitoringWorkspace sip={sip} onChange={setSip}/>}
       </div>
     </main>
   </div>;
