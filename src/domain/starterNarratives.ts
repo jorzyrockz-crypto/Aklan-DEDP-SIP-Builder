@@ -14,7 +14,7 @@ interface StarterDocument {
   aliases: Record<string, string>;
   entries: Record<string, StarterNarrative>;
 }
-const source = rawStarters as StarterDocument;
+const source = rawStarters as unknown as StarterDocument;
 export function getStarterNarrative(indicatorId: string): StarterNarrative | undefined {
   return source.entries[indicatorId] ?? source.entries[source.aliases[indicatorId]];
 }
