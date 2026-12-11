@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { getIndicators } from "../../domain/indicatorCatalog";
+import { getStockTakingIndicators } from "../../domain/qbedpStocktaking";
 import type { SchoolSIP, SWOTCategory, SWOTEntry } from "../../domain/sip";
 import { validateSWOTEntry } from "../../domain/swot";
 
@@ -20,7 +20,7 @@ export function SWOTWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (ne
   const [scope, setScope] = useState<"indicator" | "organizational">("indicator");
   const [editing, setEditing] = useState<SWOTEntry | null>(null);
   const entries = scope === "organizational" ? (sip.organizationalSwotEntries ?? []) : (sip.swotEntries ?? []);
-  const indicators = useMemo(() => getIndicators(sip.school.schoolLevel), [sip.school.schoolLevel]);
+  const indicators = useMemo(() => getStockTakingIndicators(), []);
   const selectedIndicator = (id?: string) => id ? indicators.find(item => item.id === id) : undefined;
   function saveEntry() {
     if (!editing || validateSWOTEntry(editing).length > 0) return;
