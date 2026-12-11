@@ -46,9 +46,11 @@ export interface StockTakingReviewRecord {
   id: string;
   indicatorId: string;
   component: string;
-  action: "stop" | "continue" | "modify";
+  action: "stop" | "continue" | "modify" | "not-applicable";
   attributedPAPs: string;
   reason: string;
+  applicability?: "applicable" | "not-applicable";
+  applicabilityReason?: string;
 }
 export interface SWOTEntry {
   id: string;
