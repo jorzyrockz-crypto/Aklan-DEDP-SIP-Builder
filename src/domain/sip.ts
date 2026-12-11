@@ -55,18 +55,18 @@ export interface SWOTEntry {
 }
 export interface SIPNarrativeField { text: string; evidence: string; status: "draft" | "reviewed"; }
 export interface SIPPlanningTeamMember { name: string; role: string; sector: string; }
-export interface SIPNarrative {
+export interface SIPMonitoringItem { id: string; indicatorId: string; measure: string; reviewSchedule: string; responsiblePerson: string; evidenceSource: string; adjustmentTrigger: string; }\nexport interface SIPRiskItem { id: string; risk: string; likelihood: string; impact: string; mitigation: string; contingency: string; owner: string; reviewTrigger: string; evidence: string; }\nexport interface SIPCrossSWOTItem { id: string; quadrant: "SO" | "ST" | "WO" | "WT"; linkedEntryIds: string[]; strategy: string; evidence: string; }\nexport interface SIPNarrative {
   vision: SIPNarrativeField; mission: SIPNarrativeField; coreValues: SIPNarrativeField;
   schoolIntroduction: SIPNarrativeField; access: SIPNarrativeField; equityInclusion: SIPNarrativeField;
   quality: SIPNarrativeField; resilienceWellbeing: SIPNarrativeField; governance: SIPNarrativeField;
   monitoringEvaluation: SIPNarrativeField; riskManagement: SIPNarrativeField;
-  planningTeam: SIPPlanningTeamMember[];
+  planningTeam: SIPPlanningTeamMember[]; monitoringItems: SIPMonitoringItem[]; riskItems: SIPRiskItem[]; crossSWOTItems: SIPCrossSWOTItem[];
 }
 export function createEmptyNarrative(): SIPNarrative {
   const blank = (): SIPNarrativeField => ({ text: "", evidence: "", status: "draft" });
   return { vision: blank(), mission: blank(), coreValues: blank(), schoolIntroduction: blank(), access: blank(),
     equityInclusion: blank(), quality: blank(), resilienceWellbeing: blank(), governance: blank(),
-    monitoringEvaluation: blank(), riskManagement: blank(), planningTeam: [] };
+    monitoringEvaluation: blank(), riskManagement: blank(), planningTeam: [], monitoringItems: [], riskItems: [], crossSWOTItems: [] };
 }
 export interface SchoolSIP {
   id: string;
