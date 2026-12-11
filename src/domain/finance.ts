@@ -22,3 +22,13 @@ export function validateFundingAllocation(row: FundingAllocation): string[] {
   if (row.liquidatedCentavos !== null && row.actualExpenseCentavos !== null && row.liquidatedCentavos > row.actualExpenseCentavos) errors.push("Liquidated amount cannot exceed recorded actual expenses.");
   return errors;
 }
+export function phpToCentavos(raw: string): number | null {
+  if (raw.trim() === "") return null;
+  const amount = Number(raw);
+  if (!Number.isFinite(amount) || amount < 0) return null;
+  const cents = Math.round((amount + Number.EPSILON) * 100);
+  return Number.isSafeInteger(cents) ? cents : null;
+}
+export function centavosToPHP(value: number | null): string {
+  return value === null ? "" : (value / 100).toFixed(2);
+}
