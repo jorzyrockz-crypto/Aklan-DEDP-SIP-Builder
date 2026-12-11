@@ -85,9 +85,18 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
       SO: ["strength", "opportunity"], ST: ["strength", "threat"],
       WO: ["weakness", "opportunity"], WT: ["weakness", "threat"]
     } as const;
+    const monitoringItemIds = new Set<string>();
     for (const [i, item] of sip.narrative.monitoringItems.entries()) {
+      if (monitoringItemIds.has(item.id)) out.push({ severity: "error", path: `narrative.monitoringItems.${i}.id`, message: "Duplicate SMEA measure IDs are not allowed." });
+      monitoringItemIds.add(item.id);
       if (!item.indicatorId.trim() || !item.measure.trim() || !item.reviewSchedule.trim() || !item.responsiblePerson.trim()) {
         out.push({ severity: "warning", path: `narrative.monitoringItems.${i}`, message: "SMEA measure should identify its indicator, measure, schedule, and responsible person." });
+      }
+      if (item.indicatorId.trim() && !findIndicator(sip.school.schoolLevel, item.indicatorId.trim())) {
+        out.push({ severity: "warning", path: `narrative.monitoringItems.${i}.indicatorId`, message: "SMEA indicator ID is not in the current school-level QBEDP catalog; verify it against the approved stock-taking source." });
+      }
+      if (item.indicatorId.trim() && !sip.targets[item.indicatorId.trim()]) {
+        out.push({ severity: "warning", path: `narrative.monitoringItems.${i}.indicatorId`, message: "Add this SMEA indicator to Targets & Baselines to keep monitoring linked to its baseline and annual targets." });
       }
     }
     const monitoringIds = new Set(sip.narrative.monitoringItems.map(item => item.id));
