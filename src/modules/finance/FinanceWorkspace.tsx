@@ -39,7 +39,7 @@ export function FinanceWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
   const updateLine = (next: FinancialPlanLine) => commit(plan.lines.map(item => item.id === next.id ? next : item));
   const updateActivity = (next: AIPActivity) => commit(plan.lines, plan.aipActivities.map(item => item.id === next.id ? next : item));
   const addLine = () => { if (!ppas.length) return; const next = blankLine(ppas[0].id, years); commit([...plan.lines, next]); setLineId(next.id); };
-  const addActivity = () => { if (!ppas.length) return; const next = blankActivity(ppas[0].id, years[0], plan.lines[0]); commit(plan.lines, [...plan.aipActivities, next]); setActivityId(next.id); };
+  const addActivity = () => { if (!ppas.length) return; const linkedLine = plan.lines[0]; const next = blankActivity(linkedLine?.ppaId ?? ppas[0].id, years[0], linkedLine); commit(plan.lines, [...plan.aipActivities, next]); setActivityId(next.id); };
   const addFunding = (owner: "line" | "activity") => {
     if (owner === "line" && line) updateLine({ ...line, allocations: [...line.allocations, blankAllocation(years[0], source)] });
     if (owner === "activity" && activity) updateActivity({ ...activity, allocations: [...activity.allocations, blankAllocation(activity.fiscalYear, source)] });
