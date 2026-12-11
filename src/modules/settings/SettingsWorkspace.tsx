@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createLocalBackup, restoreLocalBackup } from "../../data/backup";
 import { parseBackup, type BackupEnvelope } from "../../domain/backup";
+import { db, type AuditRecord } from "../../data/database";
 
 type Inspection = { backup: BackupEnvelope; warnings: string[] } | { errors: string[] };
 
@@ -10,6 +11,13 @@ export function SettingsWorkspace() {
   const [mode, setMode] = useState<"skip-existing" | "replace-existing">("skip-existing");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [recentAudit, setRecentAudit] = useState<Array<AuditRecord & { schoolName: string }>>([]);
+  useEffect(() => {
+    void Promise.all([db.audit.orderBy("timestamp").reverse().limit(25).toArray(), db.schools.toArray()]).then(([events, schools]) => {
+      const names = new Map(schools.map(school => [school.id, school.school.name]));
+      setRecentAudit(events.map(event => ({ ...event, schoolName: names.get(event.schoolSIPId) ?? "Workspace" })));
+    });
+  }, [message]);
 
   async function downloadBackup() {
     setBusy(true); setMessage("");
@@ -82,5 +90,12 @@ export function SettingsWorkspace() {
     </div>
     {message && <p role="status" className="success-line">{message}</p>}
     <p className="muted small">Restore does not merge individual fields. A matching School ID and School Year is treated as a duplicate even if its internal record ID differs. Keep the original backup unchanged until you verify restored data.</p>
+    <div className="settings-card">
+      <h3>Recent data events</h3>
+      <p className="muted small">This log currently records restore and replacement events. It is not a complete edit-by-edit revision history.</p>
+      {recentAudit.length ? <div className="table-wrap"><table><thead><tr><th>Date</th><th>School</th><th>Event</th><th>Details</th></tr></thead><tbody>
+        {recentAudit.map(event => <tr key={event.id}><td>{new Date(event.timestamp).toLocaleString()}</td><td>{event.schoolName}</td><td>{event.action}</td><td>{event.summary}</td></tr>)}
+      </tbody></table></div> : <p className="muted small">No logged data events yet.</p>}
+    </div>
   </section>;
 }
