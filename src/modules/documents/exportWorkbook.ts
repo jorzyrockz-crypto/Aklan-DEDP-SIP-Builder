@@ -114,6 +114,30 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     section, text: value.text || null, evidence: value.evidence || null, status: value.status
   }));
   styleSheet(narrative);
+  const smea = workbook.addWorksheet("SMEA Monitoring");
+  smea.columns = [
+    { header: "QBEDP Indicator ID", key: "indicatorId", width: 22 }, { header: "Measure / Target", key: "measure", width: 32 },
+    { header: "Review Schedule", key: "reviewSchedule", width: 22 }, { header: "Responsible Person", key: "responsiblePerson", width: 26 },
+    { header: "Evidence Source", key: "evidenceSource", width: 38 }, { header: "Adjustment Trigger", key: "adjustmentTrigger", width: 38 }
+  ];
+  model.narrative.monitoringItems.forEach(item => smea.addRow(item));
+  styleSheet(smea);
+  const risks = workbook.addWorksheet("Risk Register");
+  risks.columns = [
+    { header: "Risk", key: "risk", width: 42 }, { header: "Likelihood", key: "likelihood", width: 16 },
+    { header: "Impact", key: "impact", width: 16 }, { header: "Mitigation", key: "mitigation", width: 38 },
+    { header: "Contingency", key: "contingency", width: 38 }, { header: "Owner", key: "owner", width: 24 },
+    { header: "Review Trigger", key: "reviewTrigger", width: 30 }, { header: "Evidence", key: "evidence", width: 34 }
+  ];
+  model.narrative.riskItems.forEach(item => risks.addRow(item));
+  styleSheet(risks);
+  const cross = workbook.addWorksheet("Cross-SWOT");
+  cross.columns = [
+    { header: "Quadrant", key: "quadrant", width: 14 }, { header: "Linked SWOT Entry IDs", key: "linkedEntryIds", width: 32 },
+    { header: "Strategy", key: "strategy", width: 52 }, { header: "Evidence / Rationale", key: "evidence", width: 44 }
+  ];
+  model.narrative.crossSWOTItems.forEach(item => cross.addRow({ ...item, linkedEntryIds: item.linkedEntryIds.join(", ") }));
+  styleSheet(cross);
   const team = workbook.addWorksheet("Planning Team");
   team.columns = [
     { header: "Name", key: "name", width: 32 },
@@ -132,7 +156,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     ["Financial Plan Rows", model.financialRows.length], ["AIP Activities", model.aipRows.length],
     ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],
     ["Narrative Sections Drafted", narrativeSections.filter(([, value]) => value.text.trim()).length],
-    ["Planning Team Members", model.narrative.planningTeam.length],
+    ["Planning Team Members", model.narrative.planningTeam.length],\n    ["SMEA Measures", model.narrative.monitoringItems.length], ["Risk Register Entries", model.narrative.riskItems.length],\n    ["Cross-SWOT Strategies", model.narrative.crossSWOTItems.length],
     ["Flagged Values", model.missingOrFlaggedValues]
   ]);
   for (const issue of model.issues) notes.addRow([issue.severity.toUpperCase(), issue.message]);
