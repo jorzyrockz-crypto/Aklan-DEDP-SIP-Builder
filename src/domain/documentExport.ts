@@ -90,10 +90,11 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     const ppa = ppaById.get(activity.ppaId);
     if (!ppa) issues.push({ severity: "error", message: `AIP activity ${activity.id} references missing PPA ${activity.ppaId}.` });
     const funding = activity.allocations;
-    const mooe = addKnown(funding.filter(a => a.source === "MOOE").map(a => a.approvedCentavos));
-    const sef = addKnown(funding.filter(a => a.source === "SEF").map(a => a.approvedCentavos));
-    const others = addKnown(funding.filter(a => !["MOOE", "SEF"].includes(a.source)).map(a => a.approvedCentavos));
-    const total = [mooe, sef, others].every(v => v !== null) ? mooe! + sef! + others! : null;
+    const sourceTotal = (sources: FundingSource[]) => funding.length === 0 ? null : funding.some(a => sources.includes(a.source)) ? addKnown(funding.filter(a => sources.includes(a.source)).map(a => a.approvedCentavos)) : 0;
+    const mooe = sourceTotal(["MOOE"]);
+    const sef = sourceTotal(["SEF"]);
+    const others = sourceTotal(["LGU", "DONATIONS", "PARTNERSHIP", "OTHER"]);
+    const total = funding.length === 0 ? null : addKnown(funding.map(a => a.approvedCentavos));
     activity.allocations.forEach(a => fundingRows.push(fundingRow("AIP", `${activity.activity} — ${ppa?.code ?? activity.ppaId}`, a)));
     return { fiscalYear: activity.fiscalYear, project: ppa?.name ?? "PPA not found", output: activity.output,
       activity: activity.activity, physicalTarget: activity.physicalTarget, mooeCentavos: mooe,
