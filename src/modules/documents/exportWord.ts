@@ -97,6 +97,13 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
   children.push(new Paragraph({ text: `Evidence: ${model.narrative.monitoringEvaluation.evidence || "Not provided"} | Review status: ${model.narrative.monitoringEvaluation.status}` }));
   if (model.narrative.monitoringItems.length) children.push(table(["QBEDP Indicator", "Measure / Target", "Review Schedule", "Responsible Person", "Evidence Source", "Adjustment Trigger"], model.narrative.monitoringItems.map(m => row([m.indicatorId, m.measure, m.reviewSchedule, m.responsiblePerson, m.evidenceSource, m.adjustmentTrigger]))));
   else children.push(new Paragraph({ text: "[No structured SMEA monitoring measures entered]" }));
+  const monitoringReviews = model.narrative.monitoringReviews ?? [];
+  children.push(heading("SMEA Review and Accomplishment Log", HeadingLevel.HEADING_2));
+  if (monitoringReviews.length) children.push(table(
+    ["Measure ID", "Review Date", "Actual Accomplishment", "Status", "Analysis vs. Target", "Corrective Action", "Evidence"],
+    monitoringReviews.map(review => row([review.monitoringItemId, review.reviewDate, review.actual, review.status, review.analysis, review.correctiveAction, review.evidence]))
+  ));
+  else children.push(new Paragraph({ text: "[No SMEA review or accomplishment records entered]" }));
   children.push(heading("VI. Risk Management"));
   children.push(new Paragraph({ text: model.narrative.riskManagement.text || "[TO BE COMPLETED — no risk management narrative entered]" }));
   children.push(new Paragraph({ text: `Evidence: ${model.narrative.riskManagement.evidence || "Not provided"} | Review status: ${model.narrative.riskManagement.status}` }));
