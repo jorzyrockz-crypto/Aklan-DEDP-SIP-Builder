@@ -19,6 +19,8 @@ The original source data has been imported from `antoninotolentino2022-boop/akla
 - Aklan school directory: 380 records across 19 districts. The source identifies SY 2024–2025, so every record is marked `needs-review`.
 - Starter narratives: 70 editable templates and 3 aliases. These are examples, not verified school facts.
 - A searchable school directory picker is connected to the School Profile screen.
+- A QBEDP indicator browser supports search, outcome filtering, selection, and N/A reason entry.
+- A baseline and three-year target editor records values with status, source, evidence, and remarks; N/A entries require a justification.
 - `scripts/migrate-legacy-catalog.mjs` regenerates the JSON files from the three original source files placed in `legacy-source/` (or a path passed as the first argument).
 
 ## Next required work before production
