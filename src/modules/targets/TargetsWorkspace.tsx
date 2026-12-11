@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { findIndicator } from "../../domain/indicatorCatalog";
 import { isMissing } from "../../domain/validation";
-import { getIndicators } from "../../domain/indicatorCatalog";
 import type { DataSource, DataStatus, DataValue, SchoolSIP, TargetRecord } from "../../domain/sip";
 
 const statusOptions: DataStatus[] = ["missing", "unverified", "verified", "estimated"];
@@ -38,7 +37,7 @@ export function TargetsWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
     const values = records.flatMap(r => [r.baseline, ...years.map((_, index) => r.targets[index] ?? { value: null, status: "missing" as const, source: "none" as const })]);
     return { complete: values.filter(v => !isMissing(v) && v.status === "verified").length,
       missing: values.filter(isMissing).length, flagged: values.filter(v => !isMissing(v) && v.status !== "verified").length, total: values.length };
-  }, [records]);
+  }, [records, years]);
   const visible = Object.values(sip.targets).filter(t => {
     const indicator = findIndicator(sip.school.schoolLevel,t.indicatorId);
     const text = `${t.indicatorId} ${indicator?.title ?? ""}`.toLocaleLowerCase();
