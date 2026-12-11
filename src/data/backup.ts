@@ -1,21 +1,31 @@
 import { db, type AuditRecord, type SchoolIndexRecord } from "./database";
-import { createBackup, type SchoolBackup } from "../domain/backup";
+import { createBackup, type BackupEnvelope } from "../domain/backup";
 
-export async function createLocalBackup(): Promise<SchoolBackup> {
-  const schools = await db.schools.toArray();
-  return createBackup(schools);
+const APP_VERSION = "2.0.0";
+
+export async function createLocalBackup(): Promise<BackupEnvelope> {
+  return createBackup(await db.schools.toArray(), APP_VERSION);
 }
 
 export async function restoreLocalBackup(
-  backup: SchoolBackup,
+  backup: BackupEnvelope,
   mode: "skip-existing" | "replace-existing" = "skip-existing"
-): Promise<{ imported: number; skipped: number; replaced: number }> {
+): Promise<{ imported: number; skipped: number; replaced: number; conflicts: number }> {
   let imported = 0;
   let skipped = 0;
   let replaced = 0;
+  let conflicts = 0;
   await db.transaction("rw", db.schools, db.schoolIndex, db.audit, async () => {
     for (const sip of backup.schools) {
       const existing = await db.schools.get(sip.id);
+      const sameSchoolYear = await db.schools
+        .filter(item => item.school.schoolId.trim() === sip.school.schoolId.trim()
+          && item.school.schoolYear.trim().toLowerCase() === sip.school.schoolYear.trim().toLowerCase())
+        .first();
+      if (sameSchoolYear && sameSchoolYear.id !== sip.id) {
+        conflicts += 1;
+        continue;
+      }
       if (existing && mode === "skip-existing") { skipped += 1; continue; }
       await db.schools.put(sip);
       const index: SchoolIndexRecord = {
@@ -32,5 +42,5 @@ export async function restoreLocalBackup(
       if (existing) replaced += 1; else imported += 1;
     }
   });
-  return { imported, skipped, replaced };
+  return { imported, skipped, replaced, conflicts };
 }
