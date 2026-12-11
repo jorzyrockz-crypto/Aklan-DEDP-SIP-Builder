@@ -1,6 +1,6 @@
 import type { SchoolSIP, SIPNarrativeField, SIPPlanningTeamMember } from "../../domain/sip";
 
-const sections: { key: keyof Omit<NonNullable<SchoolSIP["narrative"]>, "planningTeam">; title: string; prompt: string }[] = [
+const sections: { key: keyof Omit<NonNullable<SchoolSIP["narrative"]>, "planningTeam" | "monitoringItems" | "riskItems" | "crossSWOTItems">; title: string; prompt: string }[] = [
   { key: "vision", title: "DepEd Vision", prompt: "Enter the official DepEd Vision text used by the school." },
   { key: "mission", title: "DepEd Mission", prompt: "Enter the official DepEd Mission text used by the school." },
   { key: "coreValues", title: "DepEd Core Values", prompt: "Enter the official DepEd Core Values." },
@@ -20,7 +20,7 @@ export function SIPNarrativeWorkspace({ sip, onChange }: { sip: SchoolSIP; onCha
   const narrative = sip.narrative ?? {
     vision: emptyField(), mission: emptyField(), coreValues: emptyField(), schoolIntroduction: emptyField(),
     access: emptyField(), equityInclusion: emptyField(), quality: emptyField(), resilienceWellbeing: emptyField(),
-    governance: emptyField(), monitoringEvaluation: emptyField(), riskManagement: emptyField(), planningTeam: []
+    governance: emptyField(), monitoringEvaluation: emptyField(), riskManagement: emptyField(), planningTeam: [], monitoringItems: [], riskItems: [], crossSWOTItems: []
   };
   function updateField(key: typeof sections[number]["key"], patch: Partial<SIPNarrativeField>) {
     onChange({ ...sip, narrative: { ...narrative, [key]: { ...narrative[key], ...patch } } });
