@@ -22,6 +22,8 @@ describe("QBEDP stock-taking workbook reference", () => {
 
   it("keeps division and regional measures distinct from school-level measures", () => {
     expect(indicators.find(item => item.id === "stock_o1_7")?.scope).toBe("division");
+    expect(indicators.find(item => item.id === "stock_o4_1")?.sourceSheet).toBe("Stock Taking- Outcome 4");
+    expect(indicators.find(item => item.id === "stock_o4_1")?.sourceRow).toBe(6);
     expect(indicators.find(item => item.id === "stock_o2_30")?.scope).toBe("regional");
     expect(isStockTakingIndicatorApplicableToLevel(indicators.find(item => item.id === "stock_o1_7")!, "K6")).toBe(false);
   });
