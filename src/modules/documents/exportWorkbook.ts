@@ -157,7 +157,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],
     ["Narrative Sections Drafted", narrativeSections.filter(([, value]) => value.text.trim()).length],
     ["Planning Team Members", model.narrative.planningTeam.length],
-    ["SMEA Measures", model.narrative.monitoringItems.length], ["Risk Register Entries", model.narrative.riskItems.length],
+    ["SMEA Measures", model.narrative.monitoringItems.length], ["SMEA Review Records", (model.narrative.monitoringReviews ?? []).length], ["Risk Register Entries", model.narrative.riskItems.length],
     ["Cross-SWOT Strategies", model.narrative.crossSWOTItems.length],
     ["Flagged Values", model.missingOrFlaggedValues]
   ]);
