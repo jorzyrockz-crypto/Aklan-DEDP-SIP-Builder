@@ -92,6 +92,16 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   ];
   model.swotRows.forEach(r => swot.addRow(r));
   styleSheet(swot);
+  const stockTaking = workbook.addWorksheet("Stock Taking");
+  stockTaking.columns = [
+    { header: "QBEDP Outcome", key: "outcomeTitle", width: 42 }, { header: "Indicator ID", key: "indicatorId", width: 20 },
+    { header: "QBEDP Indicator", key: "indicatorTitle", width: 48 }, { header: "Sub-indicator / School Level", key: "component", width: 38 },
+    { header: "Action", key: "action", width: 16 }, { header: "Interventions / Attributed PAPs", key: "attributedPAPs", width: 48 },
+    { header: "Reason / Justification / Modification", key: "reason", width: 52 },
+    { header: "Source Sheet", key: "sourceSheet", width: 30 }, { header: "Source Row", key: "sourceRow", width: 14 }
+  ];
+  model.stockTakingRows.forEach(r => stockTaking.addRow(r));
+  styleSheet(stockTaking);
   const challenges = workbook.addWorksheet("Key and Immediate Challenges");
   challenges.columns = [
     { header: "QBEDP Indicator ID", key: "indicatorId", width: 22 }, { header: "QBEDP Indicator", key: "indicatorTitle", width: 40 },
