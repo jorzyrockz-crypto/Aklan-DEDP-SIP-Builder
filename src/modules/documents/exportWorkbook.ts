@@ -96,6 +96,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   stockTaking.columns = [
     { header: "QBEDP Outcome", key: "outcomeTitle", width: 42 }, { header: "Indicator ID", key: "indicatorId", width: 20 },
     { header: "QBEDP Indicator", key: "indicatorTitle", width: 48 }, { header: "Sub-indicator / School Level", key: "component", width: 38 },
+    { header: "School Applicability", key: "applicability", width: 22 }, { header: "Applicability Justification", key: "applicabilityReason", width: 48 },
     { header: "Action", key: "action", width: 16 }, { header: "Interventions / Attributed PAPs", key: "attributedPAPs", width: 48 },
     { header: "Reason / Justification / Modification", key: "reason", width: 52 },
     { header: "Source Sheet", key: "sourceSheet", width: 30 }, { header: "Source Row", key: "sourceRow", width: 14 }
