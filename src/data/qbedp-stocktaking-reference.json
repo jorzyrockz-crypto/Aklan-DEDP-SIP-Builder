@@ -84,7 +84,7 @@
       "id": "stock_o1_6",
       "outcome": 1,
       "no": "6",
-      "title": "Percentage of public schools with at least one Administrative Officer",
+      "title": "Percentage of public schools with at least one Amdinistrative Officer",
       "scope": "school",
       "applicabilityNotes": "Elementary and secondary",
       "sourceSheet": "Stock Taking -Outcome 1"
@@ -120,7 +120,7 @@
       "id": "stock_o2_3",
       "outcome": 2,
       "no": "3",
-      "title": "Percentage of severely wasted and wasted learners in public elementary schools provided with meals through School-Based Feeding Program",
+      "title": "Percentage of severly wasted and wasted learners in public elementary schools provided with meals through School-Based Feeding Program",
       "scope": "school",
       "applicabilityNotes": "Elementary",
       "sourceSheet": "Stock Taking- outcome 2"
@@ -426,7 +426,7 @@
       "id": "stock_o3_1",
       "outcome": 3,
       "no": "1",
-      "title": "Percentage of Schools Division Offices conferred with level 3 PRIME-HRM accreditation",
+      "title": "Percentage of Schools Division Offices confered with level 3 PRIME-HRM accreditation",
       "scope": "division",
       "applicabilityNotes": "SDO-level; not a school performance measure",
       "sourceSheet": "Stock taking- Outcome 3"
@@ -480,7 +480,7 @@
       "id": "stock_o3_7",
       "outcome": 3,
       "no": "7",
-      "title": "Percentage of schools who have very satisfactory or satisfactory rating in the Client Satisfaction Survey from internal and external stakeholders",
+      "title": "Percentage of schools who have very satisfactory or satisfactory rating in the Client Satisfcation Survey from internal and external stakeholders",
       "scope": "school",
       "applicabilityNotes": "School-level",
       "sourceSheet": "Stock taking- Outcome 3"
@@ -489,7 +489,7 @@
       "id": "stock_o3_8",
       "outcome": 3,
       "no": "8",
-      "title": "Number of SDOs/Functional Divisions who have very satisfactory or satisfactory rating in the Client Satisfaction Survey from internal and external stakeholders across governance level",
+      "title": "Number of SDOs/Functional Divisions who have very satisfactory or satisfactory rating in the Client Satisfcation Survey from internal and external stakeholders across governance level",
       "scope": "division",
       "applicabilityNotes": "SDO/functional division-level; not a school performance measure",
       "sourceSheet": "Stock taking- Outcome 3"
