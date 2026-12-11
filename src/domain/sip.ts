@@ -53,6 +53,21 @@ export interface SWOTEntry {
   strategicResponse: string;
   status: "draft" | "validated";
 }
+export interface SIPNarrativeField { text: string; evidence: string; status: "draft" | "reviewed"; }
+export interface SIPPlanningTeamMember { name: string; role: string; sector: string; }
+export interface SIPNarrative {
+  vision: SIPNarrativeField; mission: SIPNarrativeField; coreValues: SIPNarrativeField;
+  schoolIntroduction: SIPNarrativeField; access: SIPNarrativeField; equityInclusion: SIPNarrativeField;
+  quality: SIPNarrativeField; resilienceWellbeing: SIPNarrativeField; governance: SIPNarrativeField;
+  monitoringEvaluation: SIPNarrativeField; riskManagement: SIPNarrativeField;
+  planningTeam: SIPPlanningTeamMember[];
+}
+export function createEmptyNarrative(): SIPNarrative {
+  const blank = (): SIPNarrativeField => ({ text: "", evidence: "", status: "draft" });
+  return { vision: blank(), mission: blank(), coreValues: blank(), schoolIntroduction: blank(), access: blank(),
+    equityInclusion: blank(), quality: blank(), resilienceWellbeing: blank(), governance: blank(),
+    monitoringEvaluation: blank(), riskManagement: blank(), planningTeam: [] };
+}
 export interface SchoolSIP {
   id: string;
   version: number;
@@ -60,7 +75,7 @@ export interface SchoolSIP {
   targets: Record<string, TargetRecord>;
   ppas: PPARecord[];
   challenges: ImprovementChallenge[];
-  swotEntries?: SWOTEntry[];
+  swotEntries?: SWOTEntry[];\n  narrative?: SIPNarrative;
   planningPPAs: PlanningPPA[];
   financialPlan: FinancialPlan;
   legacyPayload?: Record<string, unknown>;
@@ -153,7 +168,7 @@ export function createEmptyFinancialPlan(start: number, end: number): FinancialP
 export function createEmptySchoolSIP(school: SchoolProfile): SchoolSIP {
   return {
     id: school.id, version: 1, school, targets: {}, ppas: [], challenges: [],
-    planningPPAs: [], financialPlan: createEmptyFinancialPlan(school.planningStartYear, school.planningEndYear),
+    planningPPAs: [], narrative: createEmptyNarrative(), financialPlan: createEmptyFinancialPlan(school.planningStartYear, school.planningEndYear),
     updatedAt: new Date().toISOString()
   };
 }
