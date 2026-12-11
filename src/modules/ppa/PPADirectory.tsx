@@ -6,7 +6,7 @@ import { validatePlanningPPA } from "../../domain/ppa";
 const makeId = () => `ppa-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const makeOutput = () => ({ id: `output-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, description: "", measure: "", target: "", verificationSource: "" });
 const blankPPA = (): PlanningPPA => ({
-  id: makeId(), code: "", name: "", acronym: "", description: "", linkedChallengeIds: [], linkedIndicatorIds: [],
+  id: makeId(), code: "", name: "", acronym: "", description: "", strategicDirection: "", strategicIntervention: "", linkedChallengeIds: [], linkedIndicatorIds: [],
   outcome: 0, leadPerson: "", beneficiaries: "", startDate: "", endDate: "", outputs: [makeOutput()], status: "draft"
 });
 
@@ -62,9 +62,11 @@ export function PPADirectory({ sip, onChange }: { sip: SchoolSIP; onChange: (nex
             <label>PPA code<input value={active.code} onChange={e => update({ ...active, code: e.target.value })} placeholder="Optional local reference"/></label>
             <label>PPA acronym<input value={active.acronym} onChange={e => update({ ...active, acronym: e.target.value })} placeholder="Optional acronym"/></label>
             <label className="wide">PPA name<input value={active.name} onChange={e => update({ ...active, name: e.target.value })} placeholder="Program, project, or activity name"/></label>
+            <label className="wide">Strategic direction<textarea value={active.strategicDirection ?? ""} onChange={e => update({ ...active, strategicDirection: e.target.value })} placeholder="Strategic direction responding to the identified challenges"/></label>
+            <label className="wide">Strategic intervention<textarea value={active.strategicIntervention ?? ""} onChange={e => update({ ...active, strategicIntervention: e.target.value })} placeholder="Specific strategic intervention proposed by the planning team"/></label>
             <label className="wide">Description<textarea value={active.description} onChange={e => update({ ...active, description: e.target.value })} placeholder="Purpose, rationale, and major implementation approach"/></label>
             <label>QBEDP outcome<select value={active.outcome || ""} onChange={e => update({ ...active, outcome: Number(e.target.value) || 0 })}>
-              <option value="">Select outcome</option>{[1,2,3,4].map(value => <option key={value} value={value}>Outcome {value}</option>)}
+              <option value="">Select outcome</option>{[1,2,3,4,5,6].map(value => <option key={value} value={value}>{value === 6 ? "Strategic Levers" : `Outcome ${value}`}</option>)}
             </select></label>
             <label>Lead person / position<input value={active.leadPerson} onChange={e => update({ ...active, leadPerson: e.target.value })} placeholder="Responsible person or position"/></label>
             <label className="wide">Intended beneficiaries<input value={active.beneficiaries} onChange={e => update({ ...active, beneficiaries: e.target.value })} placeholder="Learners, teachers, parents, or other target group"/></label>
