@@ -68,5 +68,39 @@ export function SIPNarrativeWorkspace({ sip, onChange }: { sip: SchoolSIP; onCha
       </div>)}
       {narrative.planningTeam.length === 0 && <p className="muted small">No planning team members entered.</p>}
     </div>
+
+    <div className="narrative-team">
+      <div className="section-head"><div><h3>SMEA Monitoring Register</h3><p className="muted">Define measures, review schedules, owners, evidence, and adjustment triggers.</p></div><button type="button" onClick={addMonitoring}>+ Add measure</button></div>
+      {narrative.monitoringItems.map((item, index) => <article className="narrative-structured-card" key={item.id}>
+        <div className="narrative-member">
+          {(["indicatorId","measure","reviewSchedule","responsiblePerson","evidenceSource","adjustmentTrigger"] as const).map(key => <label key={key}>{({indicatorId:"QBEDP Indicator ID",measure:"Measure / Target",reviewSchedule:"Review Schedule",responsiblePerson:"Responsible Person",evidenceSource:"Evidence Source",adjustmentTrigger:"Adjustment Trigger"})[key]}<input value={item[key]} onChange={e=>onChange({...sip,narrative:{...narrative,monitoringItems:narrative.monitoringItems.map((v,i)=>i===index?{...v,[key]:e.target.value}:v)}})}/></label>)}
+          <button type="button" className="text-button" onClick={()=>onChange({...sip,narrative:{...narrative,monitoringItems:narrative.monitoringItems.filter(v=>v.id!==item.id)}})}>Remove</button>
+        </div>
+      </article>)}
+      {narrative.monitoringItems.length===0 && <p className="muted small">No SMEA measures entered.</p>}
+    </div>
+    <div className="narrative-team">
+      <div className="section-head"><div><h3>Risk Register</h3><p className="muted">Record risks and responses as planning assumptions; do not present them as incidents without evidence.</p></div><button type="button" onClick={addRisk}>+ Add risk</button></div>
+      {narrative.riskItems.map((item,index)=><article className="narrative-structured-card" key={item.id}>
+        <div className="narrative-member">
+          {(["risk","likelihood","impact","mitigation","contingency","owner","reviewTrigger","evidence"] as const).map(key=><label key={key}>{({risk:"Risk Statement",likelihood:"Likelihood",impact:"Impact",mitigation:"Mitigation",contingency:"Contingency Action",owner:"Risk Owner",reviewTrigger:"Review Trigger",evidence:"Evidence / Source"})[key]}<input value={item[key]} onChange={e=>onChange({...sip,narrative:{...narrative,riskItems:narrative.riskItems.map((v,i)=>i===index?{...v,[key]:e.target.value}:v)}})}/></label>)}
+          <button type="button" className="text-button" onClick={()=>onChange({...sip,narrative:{...narrative,riskItems:narrative.riskItems.filter(v=>v.id!==item.id)}})}>Remove</button>
+        </div>
+      </article>)}
+      {narrative.riskItems.length===0 && <p className="muted small">No risks entered.</p>}
+    </div>
+    <div className="narrative-team">
+      <div className="section-head"><div><h3>Cross-SWOT Strategy Matrix</h3><p className="muted">Select saved SWOT entries and author the strategy with supporting rationale.</p></div></div>
+      {(["SO","ST","WO","WT"] as const).map(quadrant=><div className="narrative-structured-card" key={quadrant}>
+        <div className="section-head"><strong>{quadrant} Strategy</strong><button type="button" onClick={()=>addCross(quadrant)}>+ Add strategy</button></div>
+        {narrative.crossSWOTItems.filter(item=>item.quadrant===quadrant).map(item=><div className="cross-swot-editor" key={item.id}>
+          <div className="cross-swot-links">{(sip.swotEntries??[]).map(entry=><label key={entry.id}><input type="checkbox" checked={item.linkedEntryIds.includes(entry.id)} onChange={e=>onChange({...sip,narrative:{...narrative,crossSWOTItems:narrative.crossSWOTItems.map(v=>v.id===item.id?{...v,linkedEntryIds:e.target.checked?[...v.linkedEntryIds,entry.id]:v.linkedEntryIds.filter(id=>id!==entry.id)}:v)}})}/>{entry.category.toUpperCase()}: {entry.title}</label>)}</div>
+          <label>Strategy<input value={item.strategy} onChange={e=>onChange({...sip,narrative:{...narrative,crossSWOTItems:narrative.crossSWOTItems.map(v=>v.id===item.id?{...v,strategy:e.target.value}:v)}})}/></label>
+          <label>Evidence / rationale<input value={item.evidence} onChange={e=>onChange({...sip,narrative:{...narrative,crossSWOTItems:narrative.crossSWOTItems.map(v=>v.id===item.id?{...v,evidence:e.target.value}:v)}})}/></label>
+          <button type="button" className="text-button" onClick={()=>onChange({...sip,narrative:{...narrative,crossSWOTItems:narrative.crossSWOTItems.filter(v=>v.id!==item.id)}})}>Remove strategy</button>
+        </div>)}
+      </div>)}
+      {narrative.crossSWOTItems.length===0 && <p className="muted small">No Cross-SWOT strategies entered.</p>}
+    </div>
   </section>;
 }
