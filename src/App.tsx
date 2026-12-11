@@ -12,10 +12,11 @@ import { ImprovementPlanner } from "./modules/improvement/ImprovementPlanner";
 import { PPADirectory } from "./modules/ppa/PPADirectory";
 import { FinanceWorkspace } from "./modules/finance/FinanceWorkspace";
 import { SIPNarrativeWorkspace } from "./modules/narrative/SIPNarrativeWorkspace";
+import { SettingsWorkspace } from "./modules/settings/SettingsWorkspace";
 
 const initialSchool = {
   id: "new-school", name: "Your School Name", schoolId: "", schoolLevel: "K6" as const,
-  district: "Balete", division: "Aklan", region: "VI", schoolHead: "",
+  district: "", division: "Aklan", region: "VI", schoolHead: "",
   schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
 };
 export default function App() {
@@ -42,7 +43,8 @@ export default function App() {
         {page === "ppas" && <PPADirectory sip={sip} onChange={setSip}/>}
         {page === "finance" && <FinanceWorkspace sip={sip} onChange={setSip}/>}
         {page === "school" && <SchoolProfileEditor sip={sip} onChange={setSip}/>}
-        {!["dashboard","documents","school","kpi","targets","swot","improvement","narrative","ppas","finance"].includes(page) && <section className="panel"><p className="eyebrow">{page.toUpperCase()}</p><h2>{navigation.find(n => n.id === page)?.label}</h2><p className="muted">This workspace module is being connected to the validated SIP data model.</p></section>}
+        {page === "settings" && <SettingsWorkspace/>}
+        {page === "monitoring" && <section className="panel"><p className="eyebrow">MONITORING & EVALUATION</p><h2>School monitoring</h2><p className="muted">Use the structured SMEA register in SIP Narrative Chapters to define monitoring measures, responsible persons, review schedules, and adjustment triggers. Accomplishment tracking is the next workspace to be completed.</p></section>}
       </div>
     </main>
   </div>;
