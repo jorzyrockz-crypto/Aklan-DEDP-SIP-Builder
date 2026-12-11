@@ -42,6 +42,7 @@ function isSchoolSIP(value: unknown): value is SchoolSIP {
     || typeof school.schoolYear !== "string" || !Number.isInteger(school.planningStartYear)
     || !Number.isInteger(school.planningEndYear) || !Array.isArray(value.ppas)
     || !Array.isArray(value.challenges) || !Array.isArray(value.planningPPAs)
+    || (value.stockTakingReviews !== undefined && (!Array.isArray(value.stockTakingReviews) || !value.stockTakingReviews.every(item => isRecord(item) && typeof item.id === "string" && typeof item.indicatorId === "string" && typeof item.component === "string" && ["stop", "continue", "modify"].includes(String(item.action)) && typeof item.attributedPAPs === "string" && typeof item.reason === "string")))
     || !Number.isInteger(financial.periodStart) || !Number.isInteger(financial.periodEnd)
     || !Array.isArray(financial.lines) || !Array.isArray(financial.aipActivities)) return false;
 
