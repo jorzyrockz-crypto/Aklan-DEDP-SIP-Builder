@@ -6,7 +6,7 @@ import type { DocumentExportModel } from "../../domain/documentExport";
 import { formatPHP } from "../../domain/finance";
 
 const cell = (text: string, bold = false) => new TableCell({
-  children: [new Paragraph({ text, bold })],
+  children: [new Paragraph({ children: [{ text, options: { bold } }] })],
   borders: {
     top: { style: BorderStyle.SINGLE, size: 1, color: "B8C4D1" },
     bottom: { style: BorderStyle.SINGLE, size: 1, color: "B8C4D1" },
