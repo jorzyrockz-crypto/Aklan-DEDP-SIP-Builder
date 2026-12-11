@@ -16,7 +16,7 @@ const blankAllocation = (year: number, source: FundingSource): FundingAllocation
 });
 const blankPhysical = (year: number): AnnualPhysicalTarget => ({ fiscalYear: year, value: null, unit: "", status: "missing" });
 const blankLine = (ppaId: string, years: number[]): FinancialPlanLine => ({
-  id: uid("line"), ppaId, indicatorId: "", objective: "", expectedOutput: "", performanceIndicator: "",
+  id: uid("line"), ppaId, indicatorId: "", objective: "", strategy: "", expectedOutput: "", performanceIndicator: "",
   physicalTargets: years.map(blankPhysical), allocations: []
 });
 const blankActivity = (ppaId: string, year: number, line?: FinancialPlanLine): AIPActivity => ({
@@ -47,7 +47,7 @@ export function FinanceWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
   const proposed = sumKnown(plan.lines.flatMap(item => item.allocations).map(a => a.proposedCentavos));
   const approved = sumKnown(plan.lines.flatMap(item => item.allocations).map(a => a.approvedCentavos));
   return <section className="panel finance-workspace">
-    <div className="section-head"><div><p className="eyebrow">RESOURCE PLANNING</p><h2>Financial Plan & AIP</h2><p className="muted">Connect resource requirements and annual activities to the school's PPA records. Unknown amounts stay blank; zero is a valid value.</p></div><div className="kpi-count"><strong>{plan.lines.length + plan.aipActivities.length}</strong><span>records</span></div></div>
+    <div className="section-head"><div><p className="eyebrow">RESOURCE PLANNING</p><h2>Financial Plan & AIP</h2><p className="muted">Match the workbook's Financial Plan columns: strategy and objectives / PPAs, expected end outputs, performance indicators, annual physical targets, and annual financial targets. Unknown values stay blank; zero is a valid value.</p></div><div className="kpi-count"><strong>{plan.lines.length + plan.aipActivities.length}</strong><span>records</span></div></div>
     <div className="finance-summary"><div><span>Proposed budget (financial plan)</span><strong>{peso(proposed)}</strong></div><div><span>Approved budget (financial plan)</span><strong>{peso(approved)}</strong></div><div><span>Financial plan lines</span><strong>{plan.lines.length}</strong></div><div><span>AIP activities</span><strong>{plan.aipActivities.length}</strong></div></div>
     <div className="finance-period"><label>Period start<input type="number" value={plan.periodStart} onChange={e => { const v = Number(e.target.value); if (Number.isInteger(v)) onChange({ ...sip, financialPlan: { ...plan, periodStart: v, periodEnd: Math.max(v, plan.periodEnd) } }); }}/></label><label>Period end<input type="number" value={plan.periodEnd} onChange={e => { const v = Number(e.target.value); if (Number.isInteger(v)) onChange({ ...sip, financialPlan: { ...plan, periodEnd: Math.max(plan.periodStart, v) } }); }}/></label><span className="muted small">Currency: Philippine peso. Stored as integer centavos.</span></div>
     <div className="finance-tabs"><button type="button" className={tab === "plan" ? "active" : ""} onClick={() => setTab("plan")}>Financial Plan</button><button type="button" className={tab === "aip" ? "active" : ""} onClick={() => setTab("aip")}>Annual Implementation Plan</button></div>
@@ -58,7 +58,8 @@ export function FinanceWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
         <div className="finance-fields">
           <label>Linked PPA<select value={line.ppaId} onChange={e => updateLine({ ...line, ppaId: e.target.value, indicatorId: ppas.find(p => p.id === e.target.value)?.linkedIndicatorIds[0] ?? "" })}>{ppas.map(p => <option key={p.id} value={p.id}>{p.code ? p.code + " — " : ""}{p.name || "Untitled PPA"}</option>)}</select></label>
           <label>QBEDP indicator<select value={line.indicatorId} onChange={e => updateLine({ ...line, indicatorId: e.target.value })}><option value="">Not linked</option>{(ppas.find(p => p.id === line.ppaId)?.linkedIndicatorIds ?? []).map(id => <option key={id} value={id}>{id} — {findIndicator(sip.school.schoolLevel, id)?.title ?? "Indicator"}</option>)}</select></label>
-          <label className="wide">Strategic objective<textarea value={line.objective} onChange={e => updateLine({ ...line, objective: e.target.value })} placeholder="What strategic objective does this support?"/></label>
+          <label className="wide">Strategy<textarea value={line.strategy ?? ""} onChange={e => updateLine({ ...line, strategy: e.target.value })} placeholder="Strategy aligned with the QBEDP outcome and identified challenges"/></label>
+          <label className="wide">Objectives and PPAs / interventions<textarea value={line.objective} onChange={e => updateLine({ ...line, objective: e.target.value })} placeholder="Objectives and the PPAs / interventions that will deliver the strategy"/></label>
           <label>Expected output<input value={line.expectedOutput} onChange={e => updateLine({ ...line, expectedOutput: e.target.value })} placeholder="Expected deliverable"/></label>
           <label>Performance indicator<input value={line.performanceIndicator} onChange={e => updateLine({ ...line, performanceIndicator: e.target.value })} placeholder="How will success be measured?"/></label>
         </div>
