@@ -79,3 +79,26 @@ describe("SMEA monitoring traceability", () => {
     expect(validateSchoolSIP(sip).some(issue => issue.message.includes("Duplicate SMEA measure IDs"))).toBe(true);
   });
 });
+
+
+describe("stock-taking source alignment", () => {
+  it("accepts a documented school-level Stop / Continue / Modify decision", () => {
+    const sip = createEmptySchoolSIP({
+      id: "stock-test", name: "Sample ES", schoolId: "123456", schoolLevel: "K6",
+      district: "Sample", division: "Aklan", region: "VI", schoolHead: "",
+      schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
+    });
+    sip.stockTakingReviews = [{ id: "review-1", indicatorId: "stock_o1_1", component: "", action: "continue", attributedPAPs: "Existing teacher development program", reason: "The planning team recommends retaining the intervention based on review evidence." }];
+    expect(validateSchoolSIP(sip).some(issue => issue.path.startsWith("stockTakingReviews"))).toBe(false);
+  });
+
+  it("rejects a division-level indicator as a school stock-taking decision", () => {
+    const sip = createEmptySchoolSIP({
+      id: "stock-division-test", name: "Sample ES", schoolId: "123456", schoolLevel: "K6",
+      district: "Sample", division: "Aklan", region: "VI", schoolHead: "",
+      schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
+    });
+    sip.stockTakingReviews = [{ id: "review-2", indicatorId: "stock_o1_7", component: "", action: "stop", attributedPAPs: "", reason: "Not a school-level measure." }];
+    expect(validateSchoolSIP(sip).some(issue => issue.message.includes("cannot be entered as school-level"))).toBe(true);
+  });
+});
