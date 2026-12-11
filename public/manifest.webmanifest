@@ -1,0 +1,18 @@
+{
+  "name": "Aklan DEDP SIP Builder",
+  "short_name": "Aklan SIP",
+  "description": "Offline-first DEDP and School Improvement Plan workspace for Aklan schools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f8",
+  "theme_color": "#12243a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
