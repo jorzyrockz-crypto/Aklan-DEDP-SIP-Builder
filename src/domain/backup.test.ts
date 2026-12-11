@@ -31,11 +31,11 @@ describe("versioned offline backup", () => {
   });
 
   it("detects duplicate internal IDs and duplicate school-year records", () => {
-    const duplicateId = createBackup([school("same"), school("same", "999999")], "2.0.0");
+    const duplicateId = { ...createBackup([school("same")], "2.0.0"), schools: [school("same"), school("same", "999999")] };
     expect(parseBackup(JSON.stringify(duplicateId))).toMatchObject({
       ok: false, issues: [{ code: "DUPLICATE_ID" }]
     });
-    const duplicateYear = createBackup([school("a"), school("b", " 123456 ", "2026-2027")], "2.0.0");
+    const duplicateYear = { ...createBackup([school("a")], "2.0.0"), schools: [school("a"), school("b", " 123456 ", "2026-2027")] };
     expect(parseBackup(JSON.stringify(duplicateYear))).toMatchObject({
       ok: false, issues: [{ code: "DUPLICATE_SCHOOL_YEAR" }]
     });
