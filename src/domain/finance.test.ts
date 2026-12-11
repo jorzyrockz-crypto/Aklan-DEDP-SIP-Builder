@@ -10,3 +10,10 @@ describe("finance integrity", () => {
     expect(validateFundingAllocation(base).length).toBeGreaterThan(0);
   });
 });
+describe("PHP and centavo conversion", () => {
+  it("converts pesos to integer centavos", () => expect(phpToCentavos("1234.56")).toBe(123456));
+  it("preserves blank as unknown rather than zero", () => expect(phpToCentavos("")).toBeNull());
+  it("accepts actual zero distinctly", () => expect(phpToCentavos("0")).toBe(0));
+  it("rejects negative or invalid values", () => { expect(phpToCentavos("-1")).toBeNull(); expect(phpToCentavos("abc")).toBeNull(); });
+  it("formats centavos as pesos", () => expect(centavosToPHP(123456)).toBe("1234.56"));
+});
