@@ -46,3 +46,36 @@ describe("SIP planning traceability", () => {
     expect(issues.some(issue => issue.message.includes("not in the current school-level catalog"))).toBe(true);
   });
 });
+
+describe("SMEA monitoring traceability", () => {
+  it("flags unverified indicator mappings and missing target links", () => {
+    const sip = createEmptySchoolSIP({
+      id: "smea-test", name: "Sample ES", schoolId: "123456", schoolLevel: "K6",
+      district: "Sample", division: "Aklan", region: "VI", schoolHead: "",
+      schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
+    });
+    sip.narrative!.monitoringItems.push({
+      id: "measure-1", indicatorId: "UNVERIFIED-ID", measure: "Reading proficiency",
+      reviewSchedule: "Quarterly", responsiblePerson: "School Head",
+      evidenceSource: "Assessment records", adjustmentTrigger: "Below target"
+    });
+    const issues = validateSchoolSIP(sip);
+    expect(issues.some(issue => issue.message.includes("not in the current school-level QBEDP catalog"))).toBe(true);
+    expect(issues.some(issue => issue.message.includes("Add this SMEA indicator to Targets & Baselines"))).toBe(true);
+  });
+
+  it("rejects duplicate SMEA measure IDs", () => {
+    const sip = createEmptySchoolSIP({
+      id: "smea-duplicate-test", name: "Sample ES", schoolId: "123456", schoolLevel: "K6",
+      district: "Sample", division: "Aklan", region: "VI", schoolHead: "",
+      schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
+    });
+    const measure = {
+      id: "duplicate-measure", indicatorId: getIndicators("K6")[0].id, measure: "Reading proficiency",
+      reviewSchedule: "Quarterly", responsiblePerson: "School Head",
+      evidenceSource: "Assessment records", adjustmentTrigger: "Below target"
+    };
+    sip.narrative!.monitoringItems.push(measure, { ...measure });
+    expect(validateSchoolSIP(sip).some(issue => issue.message.includes("Duplicate SMEA measure IDs"))).toBe(true);
+  });
+});
