@@ -82,8 +82,8 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
   ];
   children.push(heading("Stock Taking Decisions", HeadingLevel.HEADING_2));
   if (model.stockTakingRows.length) children.push(table(
-    ["QBEDP Outcome", "Indicator", "Sub-indicator / School Level", "Action", "Interventions / Attributed PAPs", "Reason / Justification / Modification", "Source"],
-    model.stockTakingRows.map(r => row([r.outcomeTitle, r.indicatorId + " — " + r.indicatorTitle, r.component, r.action.toUpperCase(), r.attributedPAPs, r.reason, r.sourceSheet + " row " + r.sourceRow]))
+    ["QBEDP Outcome", "Indicator", "Sub-indicator / School Level", "School Applicability", "Applicability Justification", "Action", "Interventions / Attributed PAPs", "Reason / Justification / Modification", "Source"],
+    model.stockTakingRows.map(r => row([r.outcomeTitle, r.indicatorId + " — " + r.indicatorTitle, r.component, r.applicability, r.applicabilityReason, r.action === "not-applicable" ? "NOT APPLICABLE" : r.action.toUpperCase(), r.attributedPAPs, r.reason, r.sourceSheet + " row " + r.sourceRow]))
   )); else children.push(new Paragraph({ text: "[No Stop / Continue / Modify stock-taking decisions entered]" }));
   children.push(heading("Key and Immediate Challenges", HeadingLevel.HEADING_2));
   if (model.challengeRows.length) children.push(table(
