@@ -13,9 +13,11 @@ export function KPIWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (nex
   ), [indicators, outcome, query]);
   const selected = Object.keys(sip.targets).filter(id => sip.targets[id]?.source !== "NA").length;
   function addIndicator(id: string) {
-    if (sip.targets[id]) return;
-    const target: TargetRecord = { indicatorId: id, source: "SIP", baseline: emptyValue(),
-      targets: [emptyValue(), emptyValue(), emptyValue()], remarks: "" };
+    const existing = sip.targets[id];
+    if (existing && existing.source !== "NA") return;
+    const target: TargetRecord = existing
+      ? { ...existing, source: "SIP", naReason: undefined }
+      : { indicatorId: id, source: "SIP", baseline: emptyValue(), targets: [emptyValue(), emptyValue(), emptyValue()], remarks: "" };
     onChange({ ...sip, targets: { ...sip.targets, [id]: target } });
   }
   function setNotApplicable(id: string) {
@@ -44,9 +46,12 @@ export function KPIWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (nex
           <div className="kpi-item-main"><div className="kpi-meta"><span>{item.id}</span><span>Outcome {item.outcome}</span>{item.level && <span>{item.level}</span>}</div>
             <h3>{item.title}</h3><p>{getOutcomeTitle(item.outcome)}</p></div>
           <div className="kpi-item-actions">
-            <button type="button" disabled={isSelected} onClick={() => addIndicator(item.id)}>{isSelected ? "Added" : "Add to plan"}</button>
+            <button type="button" disabled={isSelected} onClick={() => addIndicator(item.id)}>{isSelected ? "Added" : current?.source === "NA" ? "Restore to plan" : "Add to plan"}</button>
             <button type="button" className="text-button" onClick={() => setNotApplicable(item.id)}>{current?.source === "NA" ? "Marked N/A" : "Not applicable"}</button>
           </div>
+          {current?.source === "NA" && <label className="na-reason">Reason this indicator is not applicable
+            <input value={current.naReason ?? ""} onChange={e => onChange({...sip,targets:{...sip.targets,[item.id]:{...current,naReason:e.target.value}}})} placeholder="Explain why this indicator does not apply to the school"/>
+          </label>}
         </article>;
       })}
       {filtered.length === 0 && <p className="muted">No indicators match your search.</p>}
