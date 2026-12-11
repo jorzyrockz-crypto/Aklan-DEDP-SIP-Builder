@@ -8,7 +8,7 @@ export interface ExportPPARow {
   linkedIndicators: string; linkedChallenges: string; outputs: string; status: string;
 }
 export interface ExportFinancialRow {
-  outcome: number; indicatorId: string; indicatorTitle: string; ppaName: string; ppaCode: string;
+  outcome: number | null; indicatorId: string; indicatorTitle: string; ppaName: string; ppaCode: string;
   objective: string; expectedOutput: string; performanceIndicator: string;
   physicalTargets: Record<number, number | null>;
   approvedCentavos: Record<number, number | null>;
@@ -78,7 +78,7 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     const ppa = ppaById.get(line.ppaId);
     if (!ppa) issues.push({ severity: "error", message: `Financial line ${line.id} references missing PPA ${line.ppaId}.` });
     line.allocations.forEach(a => fundingRows.push(fundingRow("Financial Plan", `${line.objective} — ${ppa?.code ?? line.ppaId}`, a)));
-    return { outcome: indicator?.outcome && typeof indicator.outcome === "number" ? indicator.outcome : 0,
+    return { outcome: indicator && typeof indicator.outcome === "number" ? indicator.outcome : null,
       indicatorId: line.indicatorId, indicatorTitle: indicator?.title ?? "Indicator title not loaded",
       ppaName: ppa?.name ?? "PPA not found", ppaCode: ppa?.code ?? line.ppaId,
       objective: line.objective, expectedOutput: line.expectedOutput, performanceIndicator: line.performanceIndicator,
