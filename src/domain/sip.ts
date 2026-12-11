@@ -42,6 +42,14 @@ export interface PPARecord {
   status: "draft" | "for-review" | "approved" | "archived";
 }
 export type SWOTCategory = "strength" | "weakness" | "opportunity" | "threat";
+export interface StockTakingReviewRecord {
+  id: string;
+  indicatorId: string;
+  component: string;
+  action: "stop" | "continue" | "modify";
+  attributedPAPs: string;
+  reason: string;
+}
 export interface SWOTEntry {
   id: string;
   category: SWOTCategory;
@@ -86,6 +94,7 @@ export interface SchoolSIP {
   challenges: ImprovementChallenge[];
   swotEntries?: SWOTEntry[];
   organizationalSwotEntries?: SWOTEntry[];
+  stockTakingReviews?: StockTakingReviewRecord[];
   narrative?: SIPNarrative;
   planningPPAs: PlanningPPA[];
   financialPlan: FinancialPlan;
