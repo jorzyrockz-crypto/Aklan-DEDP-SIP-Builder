@@ -33,9 +33,9 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
   const [causeEvidence, setCauseEvidence] = useState("");
   const [causeCategory, setCauseCategory] = useState(rootCategories[0]);
   const [direction, setDirection] = useState("");
-  const validatedWeaknesses = useMemo(() => (sip.swotEntries ?? []).filter(entry =>
+  const validatedWeaknesses = useMemo(() => [...(sip.swotEntries ?? []), ...(sip.organizationalSwotEntries ?? [])].filter(entry =>
     entry.category === "weakness" && entry.status === "validated" && validateSWOTEntry(entry).length === 0
-  ), [sip.swotEntries]);
+  ), [sip.swotEntries, sip.organizationalSwotEntries]);
   const challenges = sip.challenges;
   const active = challenges.find(item => item.id === activeId) ?? null;
   const indicator = active?.indicatorId ? findIndicator(sip.school.schoolLevel, active.indicatorId) : undefined;
