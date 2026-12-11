@@ -36,6 +36,29 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
     heading("School Profile"),
     ...[`School: ${school.name}`, `School ID: ${school.schoolId}`, `School Level: ${school.schoolLevel}`,
       `District: ${school.district}`, `Division: ${school.division}`, `Region: ${school.region}`].map(text => new Paragraph({ text })),
+    heading("I. DepEd Vision, Mission and Core Values"),
+    ...[
+      ["DepEd Vision", model.narrative.vision], ["DepEd Mission", model.narrative.mission], ["Core Values", model.narrative.coreValues]
+    ].flatMap(([title, field]) => {
+      const value = field as typeof model.narrative.vision;
+      return [heading(String(title), HeadingLevel.HEADING_2), new Paragraph({ text: value.text || "[TO BE COMPLETED — no content entered]" }),
+        new Paragraph({ text: `Evidence: ${value.evidence || "Not provided"} | Review status: ${value.status}` })];
+    }),
+    heading("II. School's Current Situation"),
+    ...[
+      ["A. Introducing the School", model.narrative.schoolIntroduction],
+      ["B. School Concerns on Access", model.narrative.access],
+      ["C. School Concerns on Equity and Inclusion", model.narrative.equityInclusion],
+      ["D. School Concerns on Quality", model.narrative.quality],
+      ["E. School Concerns on Resilience and Wellbeing", model.narrative.resilienceWellbeing],
+      ["F. School Concerns on Governance", model.narrative.governance]
+    ].flatMap(([title, field]) => {
+      const value = field as typeof model.narrative.schoolIntroduction;
+      return [heading(String(title), HeadingLevel.HEADING_2), new Paragraph({ text: value.text || "[TO BE COMPLETED — no content entered]" }),
+        new Paragraph({ text: `Evidence: ${value.evidence || "Not provided"} | Review status: ${value.status}` })];
+    }),
+    heading("III. Improvement Plan"),
+    new Paragraph({ text: "Key Performance Indicators, baselines, and annual targets are presented in the Targets & Baselines and Financial Plan workspaces. See the exported planning tables and validate each value against its source." }),
     heading("PPA Directory"),
     new Paragraph({ text: "Programs, projects, and activities below are exported from the saved PPA records. Draft or review status is retained." })
   ];
@@ -69,7 +92,7 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
       money(r.proposedCentavos), money(r.approvedCentavos), money(r.obligatedCentavos), money(r.disbursedCentavos),
       money(r.actualExpenseCentavos), money(r.liquidatedCentavos), r.evidence, r.referenceNumber, r.remarks]))
   )); else children.push(new Paragraph({ text: "No funding allocations have been entered." }));
-  children.push(heading("Data Quality and Export Notes"));
+  children.push(heading("V. School Monitoring, Evaluation and Adjustment (SMEA)"));\n  children.push(new Paragraph({ text: model.narrative.monitoringEvaluation.text || "[TO BE COMPLETED — no monitoring and evaluation narrative entered]" }));\n  children.push(new Paragraph({ text: `Evidence: ${model.narrative.monitoringEvaluation.evidence || "Not provided"} | Review status: ${model.narrative.monitoringEvaluation.status}` }));\n  children.push(heading("VI. Risk Management"));\n  children.push(new Paragraph({ text: model.narrative.riskManagement.text || "[TO BE COMPLETED — no risk management narrative entered]" }));\n  children.push(new Paragraph({ text: `Evidence: ${model.narrative.riskManagement.evidence || "Not provided"} | Review status: ${model.narrative.riskManagement.status}` }));\n  children.push(heading("VII. Appendices"));\n  children.push(heading("A. SWOT Analysis", HeadingLevel.HEADING_2));\n  children.push(new Paragraph({ text: "See SWOT Studio entries; only validated entries should be treated as confirmed analysis." }));\n  children.push(heading("B. Cross-SWOT Analysis", HeadingLevel.HEADING_2));\n  children.push(new Paragraph({ text: "[TO BE COMPLETED — cross-SWOT strategic combinations are not yet generated.]" }));\n  children.push(heading("C. Members of the School Planning Team", HeadingLevel.HEADING_2));\n  if (model.narrative.planningTeam.length) children.push(table(["Name", "Role / Designation", "Sector"], model.narrative.planningTeam.map(m => row([m.name, m.role, m.sector]))));\n  else children.push(new Paragraph({ text: "[TO BE COMPLETED — no planning team members entered]" }));\n  children.push(heading("Data Quality and Export Notes"));
   children.push(new Paragraph({ text: `Values requiring verification: ${model.missingOrFlaggedValues}` }));
   children.push(new Paragraph({ text: `Export generated: ${new Date(model.generatedAt).toLocaleString()}` }));
   for (const issue of model.issues) children.push(new Paragraph({ text: `${issue.severity.toUpperCase()}: ${issue.message}` }));
