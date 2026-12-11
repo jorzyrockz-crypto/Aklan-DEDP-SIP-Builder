@@ -122,6 +122,18 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   ];
   model.narrative.monitoringItems.forEach(item => smea.addRow(item));
   styleSheet(smea);
+  const smeaLog = workbook.addWorksheet("SMEA Review Log");
+  smeaLog.columns = [
+    { header: "Monitoring Measure ID", key: "monitoringItemId", width: 24 },
+    { header: "Review Date", key: "reviewDate", width: 16 },
+    { header: "Actual Accomplishment", key: "actual", width: 28 },
+    { header: "Status", key: "status", width: 20 },
+    { header: "Analysis vs. Target", key: "analysis", width: 48 },
+    { header: "Corrective Action / Adjustment", key: "correctiveAction", width: 48 },
+    { header: "Evidence / MOV", key: "evidence", width: 38 }
+  ];
+  (model.narrative.monitoringReviews ?? []).forEach(review => smeaLog.addRow(review));
+  styleSheet(smeaLog);
   const risks = workbook.addWorksheet("Risk Register");
   risks.columns = [
     { header: "Risk", key: "risk", width: 42 }, { header: "Likelihood", key: "likelihood", width: 16 },
