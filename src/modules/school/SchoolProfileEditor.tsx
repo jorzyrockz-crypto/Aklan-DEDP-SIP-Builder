@@ -28,6 +28,7 @@ export function SchoolProfileEditor({ sip, onChange }: { sip: SchoolSIP; onChang
       <label>School ID<input value={sip.school.schoolId} onChange={e => onChange({...sip,school:{...sip.school,schoolId:e.target.value}})}/></label>
       <label>District<input value={sip.school.district} onChange={e => onChange({...sip,school:{...sip.school,district:e.target.value}})}/></label>
       <label>School head<input value={sip.school.schoolHead} onChange={e => onChange({...sip,school:{...sip.school,schoolHead:e.target.value}})}/></label>
+      <label>School level<select value={sip.school.schoolLevel} onChange={e => onChange({...sip,school:{...sip.school,schoolLevel:e.target.value as SchoolSIP["school"]["schoolLevel"]}})}><option value="K6">K–6</option><option value="K10">K–10</option><option value="K12">K–12</option><option value="SEC">Secondary</option></select></label>
     </div>
     <p className="muted small">Directory entries remain marked for review because the source is SY 2024–2025. Selection does not certify that the details are current.</p>
   </section>;
