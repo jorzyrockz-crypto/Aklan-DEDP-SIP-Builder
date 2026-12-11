@@ -12,15 +12,15 @@ function createChallenge(entry: SWOTEntry, sip: SchoolSIP): ImprovementChallenge
   const record = entry.indicatorId ? sip.targets[entry.indicatorId] : undefined;
   return {
     id: id("challenge"), indicatorId: entry.indicatorId ?? "", sourceSwotEntryId: entry.id,
-    title: entry.title, baseline: record?.baseline ? {...record.baseline} : blankValue(),
+    title: entry.title, keyMajorChallenge: entry.title, baseline: record?.baseline ? {...record.baseline} : blankValue(),
     target: record?.targets?.[0] ? {...record.targets[0]} : blankValue(), actual: blankValue(),
-    gapAnalysis: "", challengeStatement: entry.description, rootCauses: [],
+    gapAnalysis: "", challengeStatement: entry.description, immediateChallenge: entry.description, rootCauses: [],
     strategicDirections: entry.strategicResponse.trim() ? [entry.strategicResponse] : [], status: "draft"
   };
 }
 function createIntervention(challenge: ImprovementChallenge): PlanningPPA {
   return {
-    id: id("ppa"), code: "", name: challenge.title, acronym: "", description: "",
+    id: id("ppa"), code: "", name: challenge.title, acronym: "", description: "", strategicDirection: challenge.strategicDirections[0] ?? "", strategicIntervention: "",
     linkedChallengeIds: [challenge.id], linkedIndicatorIds: challenge.indicatorId ? [challenge.indicatorId] : [],
     outcome: 0, leadPerson: "", beneficiaries: "", startDate: "", endDate: "",
     outputs: [], status: "draft"
@@ -50,8 +50,8 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
   }
   function addManualChallenge() {
     const next: ImprovementChallenge = {
-      id: id("challenge"), indicatorId: "", title: "", baseline: blankValue(), target: blankValue(), actual: blankValue(),
-      gapAnalysis: "", challengeStatement: "", rootCauses: [], strategicDirections: [], status: "draft"
+      id: id("challenge"), indicatorId: "", title: "", keyMajorChallenge: "", baseline: blankValue(), target: blankValue(), actual: blankValue(),
+      gapAnalysis: "", challengeStatement: "", immediateChallenge: "", rootCauses: [], strategicDirections: [], status: "draft"
     };
     onChange({...sip, challenges: [...challenges, next]});
     setActiveId(next.id);
@@ -76,7 +76,7 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
   const linkedPPAs = active ? sip.planningPPAs.filter(ppa => ppa.linkedChallengeIds.includes(active.id)) : [];
   return <section className="panel improvement-workspace">
     <div className="section-head"><div><p className="eyebrow">CHALLENGE ANALYSIS & INTERVENTION DESIGN</p><h2>Improvement Planning</h2>
-      <p className="muted">Convert validated school weaknesses into documented challenges, evidence-backed causes, and proposed interventions.</p></div>
+      <p className="muted">Follow the workbook sequence: identify key major challenges (strategic / systemic), immediate challenges (operational), then define strategic directions and interventions.</p></div>
       <div className="kpi-count"><strong>{challenges.length}</strong><span>challenges</span></div></div>
     <div className="improvement-layout">
       <aside className="improvement-list">
@@ -98,11 +98,11 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
             <div className="challenge-title-row"><div><p className="eyebrow">CHALLENGE RECORD</p><h3>{active.title || "New school improvement challenge"}</h3></div>
               <label>Status<select value={active.status} onChange={e=>updateChallenge({...active,status:e.target.value as ImprovementChallenge["status"]})}>
                 <option value="draft">Draft</option><option value="for-review">For review</option><option value="approved">Approved</option><option value="archived">Archived</option></select></label></div>
-            <label>Challenge title<input value={active.title} onChange={e=>updateChallenge({...active,title:e.target.value})} placeholder="State the priority improvement challenge"/></label>
+            <label>Key major challenge (strategic / systemic level)<input value={active.keyMajorChallenge ?? active.title} onChange={e=>updateChallenge({...active,title:e.target.value,keyMajorChallenge:e.target.value})} placeholder="Why is the QBEDP outcome not achieved?"/></label>
             <label>Related QBEDP indicator<select value={active.indicatorId} onChange={e=>updateChallenge({...active,indicatorId:e.target.value})}>
               <option value="">No indicator linked</option>{Object.values(sip.targets).filter(t=>t.source!=="NA").map(t=><option key={t.indicatorId} value={t.indicatorId}>{t.indicatorId} — {findIndicator(sip.school.schoolLevel,t.indicatorId)?.title ?? "Custom indicator"}</option>)}</select></label>
             {active.indicatorId && <p className="challenge-indicator">{active.indicatorId} · {indicator?.title ?? "Indicator not found for selected level"}</p>}
-            <label>Challenge statement<textarea value={active.challengeStatement} onChange={e=>updateChallenge({...active,challengeStatement:e.target.value})} placeholder="Describe the documented gap or condition, who is affected, and why it matters."/></label>
+            <label>Immediate challenge (operational level)<textarea value={active.immediateChallenge ?? active.challengeStatement} onChange={e=>updateChallenge({...active,challengeStatement:e.target.value,immediateChallenge:e.target.value})} placeholder="Describe the specific, short-term operational issue."/></label>
             <label>Gap analysis<textarea value={active.gapAnalysis} onChange={e=>updateChallenge({...active,gapAnalysis:e.target.value})} placeholder="Compare available baseline, target, and actual evidence. Do not estimate missing figures."/></label>
             <div className="challenge-value-grid">
               {(["baseline","target","actual"] as const).map(field=><label key={field}>{field[0].toUpperCase()+field.slice(1)} value<input value={active[field].value===null?"":String(active[field].value)} onChange={e=>{
@@ -120,7 +120,7 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
                 <button type="button" className="text-button" onClick={()=>updateChallenge({...active,rootCauses:active.rootCauses.filter(item=>item.id!==cause.id)})}>Remove</button></article>)}
               {active.rootCauses.length===0 && <p className="muted small">No root causes documented.</p>}
             </div>
-            <div className="challenge-subsection"><div><h4>Strategic directions</h4><p className="muted small">Capture possible responses. These are planning directions, not yet approved activities.</p></div>
+            <div className="challenge-subsection"><div><h4>Strategic directions</h4><p className="muted small">Capture the strategic direction that responds to the key major and immediate challenges. These are planning directions, not approved activities.</p></div>
               <div className="direction-entry"><input value={direction} onChange={e=>setDirection(e.target.value)} placeholder="Add a strategic direction"/><button type="button" disabled={!direction.trim()} onClick={addDirection}>Add</button></div>
               {active.strategicDirections.map((item,index)=><div className="direction-row" key={index}><span>{item}</span><button type="button" className="text-button" onClick={()=>updateChallenge({...active,strategicDirections:active.strategicDirections.filter((_,i)=>i!==index)})}>Remove</button></div>)}
             </div>
