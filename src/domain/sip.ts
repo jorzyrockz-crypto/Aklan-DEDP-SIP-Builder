@@ -52,6 +52,8 @@ export interface SWOTEntry {
   rootCause: string;
   strategicResponse: string;
   status: "draft" | "validated";
+  scope?: "indicator" | "organizational";
+  attributedInterventions?: string;
 }
 export interface SIPNarrativeField { text: string; evidence: string; status: "draft" | "reviewed"; }
 export interface SIPPlanningTeamMember { name: string; role: string; sector: string; }
@@ -83,6 +85,7 @@ export interface SchoolSIP {
   ppas: PPARecord[];
   challenges: ImprovementChallenge[];
   swotEntries?: SWOTEntry[];
+  organizationalSwotEntries?: SWOTEntry[];
   narrative?: SIPNarrative;
   planningPPAs: PlanningPPA[];
   financialPlan: FinancialPlan;
@@ -99,6 +102,8 @@ export interface ImprovementChallenge {
   actual: DataValue;
   gapAnalysis: string;
   challengeStatement: string;
+  keyMajorChallenge?: string;
+  immediateChallenge?: string;
   rootCauses: { id: string; statement: string; evidence: string; category: string }[];
   strategicDirections: string[];
   status: "draft" | "for-review" | "approved" | "archived";
@@ -109,6 +114,8 @@ export interface PlanningPPA {
   name: string;
   acronym: string;
   description: string;
+  strategicDirection?: string;
+  strategicIntervention?: string;
   linkedChallengeIds: string[];
   linkedIndicatorIds: string[];
   outcome: number;
@@ -146,6 +153,7 @@ export interface FinancialPlanLine {
   ppaId: string;
   indicatorId: string;
   objective: string;
+  strategy?: string;
   expectedOutput: string;
   performanceIndicator: string;
   physicalTargets: AnnualPhysicalTarget[];
