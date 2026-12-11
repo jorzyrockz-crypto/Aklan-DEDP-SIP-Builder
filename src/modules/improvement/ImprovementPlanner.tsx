@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { findIndicator } from "../../domain/indicatorCatalog";
 import type { DataValue, ImprovementChallenge, SchoolSIP, SWOTEntry, PlanningPPA } from "../../domain/sip";
 import { validateSWOTEntry } from "../../domain/swot";
+import { validateRootCause } from "../../domain/improvement";
 
 const id = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 const blankValue = (): DataValue => ({ value: null, status: "missing", source: "none" });
@@ -56,7 +57,7 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
     setActiveId(next.id);
   }
   function addCause() {
-    if (!active || !causeText.trim() || !causeEvidence.trim()) return;
+    if (!active || validateRootCause({ statement: causeText, evidence: causeEvidence, category: causeCategory }).length > 0) return;
     updateChallenge({...active, rootCauses: [...active.rootCauses, {
       id: id("cause"), statement: causeText.trim(), evidence: causeEvidence.trim(), category: causeCategory
     }]});
@@ -113,7 +114,7 @@ export function ImprovementPlanner({ sip, onChange }: { sip: SchoolSIP; onChange
                 <label>Cause category<select value={causeCategory} onChange={e=>setCauseCategory(e.target.value)}>{rootCategories.map(item=><option key={item}>{item}</option>)}</select></label>
                 <label>Possible root cause<input value={causeText} onChange={e=>setCauseText(e.target.value)} placeholder="What condition contributes to the challenge?"/></label>
                 <label>Evidence / validation reference<input value={causeEvidence} onChange={e=>setCauseEvidence(e.target.value)} placeholder="Record, interview, observation, assessment…"/></label>
-                <button type="button" disabled={!causeText.trim()||!causeEvidence.trim()} onClick={addCause}>Add cause</button>
+                <button type="button" disabled={validateRootCause({ statement: causeText, evidence: causeEvidence, category: causeCategory }).length > 0} onClick={addCause}>Add cause</button>
               </div>
               {active.rootCauses.map(cause=><article className="cause-card" key={cause.id}><div><strong>{cause.category}</strong><p>{cause.statement}</p><small>Evidence: {cause.evidence}</small></div>
                 <button type="button" className="text-button" onClick={()=>updateChallenge({...active,rootCauses:active.rootCauses.filter(item=>item.id!==cause.id)})}>Remove</button></article>)}
