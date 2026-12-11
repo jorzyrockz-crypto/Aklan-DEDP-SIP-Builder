@@ -5,6 +5,7 @@ export const navigation = [
   { id: "targets", label: "Targets & Baselines", group: "Planning" },
   { id: "swot", label: "SWOT Studio", group: "Planning" },
   { id: "improvement", label: "Improvement Planning", group: "Planning" },
+  { id: "narrative", label: "SIP Narrative Chapters", group: "Planning" },
   { id: "ppas", label: "PPA Directory", group: "Planning" },
   { id: "finance", label: "Financial Plan & AIP", group: "Resources" },
   { id: "documents", label: "Document Studio", group: "Resources" },
