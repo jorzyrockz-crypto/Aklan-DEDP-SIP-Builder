@@ -9,10 +9,12 @@ const sip: SchoolSIP = {
     district: "Sample District", division: "Aklan", region: "VI", schoolHead: "School Head",
     schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
   },
-  targets: {}, ppas: [], challenges: [],
+  targets: {}, ppas: [], challenges: [{ id: "challenge-1", indicatorId: "QBEDP-1", title: "Low reading proficiency", keyMajorChallenge: "Persistent reading proficiency gap", immediateChallenge: "Limited guided reading sessions", baseline: { value: 10, status: "verified", source: "school-record", evidence: "Reading assessment" }, target: { value: 20, status: "unverified", source: "manual-entry" }, actual: { value: null, status: "missing", source: "none" }, gapAnalysis: "Baseline below target", challengeStatement: "Limited guided reading sessions", rootCauses: [{ id: "cause-1", statement: "Limited reading materials", evidence: "Inventory", category: "Learning resources" }], strategicDirections: ["Strengthen guided reading"], status: "draft" }],
+  swotEntries: [{ id: "swot-1", category: "weakness", title: "Reading gap", description: "Reading proficiency remains below target.", evidence: "Reading assessment", indicatorId: "QBEDP-1", rootCause: "", strategicResponse: "", status: "validated", attributedInterventions: "Project Basa" }],
+  organizationalSwotEntries: [{ id: "org-1", category: "opportunity", title: "Community reading partners", description: "Local volunteers are available.", evidence: "Consultation minutes", rootCause: "", strategicResponse: "", status: "draft", scope: "organizational" }],
   planningPPAs: [{
     id: "ppa-1", code: "PPA-01", name: "Reading Recovery", acronym: "RR",
-    description: "Targeted reading intervention.", linkedChallengeIds: ["challenge-1"],
+    description: "Targeted reading intervention.", strategicDirection: "Improve foundational literacy", strategicIntervention: "Provide structured reading remediation", linkedChallengeIds: ["challenge-1"],
     linkedIndicatorIds: ["QBEDP-1"], outcome: 1, leadPerson: "Reading Coordinator",
     beneficiaries: "Identified learners", startDate: "2026-06-01", endDate: "2027-03-31",
     outputs: [{ id: "out-1", description: "Reading sessions delivered", measure: "Learners served",
@@ -21,7 +23,7 @@ const sip: SchoolSIP = {
   financialPlan: {
     periodStart: 2026, periodEnd: 2027,
     lines: [{
-      id: "line-1", ppaId: "ppa-1", indicatorId: "QBEDP-1", objective: "Improve reading proficiency",
+      id: "line-1", ppaId: "ppa-1", indicatorId: "QBEDP-1", strategy: "Strengthen foundational literacy", objective: "Improve reading proficiency",
       expectedOutput: "Learners receive intervention", performanceIndicator: "Number of learners served",
       physicalTargets: [{ fiscalYear: 2026, value: null, unit: "learners", status: "missing" }],
       allocations: [
@@ -50,8 +52,17 @@ describe("document export mapping", () => {
       linkedIndicators: "QBEDP-1", linkedChallenges: "challenge-1"
     });
     expect(model.ppaRows[0].outputs).toContain("Session logs");
+    expect(model.ppaRows[0].strategicDirection).toBe("Improve foundational literacy");
+    expect(model.ppaRows[0].strategicIntervention).toBe("Provide structured reading remediation");
+    expect(model.financialRows[0].strategy).toBe("Strengthen foundational literacy");
     expect(model.financialRows[0].ppaCode).toBe("PPA-01");
     expect(model.aipRows[0].linkedPPA).toBe("PPA-01");
+  });
+
+  it("exports workbook-aligned challenge fields and root-cause evidence", () => {
+    const model = buildDocumentExportModel(sip);
+    expect(model.challengeRows[0]).toMatchObject({ keyMajorChallenge: "Persistent reading proficiency gap", immediateChallenge: "Limited guided reading sessions" });
+    expect(model.challengeRows[0].rootCauses).toContain("Inventory");
   });
 
   it("keeps missing financial values distinct from recorded zero", () => {
@@ -70,7 +81,8 @@ describe("document export mapping", () => {
     expect(model.narrative.schoolIntroduction.text).toBe("");
     expect(model.narrative.schoolIntroduction.status).toBe("draft");
     expect(model.narrative.planningTeam).toEqual([]);
-    expect(model.swotRows).toEqual([]);
+    expect(model.swotRows).toHaveLength(2);
+    expect(model.swotRows.find(row => row.scope === "organizational")?.title).toBe("Community reading partners");
   });
 
   it("preserves structured SMEA, risk, and Cross-SWOT records", () => {
