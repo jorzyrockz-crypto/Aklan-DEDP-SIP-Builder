@@ -11,10 +11,20 @@
 - Document Studio UI with visible data-quality notes.
 - Unit tests for financial null/zero handling and data-value validation.
 
+## Catalog migration now committed
+
+The original source data has been imported from `antoninotolentino2022-boop/aklandedp` and retained as JSON with source blob SHAs:
+
+- QBEDP indicator catalog: K6 92, K10 137, K12 179, SEC 179 records; level-specific descriptions remain distinct.
+- Aklan school directory: 380 records across 19 districts. The source identifies SY 2024–2025, so every record is marked `needs-review`.
+- Starter narratives: 70 editable templates and 3 aliases. These are examples, not verified school facts.
+- A searchable school directory picker is connected to the School Profile screen.
+- `scripts/migrate-legacy-catalog.mjs` regenerates the JSON files from the three original source files placed in `legacy-source/` (or a path passed as the first argument).
+
 ## Next required work before production
 
-1. Import the original `indicators.js`, `schools.js`, and `starter.js` data from the original repository using a reviewed migration script. Preserve per-school-level catalog differences and source-year metadata.
-2. Build complete KPI, baseline/target, SWOT, challenge/intervention, PPA, Finance and AIP editing modules.
+1. Complete KPI and baseline/target editing, including annual planning labels and indicator applicability reasons.
+2. Build complete SWOT, challenge/intervention, PPA, Finance and AIP editing modules.
 3. Map the legacy export fields exactly, including original multi-year columns and Book 3 sections, then compare output against approved reference files.
 4. Add tests for Word and Excel export contents, table formulas, empty/missing amounts, per-year aggregation, and legacy migration.
 5. Add import/export backup JSON, migration versioning, duplicate detection, and audit history UI.
