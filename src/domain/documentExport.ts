@@ -115,8 +115,14 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     monitoringEvaluation: blankNarrativeField(), riskManagement: blankNarrativeField(),
     planningTeam: [], monitoringItems: [], riskItems: [], crossSWOTItems: []
   };
-  for (const [key, field] of Object.entries(narrative)) {
-    if (["planningTeam", "monitoringItems", "riskItems", "crossSWOTItems"].includes(key)) continue;
+  const narrativeFields: Array<[string, SIPNarrativeField]> = [
+    ["vision", narrative.vision], ["mission", narrative.mission], ["coreValues", narrative.coreValues],
+    ["schoolIntroduction", narrative.schoolIntroduction], ["access", narrative.access],
+    ["equityInclusion", narrative.equityInclusion], ["quality", narrative.quality],
+    ["resilienceWellbeing", narrative.resilienceWellbeing], ["governance", narrative.governance],
+    ["monitoringEvaluation", narrative.monitoringEvaluation], ["riskManagement", narrative.riskManagement]
+  ];
+  for (const [key, field] of narrativeFields) {
     if (!field.text.trim() || field.status !== "reviewed") flagged++;
     if (field.status === "reviewed" && !field.evidence.trim()) issues.push({ severity: "warning", message: `Narrative section ${key} is marked reviewed but has no evidence reference.` });
   }
