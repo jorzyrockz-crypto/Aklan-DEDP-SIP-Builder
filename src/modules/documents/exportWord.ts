@@ -6,7 +6,7 @@ import type { DocumentExportModel } from "../../domain/documentExport";
 import { formatPHP } from "../../domain/finance";
 
 const cell = (text: string, bold = false) => new TableCell({
-  children: [new Paragraph({ children: [new TextRun({ text, bold })] })],
+  children: [new Paragraph({ children: [new TextRun({ text: text || "NDA", bold })] })],
   borders: {
     top: { style: BorderStyle.SINGLE, size: 1, color: "B8C4D1" },
     bottom: { style: BorderStyle.SINGLE, size: 1, color: "B8C4D1" },
@@ -17,11 +17,12 @@ const cell = (text: string, bold = false) => new TableCell({
 const row = (values: string[], header = false) => new TableRow({ children: values.map(v => cell(v, header)) });
 const heading = (text: string, level = HeadingLevel.HEADING_1) => new Paragraph({ text, heading: level, spacing: { before: 280, after: 120 } });
 const money = (v: number | null) => v === null ? "NDA" : formatPHP(v);
+const table = (headers: string[], rows: TableRow[]) => new Table({ rows: [row(headers, true), ...rows], width: { size: 100, type: WidthType.PERCENTAGE } });
 
 export function buildSipWordDocument(model: DocumentExportModel): Document {
   const { school, fiscalYears } = model;
   const children: (Paragraph | Table)[] = [
-    new Paragraph({ text: "SCHOOLS DIVISION OF AKLAN", alignment: AlignmentType.CENTER, spacing: { before: 1200 } }),
+    new Paragraph({ text: "SCHOOLS DIVISION OF AKLAN", alignment: AlignmentType.CENTER, spacing: { before: 900 } }),
     new Paragraph({ text: school.name.toUpperCase(), alignment: AlignmentType.CENTER, heading: HeadingLevel.TITLE, spacing: { before: 300 } }),
     new Paragraph({ text: "SCHOOL IMPROVEMENT PLAN", alignment: AlignmentType.CENTER, heading: HeadingLevel.HEADING_1 }),
     new Paragraph({ text: `Planning Period: ${school.planningStartYear}–${school.planningEndYear}`, alignment: AlignmentType.CENTER }),
@@ -33,33 +34,41 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
     new Paragraph({ text: "Reviewed by: ______________________________    Public Schools District Supervisor" }),
     new Paragraph({ text: "Approved by: ______________________________    Schools Division Superintendent" }),
     heading("School Profile"),
-    new Paragraph({ text: `School: ${school.name}` }),
-    new Paragraph({ text: `School ID: ${school.schoolId}` }),
-    new Paragraph({ text: `School Level: ${school.schoolLevel}` }),
-    new Paragraph({ text: `District: ${school.district}` }),
-    new Paragraph({ text: `Division: ${school.division}` }),
-    new Paragraph({ text: `Region: ${school.region}` }),
-    heading("Financial Plan"),
-    new Paragraph({ text: "Unknown or unverified amounts are not treated as zero. NDA means data not available or not entered." })
+    ...[`School: ${school.name}`, `School ID: ${school.schoolId}`, `School Level: ${school.schoolLevel}`,
+      `District: ${school.district}`, `Division: ${school.division}`, `Region: ${school.region}`].map(text => new Paragraph({ text })),
+    heading("PPA Directory"),
+    new Paragraph({ text: "Programs, projects, and activities below are exported from the saved PPA records. Draft or review status is retained." })
   ];
-  const financialHeaders = ["Outcome", "QBEDP Indicator", "PPA / Strategy", "Objective", "Expected Output", "Performance Indicator", ...fiscalYears.map(String), ...fiscalYears.map(y => `${y} Budget`)];
-  const financialRows = model.financialRows.map(r => row([
-    r.outcome ? String(r.outcome) : "Not mapped", `${r.indicatorId} — ${r.indicatorTitle}`, r.ppaName,
+  if (model.ppaRows.length) children.push(table(
+    ["PPA Code", "Program / Project", "Outcome", "Lead", "Beneficiaries", "Period", "Linked QBEDP Indicators", "Expected Outputs", "Status"],
+    model.ppaRows.map(p => row([p.code, p.name, String(p.outcome || "NDA"), p.leadPerson, p.beneficiaries,
+      [p.startDate, p.endDate].filter(Boolean).join(" to ") || "NDA", p.linkedIndicators, p.outputs, p.status]))
+  )); else children.push(new Paragraph({ text: "No PPA records have been entered." }));
+  children.push(heading("Financial Plan"));
+  children.push(new Paragraph({ text: "Annual approved budget is shown as NDA when allocations are absent or any included allocation remains unknown. See Funding Ledger for all funding stages and sources." }));
+  const financialHeaders = ["Outcome", "QBEDP Indicator", "PPA", "Objective", "Expected Output", "Performance Indicator",
+    ...fiscalYears.map(y => `${y} Physical Target`), ...fiscalYears.map(y => `${y} Approved Budget`)];
+  if (model.financialRows.length) children.push(table(financialHeaders, model.financialRows.map(r => row([
+    r.outcome ? String(r.outcome) : "Not mapped", `${r.indicatorId} — ${r.indicatorTitle}`, `${r.ppaCode} — ${r.ppaName}`,
     r.objective, r.expectedOutput, r.performanceIndicator,
     ...fiscalYears.map(y => r.physicalTargets[y] === null ? "NDA" : String(r.physicalTargets[y])),
     ...fiscalYears.map(y => money(r.approvedCentavos[y] ?? null))
-  ]));
-  if (financialRows.length) children.push(new Table({ rows: [row(financialHeaders, true), ...financialRows], width: { size: 100, type: WidthType.PERCENTAGE } }));
-  else children.push(new Paragraph({ text: "No Financial Plan lines have been entered." }));
+  ])))); else children.push(new Paragraph({ text: "No Financial Plan lines have been entered." }));
   children.push(heading("Annual Implementation Plan"));
-  const aipHeaders = ["Year", "Program / Project", "Output", "Activity", "Physical Target", "MOOE", "SEF", "Others", "Total", "Linked PPA", "Responsible Person", "Means of Verification"];
-  const aipRows = model.aipRows.map(r => row([
-    String(r.fiscalYear), r.project, r.output, r.activity, r.physicalTarget,
-    money(r.mooeCentavos), money(r.sefCentavos), money(r.othersCentavos), money(r.totalCentavos),
-    r.linkedPPA, r.responsiblePerson, r.meansOfVerification
-  ]));
-  if (aipRows.length) children.push(new Table({ rows: [row(aipHeaders, true), ...aipRows], width: { size: 100, type: WidthType.PERCENTAGE } }));
-  else children.push(new Paragraph({ text: "No AIP activities have been entered." }));
+  if (model.aipRows.length) children.push(table(
+    ["Year", "Program / Project", "Output", "Activity", "Physical Target", "MOOE", "SEF", "Others", "Total", "Linked PPA", "Responsible Person", "Means of Verification", "Remarks"],
+    model.aipRows.map(r => row([String(r.fiscalYear), r.project, r.output, r.activity, r.physicalTarget,
+      money(r.mooeCentavos), money(r.sefCentavos), money(r.othersCentavos), money(r.totalCentavos),
+      r.linkedPPA, r.responsiblePerson, r.meansOfVerification, r.remarks]))
+  )); else children.push(new Paragraph({ text: "No AIP activities have been entered." }));
+  children.push(heading("Funding Ledger"));
+  children.push(new Paragraph({ text: "Each saved funding allocation is listed separately. NDA means not entered or unavailable; ₱0.00 is a recorded zero." }));
+  if (model.fundingRows.length) children.push(table(
+    ["Section", "Parent Record", "Fiscal Year", "Source", "Proposed", "Approved", "Obligated", "Disbursed", "Actual Expense", "Liquidated", "Evidence", "Reference No.", "Remarks"],
+    model.fundingRows.map(r => row([r.section, r.parent, String(r.fiscalYear), r.source,
+      money(r.proposedCentavos), money(r.approvedCentavos), money(r.obligatedCentavos), money(r.disbursedCentavos),
+      money(r.actualExpenseCentavos), money(r.liquidatedCentavos), r.evidence, r.referenceNumber, r.remarks]))
+  )); else children.push(new Paragraph({ text: "No funding allocations have been entered." }));
   children.push(heading("Data Quality and Export Notes"));
   children.push(new Paragraph({ text: `Values requiring verification: ${model.missingOrFlaggedValues}` }));
   children.push(new Paragraph({ text: `Export generated: ${new Date(model.generatedAt).toLocaleString()}` }));
