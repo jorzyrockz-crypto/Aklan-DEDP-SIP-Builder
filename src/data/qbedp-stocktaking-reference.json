@@ -17,7 +17,8 @@
       "Outcome 2 indicator 36 has six worksheet components: classroom, teachers, textbooks, seat, Science and Mathematics equipment, ICT Package/E-Classroom.",
       "Outcome 4 indicators 1, 2, 5 and 6 contain subject-level details in the source workbook; these are retained in the workbook and must be represented as sub-indicators before detailed target entry.",
       "Do not treat regional/SDO measures as school-level results.",
-      "Conditional items require a school-level applicability decision and reason before inclusion."
+      "Conditional items require a school-level applicability decision and reason before inclusion.",
+      "Nested indicator components were extracted from the source stock-taking worksheets where visible. Outcome 4 subject groupings are retained per grade and assessment; Outcome 5 ALS rows distinguish Basic Literacy and ALS session completion by age group."
     ]
   },
   "outcomes": {
@@ -51,7 +52,11 @@
       "title": "Number of public school teachers who completed:",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "components": [
+        "Certificate Programs",
+        "Scholarship Programs"
+      ]
     },
     {
       "id": "stock_o1_3",
@@ -105,7 +110,12 @@
       "title": "Percentage of school-age learners in school Kindergarten/ Elementary/ Junior High School/ Senior High School- Net Enrollment Rate",
       "scope": "school",
       "applicabilityNotes": "Kindergarten and Elementary components apply to K–6",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "components": [
+        "Kindergarten",
+        "Elementary",
+        "Secondary (G7-G12)"
+      ]
     },
     {
       "id": "stock_o2_2",
@@ -276,7 +286,13 @@
       "title": "Percentage of schools with increased transition rate",
       "scope": "school",
       "applicabilityNotes": "Kindergarten to Grade 1; Grade 3 to Grade 4; Grade 6 to Grade 7",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "components": [
+        "Kindergarten (K to G1)",
+        "Elementary (G3 to G4)",
+        "Elementary (G6 to G7)",
+        "Junior High School (G10 to G11)"
+      ]
     },
     {
       "id": "stock_o2_21",
@@ -312,7 +328,12 @@
       "title": "Percentage of learners in situation of disadvantage with at least fixed level of proficiency/mastery in (a)functional literacy (b)numeracy, and (c) 21st century skills",
       "scope": "school",
       "applicabilityNotes": "Elementary; preserve three dimensions",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "components": [
+        "Functional Literacy",
+        "Numeracy",
+        "21st Century Skills"
+      ]
     },
     {
       "id": "stock_o2_25",
@@ -420,7 +441,15 @@
       "title": "Percentage of schools having an ideal ratio in:",
       "scope": "school",
       "applicabilityNotes": "Elementary and secondary; components: classroom, teachers, textbooks, seat, Science and Mathematics equipment, ICT package/E-classroom",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "components": [
+        "Classroom",
+        "Teachers",
+        "Textbooks",
+        "Seat",
+        "Science and Mathematics Equipment",
+        "ICT Package/E-Classroom"
+      ]
     },
     {
       "id": "stock_o3_1",
@@ -492,7 +521,11 @@
       "title": "Number of SDOs/Functional Divisions who have very satisfactory or satisfactory rating in the Client Satisfcation Survey from internal and external stakeholders across governance level",
       "scope": "division",
       "applicabilityNotes": "SDO/functional division-level; not a school performance measure",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "components": [
+        "SDOs",
+        "Functional Divisions"
+      ]
     },
     {
       "id": "stock_o3_9",
@@ -501,7 +534,11 @@
       "title": "Percentage increase of financial contribution from local and international partners",
       "scope": "school",
       "applicabilityNotes": "School-level; distinguish local and international partners where applicable",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "components": [
+        "Local Partners (at least 50%)",
+        "International Partners (at least 30%)"
+      ]
     },
     {
       "id": "stock_o3_10",
@@ -519,7 +556,12 @@
       "title": "Percentage of qualified schools receiving government assistance",
       "scope": "conditional",
       "applicabilityNotes": "Workbook identifies JDVP, SHS Voucher and ESC components; verify applicability to elementary offerings",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "components": [
+        "JDVP",
+        "SHS Voucher",
+        "ESC"
+      ]
     },
     {
       "id": "stock_o3_12",
@@ -528,7 +570,10 @@
       "title": "Percentage of qualified teachers receiving government assistance",
       "scope": "conditional",
       "applicabilityNotes": "Teacher Subsidy (TSS); verify applicable program and eligibility",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "components": [
+        "Teacher Subsidy (TSS)"
+      ]
     },
     {
       "id": "stock_o4_1",
@@ -537,7 +582,13 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 3",
       "scope": "school",
       "applicabilityNotes": "Grade 3; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "Mother Tongue",
+        "English",
+        "Filipino",
+        "Mathematics"
+      ]
     },
     {
       "id": "stock_o4_2",
@@ -546,7 +597,14 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 6",
       "scope": "school",
       "applicabilityNotes": "Grade 6; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "English",
+        "Araling Panlipunan",
+        "Filipino",
+        "Science",
+        "Mathematics"
+      ]
     },
     {
       "id": "stock_o4_3",
@@ -555,7 +613,14 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 10",
       "scope": "conditional",
       "applicabilityNotes": "Grade 10; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "English",
+        "Araling Panlipunan",
+        "Filipino",
+        "Science",
+        "Mathematics"
+      ]
     },
     {
       "id": "stock_o4_4",
@@ -564,7 +629,16 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 12",
       "scope": "conditional",
       "applicabilityNotes": "Grade 12; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "Mathematics",
+        "Language and Communication",
+        "Science",
+        "Philosophy",
+        "Humanities",
+        "Social Studies",
+        "Humanities"
+      ]
     },
     {
       "id": "stock_o4_5",
@@ -573,7 +647,13 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 3",
       "scope": "school",
       "applicabilityNotes": "Grade 3; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "Mother Tongue",
+        "English",
+        "Filipino",
+        "Mathematics"
+      ]
     },
     {
       "id": "stock_o4_6",
@@ -582,7 +662,14 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 6",
       "scope": "school",
       "applicabilityNotes": "Grade 6; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "English",
+        "Araling Panlipunan",
+        "Filipino",
+        "Science",
+        "Mathematics"
+      ]
     },
     {
       "id": "stock_o4_7",
@@ -591,7 +678,14 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 10",
       "scope": "conditional",
       "applicabilityNotes": "Grade 10; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "English",
+        "Araling Panlipunan",
+        "Filipino",
+        "Science",
+        "Mathematics"
+      ]
     },
     {
       "id": "stock_o4_8",
@@ -600,7 +694,16 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 12",
       "scope": "conditional",
       "applicabilityNotes": "Grade 12; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "Mathematics",
+        "Language and Communication",
+        "Science",
+        "Philosophy",
+        "Humanities",
+        "Social Studies",
+        "Humanities"
+      ]
     },
     {
       "id": "stock_o4_9",
@@ -609,7 +712,16 @@
       "title": "Ranking in PISA improved",
       "scope": "conditional",
       "applicabilityNotes": "System-level international assessment; not a direct elementary school indicator",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "Mathematics",
+        "Language and Communication",
+        "Science",
+        "Philosophy",
+        "Humanities",
+        "Social Studies",
+        "Humanities"
+      ]
     },
     {
       "id": "stock_o4_10",
@@ -618,7 +730,13 @@
       "title": "Percentage of learners who pursued their chosen path",
       "scope": "conditional",
       "applicabilityNotes": "Post-basic pathway; applicability and elementary attribution require confirmation",
-      "sourceSheet": "Stock Taking-Outcome 4"
+      "sourceSheet": "Stock Taking-Outcome 4",
+      "components": [
+        "College",
+        "Employment",
+        "Entrepreneurship",
+        "Middle Level Skills Training"
+      ]
     },
     {
       "id": "stock_o5_1",
@@ -627,7 +745,10 @@
       "title": "Percentage of passers in the National Certification (NC) assessments",
       "scope": "conditional",
       "applicabilityNotes": "Certification assessment; verify whether the school offers a relevant program",
-      "sourceSheet": "Stock Taking Outcome 5"
+      "sourceSheet": "Stock Taking Outcome 5",
+      "components": [
+        "Percentage of passers in the National Certification (NC) assessments"
+      ]
     },
     {
       "id": "stock_o5_2",
@@ -636,7 +757,12 @@
       "title": "Percentage of completers in ALS- completed session -ALS",
       "scope": "conditional",
       "applicabilityNotes": "ALS-specific; not a regular K–6 school indicator unless ALS is offered",
-      "sourceSheet": "Stock Taking Outcome 5"
+      "sourceSheet": "Stock Taking Outcome 5",
+      "components": [
+        "Percentage of passers in the Alternative Learning System Basic Literacy Program",
+        "OUT-OF-SCHOOL CHILDREN - Completed Sessions - ALS (ages 13-16)",
+        "OUT-OF-SCHOOL YOUTH - Completed Sessions - ALS (ages 17 and above)"
+      ]
     },
     {
       "id": "stock_l_1",
