@@ -714,13 +714,9 @@
       "applicabilityNotes": "System-level international assessment; not a direct elementary school indicator",
       "sourceSheet": "Stock Taking-Outcome 4",
       "components": [
+        "English",
         "Mathematics",
-        "Language and Communication",
-        "Science",
-        "Philosophy",
-        "Humanities",
-        "Social Studies",
-        "Humanities"
+        "Science"
       ]
     },
     {
