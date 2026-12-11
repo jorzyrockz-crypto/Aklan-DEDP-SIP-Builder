@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { AIPActivity, AnnualPhysicalTarget, FinancialPlanLine, FundingAllocation, FundingSource, SchoolSIP } from "../../domain/sip";
 import { findIndicator } from "../../domain/indicatorCatalog";
-import { centavosToPHP, phpToCentavos, validateFundingAllocation } from "../../domain/finance";
+import { centavosToPHP, phpToCentavos, sumKnown, validateFundingAllocation } from "../../domain/finance";
 
 const uid = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const sources: FundingSource[] = ["MOOE", "SEF", "LGU", "DONATIONS", "PARTNERSHIP", "OTHER"];
@@ -23,7 +23,7 @@ const blankActivity = (ppaId: string, year: number, line?: FinancialPlanLine): A
   id: uid("aip"), fiscalYear: year, ppaId, financialPlanLineId: line?.id, output: line?.expectedOutput ?? "",
   activity: "", physicalTarget: "", allocations: [], responsiblePerson: "", meansOfVerification: ""
 });
-const peso = (cents: number | null) => cents === null ? "Not entered" : (cents / 100).toLocaleString("en-PH", { style: "currency", currency: "PHP" });
+const peso = (cents: number | null) => cents === null ? "Incomplete / not entered" : (cents / 100).toLocaleString("en-PH", { style: "currency", currency: "PHP" });
 
 export function FinanceWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (next: SchoolSIP) => void }) {
   const [tab, setTab] = useState<"plan" | "aip">("plan");
@@ -44,8 +44,8 @@ export function FinanceWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
     if (owner === "line" && line) updateLine({ ...line, allocations: [...line.allocations, blankAllocation(year, source)] });
     if (owner === "activity" && activity) updateActivity({ ...activity, allocations: [...activity.allocations, blankAllocation(year, source)] });
   };
-  const proposed = plan.lines.flatMap(item => item.allocations).reduce((sum, a) => sum + (a.proposedCentavos ?? 0), 0);
-  const approved = plan.lines.flatMap(item => item.allocations).reduce((sum, a) => sum + (a.approvedCentavos ?? 0), 0);
+  const proposed = sumKnown(plan.lines.flatMap(item => item.allocations).map(a => a.proposedCentavos));
+  const approved = sumKnown(plan.lines.flatMap(item => item.allocations).map(a => a.approvedCentavos));
   return <section className="panel finance-workspace">
     <div className="section-head"><div><p className="eyebrow">RESOURCE PLANNING</p><h2>Financial Plan & AIP</h2><p className="muted">Connect resource requirements and annual activities to the school's PPA records. Unknown amounts stay blank; zero is a valid value.</p></div><div className="kpi-count"><strong>{plan.lines.length + plan.aipActivities.length}</strong><span>records</span></div></div>
     <div className="finance-summary"><div><span>Proposed budget (financial plan)</span><strong>{peso(proposed)}</strong></div><div><span>Approved budget (financial plan)</span><strong>{peso(approved)}</strong></div><div><span>Financial plan lines</span><strong>{plan.lines.length}</strong></div><div><span>AIP activities</span><strong>{plan.aipActivities.length}</strong></div></div>
