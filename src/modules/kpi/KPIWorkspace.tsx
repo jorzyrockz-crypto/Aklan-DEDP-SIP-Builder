@@ -59,7 +59,7 @@ export function KPIWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (nex
         return <article className="kpi-item" key={item.id}>
           <div className="kpi-item-main"><div className="kpi-meta"><span>{item.id}</span><span>Outcome {item.outcome}</span>{item.level && <span>{item.level}</span>}</div>
             <h3>{item.title}</h3><p>{catalogView === "stock-taking" ? getStockTakingOutcomeTitle(item.outcome) : getOutcomeTitle(item.outcome)}</p>
-            {stockItem && <p className="muted small"><strong>Applicability:</strong> {stockItem.applicabilityNotes} <span>Source: {stockItem.sourceSheet}</span></p>}\n            {stockItem?.components && <p className="muted small"><strong>Workbook components:</strong> {stockItem.components.join(" • ")}</p>}
+            {stockItem && <p className="muted small"><strong>Applicability:</strong> {stockItem.applicabilityNotes} <span>Source: {stockItem.sourceSheet}, row {stockItem.sourceRow}</span></p>}\n            {stockItem?.components && <p className="muted small"><strong>Workbook components:</strong> {stockItem.components.join(" • ")}</p>}
             {stockItem && !schoolApplicable && <p className="muted small">This item is not automatically included in a {sip.school.schoolLevel} school plan. Confirm the school’s actual offerings and reporting authority before use.</p>}
           </div>
           <div className="kpi-item-actions">
