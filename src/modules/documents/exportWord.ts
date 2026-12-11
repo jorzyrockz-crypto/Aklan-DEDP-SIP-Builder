@@ -80,6 +80,11 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
     heading("PPA Directory"),
     new Paragraph({ text: "Programs, projects, and activities below are exported from the saved PPA records. Draft or review status is retained." })
   ];
+  children.push(heading("Key and Immediate Challenges", HeadingLevel.HEADING_2));
+  if (model.challengeRows.length) children.push(table(
+    ["QBEDP Indicator", "Key Major Challenge (Strategic / Systemic)", "Immediate Challenge (Operational)", "Baseline", "Target", "Actual", "Gap Analysis", "Root Causes / Evidence", "Strategic Directions", "Status"],
+    model.challengeRows.map(r => row([r.indicatorId + " — " + r.indicatorTitle, r.keyMajorChallenge, r.immediateChallenge, r.baseline, r.target, r.actual, r.gapAnalysis, r.rootCauses, r.strategicDirections, r.status]))
+  )); else children.push(new Paragraph({ text: "[No key or immediate challenges entered]" }));
   if (model.ppaRows.length) children.push(table(
     ["PPA Code", "Program / Project", "Outcome", "Strategic Direction", "Strategic Intervention", "Lead", "Beneficiaries", "Period", "Linked QBEDP Indicators", "Expected Outputs", "Status"],
     model.ppaRows.map(p => row([p.code, p.name, String(p.outcome || "NDA"), p.strategicDirection, p.strategicIntervention, p.leadPerson, p.beneficiaries,
