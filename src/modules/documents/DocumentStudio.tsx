@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import type { SchoolSIP } from "../../domain/sip";
 import { buildDocumentExportModel } from "../../domain/documentExport";
-import { exportSipDocx } from "./exportWord";
-import { exportSipWorkbook } from "./exportWorkbook";
 
 export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
   const [busy, setBusy] = useState<"word" | "excel" | null>(null);
@@ -10,7 +8,9 @@ export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
   async function download(kind: "word" | "excel") {
     setBusy(kind);
     try {
-      const blob = kind === "word" ? await exportSipDocx(model) : await exportSipWorkbook(model);
+      const blob = kind === "word"
+        ? await (await import("./exportWord")).exportSipDocx(model)
+        : await (await import("./exportWorkbook")).exportSipWorkbook(model);
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
