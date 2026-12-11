@@ -9,6 +9,7 @@ export function SchoolProfileEditor({ sip, onChange }: { sip: SchoolSIP; onChang
   const results = useMemo(() => searchSchools(query, district).slice(0, 30), [query, district]);
   function updateProfile(patch: Partial<SchoolSIP["school"]>) {
     const nextSchool = { ...sip.school, ...patch };
+    if (nextSchool.planningEndYear < nextSchool.planningStartYear) nextSchool.planningEndYear = nextSchool.planningStartYear;
     const targetCount = Math.max(1, nextSchool.planningEndYear - nextSchool.planningStartYear + 1);
     const nextTargets = Object.fromEntries(Object.entries(sip.targets).map(([id, record]) => [
       id, { ...record, targets: Array.from({ length: targetCount }, (_, index) => record.targets[index] ?? { value: null, status: "missing" as const, source: "none" as const }) }
