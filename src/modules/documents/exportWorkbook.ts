@@ -35,7 +35,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
   ];
   for (const r of model.financialRows) {
     const item: Record<string, string | number | null> = {
-      outcome: r.outcome || "Not mapped", indicatorId: r.indicatorId, indicatorTitle: r.indicatorTitle,
+      outcome: r.outcome === null ? "Not mapped" : r.outcome, indicatorId: r.indicatorId, indicatorTitle: r.indicatorTitle,
       ppaCode: r.ppaCode, ppaName: r.ppaName, objective: r.objective,
       expectedOutput: r.expectedOutput, performanceIndicator: r.performanceIndicator
     };
