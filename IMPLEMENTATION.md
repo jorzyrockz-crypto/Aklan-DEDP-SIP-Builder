@@ -23,15 +23,31 @@ The original source data has been imported from `antoninotolentino2022-boop/akla
 - A baseline and three-year target editor records values with status, source, evidence, and remarks; N/A entries require a justification.
 - `scripts/migrate-legacy-catalog.mjs` regenerates the JSON files from the three original source files placed in `legacy-source/` (or a path passed as the first argument).
 
-## Next required work before production
+## Template alignment and remaining production work
 
-1. Complete KPI and baseline/target editing, including annual planning labels and indicator applicability reasons.
-2. Build complete SWOT, challenge/intervention, PPA, Finance and AIP editing modules.
-3. Map the legacy export fields exactly, including original multi-year columns and Book 3 sections, then compare output against approved reference files.
-4. Add tests for Word and Excel export contents, table formulas, empty/missing amounts, per-year aggregation, and legacy migration.
-5. Add import/export backup JSON, migration versioning, duplicate detection, and audit history UI.
-6. Complete offline/PWA and sync conflict handling; cloud auth and row-level security are separate security work.
-7. Run dependency installation, typecheck, full tests, and production build in a real Node environment. Do not label this branch production-ready until all pass.
+The user-provided `DEDP-SIP-FINAL TEMPLATE.xlsx` has 13 worksheets: instructions, Dashboard, six Stock Taking worksheets (Outcomes 1–5 and Strategic Levers), SWOT Analysis, SWOT MATRIX, Identification of Challenge, Strategic Intervention, and Financial Plan. The current source catalog contains 71 indicator records transcribed from the six Stock Taking worksheets. The full workbook has now been located and inspected; row-by-row text and layout validation remains in progress.
+
+The uploaded Oquendo ES sample package contains a school-specific 2026–2028 workbook and a Word SIP organized into Parts I–VIII: School Profile, REDP Midterm Review / School Dashboard, Stock Taking, SWOT Analysis, Key and Immediate Challenges, Strategic Directions and Interventions, Financial Plan, AIP, and PPA Directory. The app has corresponding editing workspaces, but the current Excel export is a normalized data workbook rather than a page-for-page reproduction of the source workbook.
+
+The planning horizon and annual funding cycle are separate:
+- SIP horizon: CY 2026–2035.
+- Basecamp 1 / initial annual Financial Plan and AIP: 2026–2028.
+- Basecamp 2: 2029–2031.
+- Basecamp 3: 2032–2035.
+
+New school records default to a 2026–2035 SIP horizon and a 2026–2028 Financial Plan/AIP cycle. Changing the SIP horizon resizes annual target fields but does not silently expand the financial cycle.
+
+### Remaining work before production
+
+1. Complete row-by-row validation of the 71 stock-taking indicator records, including nested subject/grade components, source worksheet names, and row provenance.
+2. Reproduce the source Dashboard structure, including 2025 baseline, 2026–2028 original/revised targets and reasons, and Basecamp 2/3 target blocks.
+3. Align Word and Excel exports with the uploaded Oquendo sample and the 13-sheet source workbook, preserving the Part I–VIII sequence, workbook section names, multi-year target structure, and approval fields.
+4. Add the Division of Aklan 25-item SIP appraisal/validation checklist and a readiness report using the official 2/1/0 scoring guide.
+5. Add export tests for exact worksheet names/columns, multi-year targets, empty/missing values, formulas, page layout, and legacy migration.
+6. Complete offline/PWA and sync conflict handling; cloud authentication and row-level security remain separate security work.
+7. Resolve the remaining ExcelJS dependency advisories through a deliberate library decision. Do not force major upgrades or label the branch production-ready until CI and export validation pass.
+
+No merge to `main` and no deployment without explicit approval.
 
 ## SWOT Studio delivered in foundation branch
 
