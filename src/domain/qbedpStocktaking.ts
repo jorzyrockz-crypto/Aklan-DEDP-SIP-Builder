@@ -8,7 +8,7 @@ export interface StockTakingIndicator {
   title: string;
   scope: "school" | "division" | "regional" | "conditional";
   applicabilityNotes: string;
-  sourceSheet: string;\n  components?: string[];
+  sourceSheet: string;\n  sourceRow: number;\n  components?: string[];
 }
 interface StockTakingReference {
   metadata: { sourceFile: string; sourceSheets: string[]; sourceType: string; extractedAt: string; status: string; notes: string[] };
