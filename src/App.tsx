@@ -19,7 +19,7 @@ import { MonitoringWorkspace } from "./modules/monitoring/MonitoringWorkspace";
 const initialSchool = {
   id: "new-school", name: "Your School Name", schoolId: "", schoolLevel: "K6" as const,
   district: "", division: "Aklan", region: "VI", schoolHead: "",
-  schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
+  schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2035
 };
 export default function App() {
   const [sip, setSip] = useState<SchoolSIP>(() => createEmptySchoolSIP(initialSchool));
