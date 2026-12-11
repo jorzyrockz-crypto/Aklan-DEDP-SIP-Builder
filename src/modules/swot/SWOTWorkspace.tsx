@@ -41,7 +41,7 @@ export function SWOTWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (ne
       <p className="muted">Follow the workbook structure: existing strategies / attributed interventions and evidence-based Strengths, Weaknesses, Opportunities, and Threats.</p></div>
       <div className="kpi-count"><strong>{entries.length}</strong><span>SWOT entries</span></div>
     </div>
-    <div className="swot-counts">{counts.map(item => <button type="button" key={item.id} className={category === item.id ? "selected" : ""} onClick={() => {setCategory(item.id);setEditing(null);}}>
+    <div className="swot-counts"><button type="button" className={scope === "indicator" ? "selected" : ""} onClick={() => {setScope("indicator");setEditing(null);}}>Indicator-level SWOT</button><button type="button" className={scope === "organizational" ? "selected" : ""} onClick={() => {setScope("organizational");setEditing(null);}}>Organizational SWOT Matrix</button>{counts.map(item => <button type="button" key={item.id} className={category === item.id ? "selected" : ""} onClick={() => {setCategory(item.id);setEditing(null);}}>
       <strong>{item.count}</strong><span>{item.title}</span></button>)}</div>
     <div className="swot-category-intro"><h3>{categories.find(item => item.id === category)?.title}</h3><p>{categories.find(item => item.id === category)?.hint}</p>
       <button type="button" onClick={() => setEditing(blank(category, scope))}>+ Add {category}</button></div>
@@ -61,7 +61,7 @@ export function SWOTWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (ne
     </div>}
     <div className="swot-entry-list">{entries.filter(item=>item.category===category).map(item=><article className="swot-entry" key={item.id}>
       <div className="swot-entry-heading"><div><span className="swot-status-tag">{item.status}</span><h3>{item.title}</h3></div><div className="swot-entry-actions"><button type="button" onClick={()=>setEditing(item)}>Edit</button><button type="button" className="text-button" onClick={()=>removeEntry(item.id)}>Delete</button></div></div>
-      <p>{item.description}</p><p className="swot-evidence"><strong>Evidence:</strong> {item.evidence}</p>
+      <p>{item.description}</p>{item.attributedInterventions && <p><strong>Existing strategy / attributed PPA:</strong> {item.attributedInterventions}</p>}<p className="swot-evidence"><strong>Evidence:</strong> {item.evidence}</p>
       {item.indicatorId && <p className="swot-linked"><strong>QBEDP:</strong> {item.indicatorId} — {selectedIndicator(item.indicatorId)?.title ?? "Indicator not found for current school level"}</p>}
       {item.rootCause && <p><strong>Possible cause:</strong> {item.rootCause}</p>}
       {item.strategicResponse && <p><strong>Strategic response:</strong> {item.strategicResponse}</p>}
