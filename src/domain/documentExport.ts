@@ -107,6 +107,19 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
     if (target.source === "NA") continue;
     [target.baseline, ...target.targets].forEach(v => { if (v.status !== "verified") flagged++; });
   }
-  return { school: sip.school, fiscalYears: years, ppaRows, financialRows, aipRows, fundingRows,
+  const blankNarrativeField = (): SIPNarrativeField => ({ text: "", evidence: "", status: "draft" });
+  const narrative: SIPNarrative = sip.narrative ?? {
+    vision: blankNarrativeField(), mission: blankNarrativeField(), coreValues: blankNarrativeField(),
+    schoolIntroduction: blankNarrativeField(), access: blankNarrativeField(), equityInclusion: blankNarrativeField(),
+    quality: blankNarrativeField(), resilienceWellbeing: blankNarrativeField(), governance: blankNarrativeField(),
+    monitoringEvaluation: blankNarrativeField(), riskManagement: blankNarrativeField(),
+    planningTeam: [], monitoringItems: [], riskItems: [], crossSWOTItems: []
+  };
+  for (const [key, field] of Object.entries(narrative)) {
+    if (["planningTeam", "monitoringItems", "riskItems", "crossSWOTItems"].includes(key)) continue;
+    if (!field.text.trim() || field.status !== "reviewed") flagged++;
+    if (field.status === "reviewed" && !field.evidence.trim()) issues.push({ severity: "warning", message: `Narrative section ${key} is marked reviewed but has no evidence reference.` });
+  }
+  return { school: sip.school, fiscalYears: years, swotRows, ppaRows, financialRows, aipRows, fundingRows, narrative,
     issues, generatedAt: new Date().toISOString(), missingOrFlaggedValues: flagged };
 }
