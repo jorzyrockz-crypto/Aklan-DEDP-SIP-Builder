@@ -2,7 +2,7 @@ import type { SchoolSIP, DataValue, FundingAllocation, FundingSource, SIPNarrati
 import { findIndicator } from "./indicatorCatalog";
 
 export interface ExportIssue { severity: "error" | "warning"; message: string; }
-export interface ExportPPARow {
+export interface ExportSWOTRow { category: string; title: string; description: string; evidence: string; indicatorId: string; rootCause: string; strategicResponse: string; status: string; }\nexport interface ExportPPARow {
   code: string; name: string; acronym: string; outcome: number; leadPerson: string;
   beneficiaries: string; description: string; startDate: string; endDate: string;
   linkedIndicators: string; linkedChallenges: string; outputs: string; status: string;
@@ -27,7 +27,7 @@ export interface ExportFundingRow {
   evidence: string; referenceNumber: string; remarks: string;
 }
 export interface DocumentExportModel {
-  school: SchoolSIP["school"]; fiscalYears: number[]; ppaRows: ExportPPARow[];
+  school: SchoolSIP["school"]; fiscalYears: number[]; swotRows: ExportSWOTRow[]; ppaRows: ExportPPARow[];
   financialRows: ExportFinancialRow[]; aipRows: ExportAIPRow[]; fundingRows: ExportFundingRow[];
   narrative: SIPNarrative; issues: ExportIssue[]; generatedAt: string; missingOrFlaggedValues: number;
 }
@@ -55,7 +55,7 @@ function fundingRow(section: ExportFundingRow["section"], parent: string, a: Fun
 export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
   const issues: ExportIssue[] = [];
   const years = Array.from({ length: Math.max(0, sip.financialPlan.periodEnd - sip.financialPlan.periodStart + 1) }, (_, i) => sip.financialPlan.periodStart + i);
-  const ppaById = new Map(sip.planningPPAs.map(p => [p.id, p]));
+  const ppaById = new Map(sip.planningPPAs.map(p => [p.id, p]));\n  const swotRows: ExportSWOTRow[] = (sip.swotEntries ?? []).map(entry => ({ category: entry.category, title: entry.title, description: entry.description, evidence: entry.evidence, indicatorId: entry.indicatorId ?? "", rootCause: entry.rootCause, strategicResponse: entry.strategicResponse, status: entry.status }));
   const ppaRows: ExportPPARow[] = sip.planningPPAs.map(p => ({
     code: p.code, name: p.name, acronym: p.acronym, outcome: p.outcome, leadPerson: p.leadPerson,
     beneficiaries: p.beneficiaries, description: p.description, startDate: p.startDate, endDate: p.endDate,
