@@ -5,7 +5,7 @@
       "Stock Taking -Outcome 1",
       "Stock Taking- outcome 2",
       "Stock taking- Outcome 3",
-      "Stock Taking-Outcome 4",
+      "Stock Taking- Outcome 4",
       "Stock Taking Outcome 5",
       "Stock Taking-Strategic Levers"
     ],
@@ -18,7 +18,8 @@
       "Outcome 4 indicators 1, 2, 5 and 6 contain subject-level details in the source workbook; these are retained in the workbook and must be represented as sub-indicators before detailed target entry.",
       "Do not treat regional/SDO measures as school-level results.",
       "Conditional items require a school-level applicability decision and reason before inclusion.",
-      "Nested indicator components were extracted from the source stock-taking worksheets where visible. Outcome 4 subject groupings are retained per grade and assessment; Outcome 5 ALS rows distinguish Basic Literacy and ALS session completion by age group."
+      "Nested indicator components were extracted from the source stock-taking worksheets where visible. Outcome 4 subject groupings are retained per grade and assessment; Outcome 5 ALS rows distinguish Basic Literacy and ALS session completion by age group.",
+      "Outcome 5 subcomponents are transcribed from the source worksheet: NC assessment, ALS Accreditation and Equivalency (Elementary and Secondary), ALS Basic Literacy, and ALS completed sessions for out-of-school children and youth."
     ]
   },
   "outcomes": {
@@ -637,7 +638,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 3",
       "scope": "school",
       "applicabilityNotes": "Grade 3; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "Mother Tongue",
         "English",
@@ -653,7 +654,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 6",
       "scope": "school",
       "applicabilityNotes": "Grade 6; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "English",
         "Araling Panlipunan",
@@ -670,7 +671,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 10",
       "scope": "conditional",
       "applicabilityNotes": "Grade 10; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "English",
         "Araling Panlipunan",
@@ -687,7 +688,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the National Achievement Test (NAT) - Grade 12",
       "scope": "conditional",
       "applicabilityNotes": "Grade 12; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "Mathematics",
         "Language and Communication",
@@ -706,7 +707,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 3",
       "scope": "school",
       "applicabilityNotes": "Grade 3; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "Mother Tongue",
         "English",
@@ -722,7 +723,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 6",
       "scope": "school",
       "applicabilityNotes": "Grade 6; subject-level detail is in the worksheet",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "English",
         "Araling Panlipunan",
@@ -739,7 +740,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 10",
       "scope": "conditional",
       "applicabilityNotes": "Grade 10; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "English",
         "Araling Panlipunan",
@@ -756,7 +757,7 @@
       "title": "Percentage of learners achieving at least “Proficient” in the Regional Achievement Measure (RAM) - Grade 12",
       "scope": "conditional",
       "applicabilityNotes": "Grade 12; not applicable to K–6 school",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "Mathematics",
         "Language and Communication",
@@ -775,7 +776,7 @@
       "title": "Ranking in PISA improved",
       "scope": "conditional",
       "applicabilityNotes": "System-level international assessment; not a direct elementary school indicator",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "English",
         "Mathematics",
@@ -790,7 +791,7 @@
       "title": "Percentage of learners who pursued their chosen path",
       "scope": "conditional",
       "applicabilityNotes": "Post-basic pathway; applicability and elementary attribution require confirmation",
-      "sourceSheet": "Stock Taking-Outcome 4",
+      "sourceSheet": "Stock Taking- Outcome 4",
       "components": [
         "College",
         "Employment",
@@ -808,7 +809,10 @@
       "applicabilityNotes": "Certification assessment; verify whether the school offers a relevant program",
       "sourceSheet": "Stock Taking Outcome 5",
       "components": [
-        "Percentage of passers in the National Certification (NC) assessments"
+        "Percentage of passers in the National Certification (NC) assessments",
+        "Percentage of passers in the Alternative Learning System Accreditation and Equivalency Test (Elementary)",
+        "Percentage of passers in the Alternative Learning System Accreditation and Equivalency Test (Secondary)",
+        "Percentage of passers in the Alternative Learning System Basic Literacy Program"
       ],
       "sourceRow": 6
     },
@@ -821,9 +825,8 @@
       "applicabilityNotes": "ALS-specific; not a regular K–6 school indicator unless ALS is offered",
       "sourceSheet": "Stock Taking Outcome 5",
       "components": [
-        "Percentage of passers in the Alternative Learning System Basic Literacy Program",
-        "OUT-OF-SCHOOL CHILDREN - Completed Sessions - ALS (ages 13-16)",
-        "OUT-OF-SCHOOL YOUTH - Completed Sessions - ALS (ages 17 and above)"
+        "OUT-OF-SCHOOL CHILDREN — Completed Sessions — ALS (ages 13–16)",
+        "OUT-OF-SCHOOL YOUTH — Completed Sessions — ALS (ages 17 and above)"
       ],
       "sourceRow": 6
     },
