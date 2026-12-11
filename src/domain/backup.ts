@@ -25,20 +25,55 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function isDataValue(value: unknown): boolean {
+  return isRecord(value)
+    && (value.value === null || typeof value.value === "string" || typeof value.value === "number")
+    && ["verified", "unverified", "estimated", "missing"].includes(String(value.status))
+    && ["school-record", "official-report", "previous-sip", "manual-entry", "system-estimate", "none"].includes(String(value.source));
+}
+
 function isSchoolSIP(value: unknown): value is SchoolSIP {
-  if (!isRecord(value) || !isRecord(value.school) || !isRecord(value.financialPlan)) return false;
-  return typeof value.id === "string"
-    && typeof value.version === "number"
-    && typeof value.updatedAt === "string"
-    && typeof value.school.id === "string"
-    && typeof value.school.name === "string"
-    && typeof value.school.schoolId === "string"
-    && typeof value.school.schoolYear === "string"
-    && Array.isArray(value.ppas)
-    && Array.isArray(value.challenges)
-    && isRecord(value.targets)
-    && Array.isArray(value.financialPlan.lines)
-    && Array.isArray(value.financialPlan.aipActivities);
+  if (!isRecord(value) || !isRecord(value.school) || !isRecord(value.financialPlan) || !isRecord(value.targets)) return false;
+  const school = value.school;
+  const financial = value.financialPlan;
+  if (typeof value.id !== "string" || !value.id.trim() || typeof value.version !== "number"
+    || typeof value.updatedAt !== "string" || typeof school.id !== "string"
+    || typeof school.name !== "string" || typeof school.schoolId !== "string"
+    || typeof school.schoolYear !== "string" || !Number.isInteger(school.planningStartYear)
+    || !Number.isInteger(school.planningEndYear) || !Array.isArray(value.ppas)
+    || !Array.isArray(value.challenges) || !Array.isArray(value.planningPPAs)
+    || !Number.isInteger(financial.periodStart) || !Number.isInteger(financial.periodEnd)
+    || !Array.isArray(financial.lines) || !Array.isArray(financial.aipActivities)) return false;
+
+  for (const [id, target] of Object.entries(value.targets)) {
+    if (!isRecord(target) || target.indicatorId !== id
+      || !["SIP", "NEW", "NA"].includes(String(target.source))
+      || !isDataValue(target.baseline) || !Array.isArray(target.targets)
+      || !target.targets.every(isDataValue) || typeof target.remarks !== "string") return false;
+  }
+  for (const line of financial.lines) {
+    if (!isRecord(line) || typeof line.id !== "string" || typeof line.ppaId !== "string"
+      || typeof line.indicatorId !== "string" || typeof line.objective !== "string"
+      || !Array.isArray(line.physicalTargets) || !Array.isArray(line.allocations)) return false;
+    if (!line.physicalTargets.every(item => isRecord(item) && Number.isInteger(item.fiscalYear)
+      && (item.value === null || typeof item.value === "number") && typeof item.unit === "string")) return false;
+    if (!line.allocations.every(item => isRecord(item) && typeof item.id === "string"
+      && Number.isInteger(item.fiscalYear) && typeof item.source === "string"
+      && ["proposedCentavos", "approvedCentavos", "obligatedCentavos", "disbursedCentavos", "actualExpenseCentavos", "liquidatedCentavos"]
+        .every(key => item[key] === null || Number.isSafeInteger(item[key])))) return false;
+  }
+  for (const activity of financial.aipActivities) {
+    if (!isRecord(activity) || typeof activity.id !== "string" || !Number.isInteger(activity.fiscalYear)
+      || typeof activity.ppaId !== "string" || !Array.isArray(activity.allocations)
+      || typeof activity.activity !== "string" || typeof activity.output !== "string") return false;
+  }
+  if (value.narrative !== undefined) {
+    if (!isRecord(value.narrative) || !Array.isArray(value.narrative.planningTeam)
+      || !Array.isArray(value.narrative.monitoringItems) || !Array.isArray(value.narrative.riskItems)
+      || !Array.isArray(value.narrative.crossSWOTItems)
+      || (value.narrative.monitoringReviews !== undefined && !Array.isArray(value.narrative.monitoringReviews))) return false;
+  }
+  return true;
 }
 
 export function createBackup(schools: SchoolSIP[], appVersion: string, exportedAt = new Date().toISOString()): BackupEnvelope {
