@@ -33,6 +33,14 @@ The original source data has been imported from `antoninotolentino2022-boop/akla
 6. Complete offline/PWA and sync conflict handling; cloud auth and row-level security are separate security work.
 7. Run dependency installation, typecheck, full tests, and production build in a real Node environment. Do not label this branch production-ready until all pass.
 
+## SWOT Studio delivered in foundation branch
+
+- Added an evidence-first SWOT workspace with Strengths, Weaknesses, Opportunities, and Threats.
+- Each entry captures a title, description, evidence/source reference, optional QBEDP indicator link, possible root cause, and strategic response.
+- Entries remain drafts unless a planning-team member explicitly marks them validated; validation requires a title, description, and evidence reference.
+- SWOT records are stored in the school's local SIP record. Older saved records without SWOT data remain compatible.
+- No sample narrative or invented school statistic is automatically inserted.
+
 ## Data integrity rules
 
 - Never synthesize school enrolment, staffing, reading, nutrition, risk, or achievement data.
