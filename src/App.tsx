@@ -8,6 +8,7 @@ import { SchoolProfileEditor } from "./modules/school/SchoolProfileEditor";
 import { KPIWorkspace } from "./modules/kpi/KPIWorkspace";
 import { TargetsWorkspace } from "./modules/targets/TargetsWorkspace";
 import { SWOTWorkspace } from "./modules/swot/SWOTWorkspace";
+import { ImprovementPlanner } from "./modules/improvement/ImprovementPlanner";
 
 const initialSchool = {
   id: "new-school", name: "Your School Name", schoolId: "", schoolLevel: "K6" as const,
@@ -32,9 +33,10 @@ export default function App() {
         {page === "documents" && <DocumentStudio sip={sip}/>}
         {page === "kpi" && <KPIWorkspace sip={sip} onChange={setSip}/>}
         {page === "targets" && <TargetsWorkspace sip={sip} onChange={setSip}/>}
-        {page === "swot" && <SWOTWorkspace sip={sip} onChange={setSip}/>} 
+        {page === "swot" && <SWOTWorkspace sip={sip} onChange={setSip}/>}
+        {page === "improvement" && <ImprovementPlanner sip={sip} onChange={setSip}/>} 
         {page === "school" && <SchoolProfileEditor sip={sip} onChange={setSip}/>}
-        {!["dashboard","documents","school","kpi","targets","swot"].includes(page) && <section className="panel"><p className="eyebrow">{page.toUpperCase()}</p><h2>{navigation.find(n => n.id === page)?.label}</h2><p className="muted">This workspace module is being connected to the validated SIP data model.</p></section>}
+        {!["dashboard","documents","school","kpi","targets","swot","improvement"].includes(page) && <section className="panel"><p className="eyebrow">{page.toUpperCase()}</p><h2>{navigation.find(n => n.id === page)?.label}</h2><p className="muted">This workspace module is being connected to the validated SIP data model.</p></section>}
       </div>
     </main>
   </div>;
