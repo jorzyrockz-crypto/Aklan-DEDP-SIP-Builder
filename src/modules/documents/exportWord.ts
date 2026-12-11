@@ -15,7 +15,7 @@ const cell = (text: string, bold = false) => new TableCell({
   }
 });
 const row = (values: string[], header = false) => new TableRow({ children: values.map(v => cell(v, header)) });
-const heading = (text: string, level = HeadingLevel.HEADING_1) => new Paragraph({ text, heading: level, spacing: { before: 280, after: 120 } });
+const heading = (text: string, level: (typeof HeadingLevel)[keyof typeof HeadingLevel] = HeadingLevel.HEADING_1) => new Paragraph({ text, heading: level, spacing: { before: 280, after: 120 } });
 const money = (v: number | null) => v === null ? "NDA" : formatPHP(v);
 const table = (headers: string[], rows: TableRow[]) => new Table({ rows: [row(headers, true), ...rows], width: { size: 100, type: WidthType.PERCENTAGE } });
 
