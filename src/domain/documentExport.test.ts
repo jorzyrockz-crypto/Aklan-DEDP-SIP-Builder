@@ -63,7 +63,7 @@ describe("document export mapping", () => {
     expect(model.aipRows[0].sefCentavos).toBe(0);\n    expect(model.aipRows[0].othersCentavos).toBe(0);\n    expect(model.aipRows[0].totalCentavos).toBe(0);
   });
 
-  it("includes empty narrative placeholders without inventing school content", () => {\n    const model = buildDocumentExportModel(sip);\n    expect(model.narrative.schoolIntroduction.text).toBe("");\n    expect(model.narrative.schoolIntroduction.status).toBe("draft");\n    expect(model.narrative.planningTeam).toEqual([]);\n  });\n\n  it("exports all funding stages with source, evidence, and references", () => {
+  it("includes empty narrative placeholders without inventing school content", () => {\n    const model = buildDocumentExportModel(sip);\n    expect(model.narrative.schoolIntroduction.text).toBe("");\n    expect(model.narrative.schoolIntroduction.status).toBe("draft");\n    expect(model.narrative.planningTeam).toEqual([]);\n    expect(model.swotRows).toEqual([]);\n  });\n\n  it("exports all funding stages with source, evidence, and references", () => {
     const model = buildDocumentExportModel(sip);
     expect(model.fundingRows).toHaveLength(3);
     expect(model.fundingRows[0]).toMatchObject({
