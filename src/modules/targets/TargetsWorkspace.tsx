@@ -7,6 +7,7 @@ const statusOptions: DataStatus[] = ["missing", "unverified", "verified", "estim
 const sourceOptions: DataSource[] = ["none", "school-record", "official-report", "previous-sip", "manual-entry", "system-estimate"];
 function updateValue(value: DataValue, patch: Partial<DataValue>): DataValue {
   const next = { ...value, ...patch };
+  if (patch.status === "missing") { next.value = null; next.source = "none"; }
   if (next.value === null || (typeof next.value === "string" && next.value.trim() === "")) {
     next.value = null; next.status = "missing"; if (next.source === "manual-entry") next.source = "none";
   } else if (patch.value !== undefined && next.status === "missing") {
