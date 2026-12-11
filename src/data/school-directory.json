@@ -1,0 +1,2672 @@
+{
+  "metadata": {
+    "sourceRepository": "antoninotolentino2022-boop/aklandedp",
+    "sourceFile": "schools.js",
+    "blobSha": "2178e3d921b421a228662a32b88b2a59a80bd023",
+    "sourceSchoolYear": "SY 2024-2025",
+    "verificationStatus": "needs-review",
+    "importedAt": "2026-12-11"
+  },
+  "schools": [
+    {
+      "schoolId": "114625",
+      "name": "Altavas Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302286",
+      "name": "Altavas National School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114626",
+      "name": "Cabangila Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114627",
+      "name": "Cabugao Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500178",
+      "name": "Catmon Integrated School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114629",
+      "name": "Dalipdip Elementary",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114630",
+      "name": "Dina-Ut Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114631",
+      "name": "Eahog Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114632",
+      "name": "Ginictan Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114633",
+      "name": "Guisi Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114634",
+      "name": "Hongoton Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302287",
+      "name": "Justicia Morales-Young National High School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114635",
+      "name": "Linayasan Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302288",
+      "name": "Linayasan National High School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114637",
+      "name": "Lumaynay ES, Sang-Eayannex",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114636",
+      "name": "Lumaynay Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114638",
+      "name": "Lupo Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "310601",
+      "name": "Lupo National High School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114639",
+      "name": "Odiong Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114640",
+      "name": "Quinasay-An Elementary School (Quinasay-An PS)",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178005",
+      "name": "Sapa Primary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "501144",
+      "name": "Talon Integrated School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114642",
+      "name": "Tibiao Elementary School",
+      "district": "Altavas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114643",
+      "name": "Aranas Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114644",
+      "name": "Arcangel Norte Primary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500543",
+      "name": "Balete Integrated School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114647",
+      "name": "Bangbang Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114648",
+      "name": "Benetinan Primary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114649",
+      "name": "Calizo Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302299",
+      "name": "Calizo National High School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302307",
+      "name": "Father Julian C. Rago Memorial National High School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114651",
+      "name": "Feliciano Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114652",
+      "name": "Fulgencio Norte Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114653",
+      "name": "Fulgencio Sur Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114654",
+      "name": "Guanko Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302308",
+      "name": "Jose Borromeo Legaspi Memorial National High School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302309",
+      "name": "Jose Feliciano Meñez Memorial National High School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114645",
+      "name": "Maria and Feliciano Dela Cruz Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114655",
+      "name": "Morales Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114656",
+      "name": "Oquendo Elementary School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500180",
+      "name": "Patrocinio A. Lachica Integrated School",
+      "district": "Balete",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114657",
+      "name": "Agbanawan Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500170",
+      "name": "Aguinaldo T. Repiedad Sr. Integrated School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114658",
+      "name": "Bacan Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302289",
+      "name": "Bacan National High School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114659",
+      "name": "Badiangan Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114660",
+      "name": "Banga Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114661",
+      "name": "Capitan Tazan MPS",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114662",
+      "name": "Daguitan Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114663",
+      "name": "Daja Norte Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114664",
+      "name": "Daja Sur Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302306",
+      "name": "Daja Sur National High School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114665",
+      "name": "Dingle Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "501791",
+      "name": "Don Edecio S. Venturanza Integrated School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114667",
+      "name": "Lapnag Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114669",
+      "name": "Mangan Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "310602",
+      "name": "Mangan National High School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114670",
+      "name": "Mangga Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114671",
+      "name": "Muguing Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302290",
+      "name": "Petronilo C. Ibadlit National High School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114672",
+      "name": "Polo Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114673",
+      "name": "Polocate Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114674",
+      "name": "San Isidro Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114675",
+      "name": "Sibalew Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114676",
+      "name": "Sigcay Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178009",
+      "name": "Taba-Ao Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178001",
+      "name": "Tabayon Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114677",
+      "name": "Tinapuay Primary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114678",
+      "name": "Torralba Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302338",
+      "name": "Torralba National High School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114679",
+      "name": "Urquiola Memorial Elementary School",
+      "district": "Banga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500177",
+      "name": "Angas Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302291",
+      "name": "Batan Academy (A Nat'L Sch.)",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114681",
+      "name": "Batan Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114682",
+      "name": "Bay-Ang Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302294",
+      "name": "Bay-Ang-Magpag-Ong National High School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114684",
+      "name": "Cabugao Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114685",
+      "name": "Caiyang Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114686",
+      "name": "Camaligan Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302300",
+      "name": "Camaligan National High School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114687",
+      "name": "Camanci Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302301",
+      "name": "Camanci National High School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500640",
+      "name": "Ipil Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114689",
+      "name": "Lalab Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302292",
+      "name": "Lalab National High School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114690",
+      "name": "Lupit Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114691",
+      "name": "Magubahay Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500544",
+      "name": "Mambuquiao Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114694",
+      "name": "Man-Up Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500184",
+      "name": "Mandong Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500176",
+      "name": "Napti Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114683",
+      "name": "Nicolas R. Delgado Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500642",
+      "name": "Palay Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302333",
+      "name": "Rizal J. Rodriguez Sr. National High School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114697",
+      "name": "Songcolan Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500187",
+      "name": "Tabon Integrated School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114699",
+      "name": "Talangban Elementary School",
+      "district": "Batan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114700",
+      "name": "Alegria Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114701",
+      "name": "Bagongbayan Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178002",
+      "name": "Balusbos Primary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114702",
+      "name": "Bel-Is Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114703",
+      "name": "Buruanga Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302318",
+      "name": "Buruanga National High School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302297",
+      "name": "Buruanga Vocational School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114704",
+      "name": "Cabugao Primary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500182",
+      "name": "Habana Integrated School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114706",
+      "name": "Katipunan Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114707",
+      "name": "Mayapay Elementary School (Mayapay PS)",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114708",
+      "name": "Pepe Elementary School (Pepe PS)",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114709",
+      "name": "Santander Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114710",
+      "name": "Tabungyan Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114711",
+      "name": "Tag-Osip Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114712",
+      "name": "Tigum Elementary School",
+      "district": "Buruanga",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114713",
+      "name": "Agbago Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114714",
+      "name": "Agutay Primary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114715",
+      "name": "Antipolo Primary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114716",
+      "name": "Aquino Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114717",
+      "name": "Batuan Primary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114718",
+      "name": "Capilijan Primary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114719",
+      "name": "Ibajay Central School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "502599",
+      "name": "Ibajay Integrated School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114720",
+      "name": "Laguinbanwa Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114721",
+      "name": "Mabusao Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114722",
+      "name": "Malindog Primary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114723",
+      "name": "Maloco Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302320",
+      "name": "Maloco National High School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114724",
+      "name": "Ondoy Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302329",
+      "name": "Ondoy National High School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114725",
+      "name": "Sta. Cruz Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114726",
+      "name": "Tagbaya Elementary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114727",
+      "name": "Tul-Ang Elementary School (Tul-Ang PS)",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114728",
+      "name": "Yawan Primary School",
+      "district": "Ibajay I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114729",
+      "name": "Agbaliw Primary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114730",
+      "name": "Agdugayan Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "502804",
+      "name": "Agdugayan Integrated Farm School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114731",
+      "name": "Aparicio Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114732",
+      "name": "Buenavista Primary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114733",
+      "name": "Bugtongbato Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114734",
+      "name": "Cabugao Primary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114735",
+      "name": "Mina-A Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114736",
+      "name": "Monlaque Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "306059",
+      "name": "Monlaque National High School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114737",
+      "name": "Naile Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302321",
+      "name": "Naile National High School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114738",
+      "name": "Naisud Central School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302322",
+      "name": "Naisud National High School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114739",
+      "name": "Naligusan Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114740",
+      "name": "Regador Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114741",
+      "name": "Rivera Primary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114742",
+      "name": "Rizal Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114743",
+      "name": "San Isidro Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114744",
+      "name": "San Jose Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114745",
+      "name": "Unat Bagacay Elementary School",
+      "district": "Ibajay II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302324",
+      "name": "Aklan National High School for Arts & Trades",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114746",
+      "name": "Andagaw Elementary School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114747",
+      "name": "Briones Elementary School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114748",
+      "name": "Caano Elementary School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302323",
+      "name": "Gaudencio L. Vega National High School (Nalook National High School)",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114749",
+      "name": "Gen. F. Castillo Memorial School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114750",
+      "name": "Kalibo Pilot Elementary School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114751",
+      "name": "Nalook Elementary School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114752",
+      "name": "New Buswang Elementary School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "502569",
+      "name": "Pook Integrated School",
+      "district": "Kalibo I",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500545",
+      "name": "Bakhaw Norte Integrated School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114755",
+      "name": "Estancia Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114756",
+      "name": "Kalibo I Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500179",
+      "name": "Kalibo Integrated Special Education Center",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302313",
+      "name": "Linabuan National High School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114758",
+      "name": "Linabuan Norte Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114759",
+      "name": "Mobo Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114760",
+      "name": "Old Buswang-Bakhaw Sur Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302332",
+      "name": "Regional Science High School for Region VI",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114761",
+      "name": "Tigayon Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114762",
+      "name": "Tinigaw Elementary School",
+      "district": "Kalibo II",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114763",
+      "name": "Agcawilan Silakat Nonok Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114764",
+      "name": "Bugasongan Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302304",
+      "name": "Catalino M. Prado National High School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114765",
+      "name": "Ibao Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500171",
+      "name": "Lezo Integrated School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178007",
+      "name": "Prudencio T. Yerro Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114767",
+      "name": "Sta. Cruz Bigaa Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114768",
+      "name": "Tayhawan Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114769",
+      "name": "Uldario P. Custodio Elementary School",
+      "district": "Lezo",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114770",
+      "name": "Agbatuan Elementary School (Agbatuan PS)",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114771",
+      "name": "Agmailig Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114772",
+      "name": "Alfonso XII Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "310617",
+      "name": "Alfonso XII National High School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114773",
+      "name": "Batobato Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114774",
+      "name": "Belen Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114775",
+      "name": "Bonza Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114777",
+      "name": "Bueosangay Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114778",
+      "name": "Calacabian Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114779",
+      "name": "Calamcan Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114781",
+      "name": "Casit-An Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500181",
+      "name": "Dalagsaan Integrated School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114783",
+      "name": "Guadalupe Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302311",
+      "name": "Guadalupe National High School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114784",
+      "name": "Janlud Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114785",
+      "name": "Julita Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114786",
+      "name": "Libacao Central Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302310",
+      "name": "Libacao National Forestry Vocational High School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114787",
+      "name": "Loctuga Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302314",
+      "name": "Loctuga National High School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114788",
+      "name": "Magugba Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114789",
+      "name": "Manika Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114790",
+      "name": "Marapayao Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114791",
+      "name": "Maytaraw Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114792",
+      "name": "Ogsip Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500174",
+      "name": "Ortega Integrated School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114794",
+      "name": "Oyang Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114795",
+      "name": "Pampango Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114796",
+      "name": "Pinonoy Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114797",
+      "name": "Rivera Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114798",
+      "name": "Rosal Elementary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114799",
+      "name": "Sibalew Primary School",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114800",
+      "name": "Taroytoy Elementary School (Tarotoy PS)",
+      "district": "Libacao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500638",
+      "name": "Agtughangin Integrated School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114803",
+      "name": "Alaminos Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114802",
+      "name": "Alas-As Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114804",
+      "name": "Bacyang Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114805",
+      "name": "Balactasan Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114806",
+      "name": "Cabangahan Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114807",
+      "name": "Cabilawan Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114808",
+      "name": "Catabana Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114809",
+      "name": "Daguitan (Ilaya) Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114810",
+      "name": "Dit-Ana Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114811",
+      "name": "Galicia Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114812",
+      "name": "Guinatu-An Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114813",
+      "name": "Libas Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114814",
+      "name": "Logohon Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302316",
+      "name": "Loreto N. Nedic National High School (Alaminos National High School)",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500641",
+      "name": "Ma. Cristina Integrated School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114816",
+      "name": "Madalag Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302315",
+      "name": "Madalag National High School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114817",
+      "name": "Mamba Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114818",
+      "name": "Mananggad Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500185",
+      "name": "Medina Integrated School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114820",
+      "name": "Mercedes Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114821",
+      "name": "Napnot Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114822",
+      "name": "Pang-Itan Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114823",
+      "name": "Paningayan Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114824",
+      "name": "Panipiason Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114825",
+      "name": "San Jose Elementary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114826",
+      "name": "Singay Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "310605",
+      "name": "Sofronio R. Palabrica Sr. National High School (Madalag National High School - Mamba Ext.)",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114827",
+      "name": "Talangban Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114828",
+      "name": "Talimagao Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114829",
+      "name": "Tigbawan Primary School",
+      "district": "Madalag",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178008",
+      "name": "Alibagon Primary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302305",
+      "name": "Anselmo B. Legaspi National High School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500546",
+      "name": "Bagong Barrio Integrated School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500639",
+      "name": "Baybay-Alibagon Integrated School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114832",
+      "name": "Cabatanga Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114833",
+      "name": "Cajilo Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114834",
+      "name": "Calangcang Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114835",
+      "name": "Calimbajan-Tina Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114836",
+      "name": "Castillo Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114837",
+      "name": "Cayangwan Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114838",
+      "name": "Col. D.U. Tenazas Memorial School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114839",
+      "name": "Dioscoro T. Tejada Elementary School (Agbalogo)",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302298",
+      "name": "Dr. Ramon B. Legaspi, Sr. National High School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114840",
+      "name": "Libang Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500172",
+      "name": "Makato Integrated School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114842",
+      "name": "Mantiguib Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178003",
+      "name": "Quirico T. Tabanera Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114843",
+      "name": "Tibiawan Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114844",
+      "name": "Tugas-Dumga Elementary School",
+      "district": "Makato",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114845",
+      "name": "Argao Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114846",
+      "name": "Balabag Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302295",
+      "name": "Boracay National High School-Main",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114847",
+      "name": "Caticlan Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114848",
+      "name": "Cubay Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114849",
+      "name": "Kabulihan-Dumlog Primary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "310603",
+      "name": "Lamberto H. Tirol National High School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114850",
+      "name": "Malay Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302317",
+      "name": "Malay National High School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114851",
+      "name": "Manocmanoc Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "310611",
+      "name": "Manocmanoc National High School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114852",
+      "name": "Naasog Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114853",
+      "name": "Nabaoy Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114854",
+      "name": "Napa-An Primary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114855",
+      "name": "Sambiray Primary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114856",
+      "name": "Yapak Elementary School",
+      "district": "Malay",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "178004",
+      "name": "Angeles Ibardolasa Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114857",
+      "name": "Banay-Banay Primary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114858",
+      "name": "Bulabud Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114859",
+      "name": "Cabayugan Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302296",
+      "name": "Ciriaco L. Icamina, Sr. National High School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114860",
+      "name": "Cogon Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114861",
+      "name": "Dangcalan Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114863",
+      "name": "Kinalangay Nuevo Primary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500175",
+      "name": "Kinalangay Viejo Integrated School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114864",
+      "name": "Lilo-An Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302312",
+      "name": "Lilo-an National High School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114865",
+      "name": "Malandayon Primary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114866",
+      "name": "Malinao Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302319",
+      "name": "Malinao School for Philippine Craftsmen",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114867",
+      "name": "Manhanip Primary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114868",
+      "name": "Navitas Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302325",
+      "name": "Navitas National High School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114869",
+      "name": "Osman Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114870",
+      "name": "Rosario Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302334",
+      "name": "Rosario National High School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114871",
+      "name": "San Dimas Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114872",
+      "name": "San Ramon Elementary School (San Ramon PS)",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500643",
+      "name": "San Roque Integrated School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114874",
+      "name": "Sipac Primary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114875",
+      "name": "Sugnod Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114876",
+      "name": "Tambuan Elementary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114877",
+      "name": "Tigpalas Primary School",
+      "district": "Malinao",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114878",
+      "name": "Alimbo Baybay Primary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114879",
+      "name": "Buenafortuna Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114880",
+      "name": "Buenasuerte Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114881",
+      "name": "Gibon Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114882",
+      "name": "Habana Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "501182",
+      "name": "Laserna Integrated School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114884",
+      "name": "Libertad Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114885",
+      "name": "Magallanes Primary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114886",
+      "name": "Matabana Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114887",
+      "name": "Nabas Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114888",
+      "name": "Nagustan Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114889",
+      "name": "Pawa Primary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114890",
+      "name": "Pinatuad Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114891",
+      "name": "Rizal Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114892",
+      "name": "Solido Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302335",
+      "name": "Solido National High School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500547",
+      "name": "Tagororoc Integrated School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114894",
+      "name": "Toledo Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302337",
+      "name": "Toledo National High School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114895",
+      "name": "Unidos Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302339",
+      "name": "Unidos National High School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114896",
+      "name": "Union Elementary School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302340",
+      "name": "Union National High School",
+      "district": "Nabas",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114897",
+      "name": "Candelaria Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302302",
+      "name": "Candelaria National High School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114898",
+      "name": "Cawayan Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114899",
+      "name": "Don Basilio Refundo Memorial School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114900",
+      "name": "Dumaguit Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114902",
+      "name": "Guinbaliwan Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114903",
+      "name": "Jalas Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114904",
+      "name": "Jugas Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114905",
+      "name": "Lawa-An Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114906",
+      "name": "Mabilo Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114907",
+      "name": "New Washington Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302303",
+      "name": "New Washington National Comprehensive High School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114908",
+      "name": "Ochando Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302328",
+      "name": "Ochando National High School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500186",
+      "name": "Pinamuk-An Integrated Farm School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114910",
+      "name": "Polo Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114911",
+      "name": "Puis Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114912",
+      "name": "Tambak Elementary School",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114901",
+      "name": "Tomas Sm Bautista Elementary School (Fatima ES)",
+      "district": "New Washington",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114913",
+      "name": "Albasan Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114914",
+      "name": "Aliputos Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114915",
+      "name": "Badio Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114916",
+      "name": "Bubog Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114917",
+      "name": "Bulwang Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114918",
+      "name": "Camanci Norte Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114919",
+      "name": "Camanci Sur Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114920",
+      "name": "Dongon Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "502570",
+      "name": "Laguinbanua Integrated School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114922",
+      "name": "Navitas Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500035",
+      "name": "Numancia Integrated School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302327",
+      "name": "Numancia National School of Fisheries",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114924",
+      "name": "Pusiw Elementary School",
+      "district": "Numancia",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114926",
+      "name": "Baybay Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114928",
+      "name": "Dapdap Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114929",
+      "name": "Dumatad Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500183",
+      "name": "Jawili Integrated School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114925",
+      "name": "Juan B. Molo-Afga Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114931",
+      "name": "Lanipga-Napatag Primary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114932",
+      "name": "Panayakan Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302331",
+      "name": "Panayakan National High School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114933",
+      "name": "Sergio L. Taligatos Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114934",
+      "name": "Tagas Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "500173",
+      "name": "Tamalagon Integrated School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114936",
+      "name": "Tangalan Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "302336",
+      "name": "Tangalan National High School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "114937",
+      "name": "Tondog Elementary School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    },
+    {
+      "schoolId": "501181",
+      "name": "Vivo Integrated School",
+      "district": "Tangalan",
+      "sourceSchoolYear": "SY 2024-2025",
+      "verificationStatus": "needs-review"
+    }
+  ]
+}
