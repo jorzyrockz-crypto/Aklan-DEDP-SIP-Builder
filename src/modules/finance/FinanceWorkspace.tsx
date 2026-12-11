@@ -88,7 +88,8 @@ export function FinanceWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
 }
 
 function FundingSection({ rows, source, setSource, years, onAdd, onChange }: { rows: FundingAllocation[]; source: FundingSource; setSource: (s: FundingSource)=>void; years: number[]; onAdd: (year: number)=>void; onChange: (rows: FundingAllocation[])=>void }) {
-  const [selectedYear, setSelectedYear] = useState(years[0]);\n  return <div className="finance-funding"><div className="finance-subhead"><div><h4>Funding allocations</h4><p className="muted small">Track proposed, approved, obligated, disbursed, actual expense, and liquidated amounts separately by source and year.</p></div></div>
+  const [selectedYear, setSelectedYear] = useState(years[0]);
+  return <div className="finance-funding"><div className="finance-subhead"><div><h4>Funding allocations</h4><p className="muted small">Track proposed, approved, obligated, disbursed, actual expense, and liquidated amounts separately by source and year.</p></div></div>
     <div className="finance-add-row"><select value={source} onChange={e=>setSource(e.target.value as FundingSource)}>{sources.map(s=><option key={s}>{s}</option>)}</select><select aria-label="Allocation fiscal year" value={selectedYear} onChange={e=>setSelectedYear(Number(e.target.value))}>{years.map(y=><option key={y}>{y}</option>)}</select><button type="button" onClick={()=>onAdd(selectedYear)}>+ Add source allocation</button></div>
     {rows.map(row=><article className="allocation-card" key={row.id}><div className="allocation-head"><strong>{row.source} · {row.fiscalYear}</strong><button type="button" className="text-button" onClick={()=>onChange(rows.filter(x=>x.id!==row.id))}>Remove</button></div>
       <label>Fiscal year<select value={row.fiscalYear} onChange={e=>onChange(rows.map(x=>x.id===row.id?{...x,fiscalYear:Number(e.target.value)}:x))}>{years.map(y=><option key={y}>{y}</option>)}</select></label>
