@@ -19,7 +19,7 @@ export async function restoreLocalBackup(
     for (const sip of backup.schools) {
       const existing = await db.schools.get(sip.id);
       const sameSchoolYear = await db.schools
-        .filter(item => item.school.schoolId.trim() === sip.school.schoolId.trim()
+        .filter(item => item.school.schoolId.trim().toLowerCase() === sip.school.schoolId.trim().toLowerCase()
           && item.school.schoolYear.trim().toLowerCase() === sip.school.schoolYear.trim().toLowerCase())
         .first();
       if (sameSchoolYear && sameSchoolYear.id !== sip.id) {
