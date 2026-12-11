@@ -17,7 +17,9 @@ describe("data value validation", () => {
     const v: DataValue = { value:10,status:"estimated",source:"system-estimate" };
     expect(validateDataValue(v,"x").some(i=>i.message.includes("Estimated"))).toBe(true);
   });
-});describe("SIP planning traceability", () => {
+});
+
+describe("SIP planning traceability", () => {
   it("flags missing challenge, SWOT, indicator, and target links", () => {
     const sip = createEmptySchoolSIP({
       id: "test", name: "Sample ES", schoolId: "123456", schoolLevel: "K6",
