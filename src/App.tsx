@@ -10,6 +10,7 @@ import { TargetsWorkspace } from "./modules/targets/TargetsWorkspace";
 import { SWOTWorkspace } from "./modules/swot/SWOTWorkspace";
 import { ImprovementPlanner } from "./modules/improvement/ImprovementPlanner";
 import { PPADirectory } from "./modules/ppa/PPADirectory";
+import { FinanceWorkspace } from "./modules/finance/FinanceWorkspace";
 
 const initialSchool = {
   id: "new-school", name: "Your School Name", schoolId: "", schoolLevel: "K6" as const,
@@ -37,6 +38,7 @@ export default function App() {
         {page === "swot" && <SWOTWorkspace sip={sip} onChange={setSip}/>}
         {page === "improvement" && <ImprovementPlanner sip={sip} onChange={setSip}/>}
         {page === "ppas" && <PPADirectory sip={sip} onChange={setSip}/>}
+        {page === "finance" && <FinanceWorkspace sip={sip} onChange={setSip}/>}
         {page === "school" && <SchoolProfileEditor sip={sip} onChange={setSip}/>}
         {!["dashboard","documents","school","kpi","targets","swot","improvement","ppas"].includes(page) && <section className="panel"><p className="eyebrow">{page.toUpperCase()}</p><h2>{navigation.find(n => n.id === page)?.label}</h2><p className="muted">This workspace module is being connected to the validated SIP data model.</p></section>}
       </div>
