@@ -4,7 +4,7 @@ import { findStockTakingIndicator, getStockTakingOutcomeTitle } from "./qbedpSto
 
 export interface ExportIssue { severity: "error" | "warning"; message: string; }
 export interface ExportSWOTRow { scope: string; category: string; title: string; description: string; evidence: string; indicatorId: string; attributedInterventions: string; rootCause: string; strategicResponse: string; status: string; }
-export interface ExportStockTakingRow { outcome: number; outcomeTitle: string; indicatorId: string; indicatorTitle: string; component: string; action: string; attributedPAPs: string; reason: string; sourceSheet: string; sourceRow: number; }
+export interface ExportStockTakingRow { outcome: number; outcomeTitle: string; indicatorId: string; indicatorTitle: string; component: string; applicability: string; applicabilityReason: string; action: string; attributedPAPs: string; reason: string; sourceSheet: string; sourceRow: number; }
 export interface ExportChallengeRow { indicatorId: string; indicatorTitle: string; keyMajorChallenge: string; immediateChallenge: string; baseline: string; target: string; actual: string; gapAnalysis: string; rootCauses: string; strategicDirections: string; status: string; }
 export interface ExportPPARow {
   code: string; name: string; acronym: string; outcome: number; leadPerson: string;
@@ -64,7 +64,7 @@ export function buildDocumentExportModel(sip: SchoolSIP): DocumentExportModel {
   const swotRows: ExportSWOTRow[] = allSwotEntries.map(entry => ({ scope: entry.scope, category: entry.category, title: entry.title, description: entry.description, evidence: entry.evidence, indicatorId: entry.indicatorId ?? "", attributedInterventions: entry.attributedInterventions ?? "", rootCause: entry.rootCause, strategicResponse: entry.strategicResponse, status: entry.status }));
   const stockTakingRows: ExportStockTakingRow[] = (sip.stockTakingReviews ?? []).map(review => {
     const indicator = findStockTakingIndicator(review.indicatorId);
-    return { outcome: indicator?.outcome ?? 0, outcomeTitle: indicator ? getStockTakingOutcomeTitle(indicator.outcome) : "", indicatorId: review.indicatorId, indicatorTitle: indicator?.title ?? "", component: review.component, action: review.action, attributedPAPs: review.attributedPAPs, reason: review.reason, sourceSheet: indicator?.sourceSheet ?? "", sourceRow: indicator?.sourceRow ?? 0 };
+    return { outcome: indicator?.outcome ?? 0, outcomeTitle: indicator ? getStockTakingOutcomeTitle(indicator.outcome) : "", indicatorId: review.indicatorId, indicatorTitle: indicator?.title ?? "", component: review.component, applicability: review.applicability ?? "", applicabilityReason: review.applicabilityReason ?? "", action: review.action, attributedPAPs: review.attributedPAPs, reason: review.reason, sourceSheet: indicator?.sourceSheet ?? "", sourceRow: indicator?.sourceRow ?? 0 };
   });
   const challengeRows: ExportChallengeRow[] = sip.challenges.map(challenge => ({
     indicatorId: challenge.indicatorId, indicatorTitle: findIndicator(sip.school.schoolLevel, challenge.indicatorId)?.title ?? "",
