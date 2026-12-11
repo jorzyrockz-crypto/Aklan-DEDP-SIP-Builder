@@ -41,6 +41,24 @@ describe("versioned offline backup", () => {
     });
   });
 
+  it("rejects malformed nested financial and target records", () => {
+    const malformedFinancial = createBackup([school("school-a")], "2.0.0");
+    malformedFinancial.schools[0].financialPlan.lines = [null as never];
+    expect(parseBackup(JSON.stringify(malformedFinancial))).toMatchObject({
+      ok: false, issues: [{ code: "INVALID_RECORD" }]
+    });
+    const malformedTarget = createBackup([school("school-b")], "2.0.0");
+    malformedTarget.schools[0].targets = {
+      "indicator-1": {
+        indicatorId: "indicator-1", source: "SIP", baseline: { value: null, status: "invalid", source: "none" } as never,
+        targets: [], remarks: ""
+      }
+    };
+    expect(parseBackup(JSON.stringify(malformedTarget))).toMatchObject({
+      ok: false, issues: [{ code: "INVALID_RECORD" }]
+    });
+  });
+
   it("keeps an empty backup valid but warns the user", () => {
     const parsed = parseBackup(serializeBackup([], "2.0.0"));
     expect(parsed.ok).toBe(true);
