@@ -81,6 +81,36 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     evidence: r.evidence, referenceNumber: r.referenceNumber, remarks: r.remarks
   }));
   styleSheet(funding);
+  const narrative = workbook.addWorksheet("SIP Narrative");
+  narrative.columns = [
+    { header: "SIP Chapter / Section", key: "section", width: 42 },
+    { header: "Narrative", key: "text", width: 90 },
+    { header: "Evidence / Source", key: "evidence", width: 42 },
+    { header: "Review Status", key: "status", width: 18 }
+  ];
+  const narrativeSections = [
+    ["DepEd Vision", model.narrative.vision], ["DepEd Mission", model.narrative.mission],
+    ["DepEd Core Values", model.narrative.coreValues], ["Introducing the School", model.narrative.schoolIntroduction],
+    ["School Concerns on Access", model.narrative.access],
+    ["School Concerns on Equity and Inclusion", model.narrative.equityInclusion],
+    ["School Concerns on Quality", model.narrative.quality],
+    ["School Concerns on Resilience and Wellbeing", model.narrative.resilienceWellbeing],
+    ["School Concerns on Governance", model.narrative.governance],
+    ["School Monitoring, Evaluation and Adjustment (SMEA)", model.narrative.monitoringEvaluation],
+    ["Risk Management", model.narrative.riskManagement]
+  ] as const;
+  narrativeSections.forEach(([section, value]) => narrative.addRow({
+    section, text: value.text || null, evidence: value.evidence || null, status: value.status
+  }));
+  styleSheet(narrative);
+  const team = workbook.addWorksheet("Planning Team");
+  team.columns = [
+    { header: "Name", key: "name", width: 32 },
+    { header: "Role / Designation", key: "role", width: 34 },
+    { header: "Sector", key: "sector", width: 24 }
+  ];
+  model.narrative.planningTeam.forEach(member => team.addRow(member));
+  styleSheet(team);
   const notes = workbook.addWorksheet("Export Notes");
   notes.addRows([
     ["School", model.school.name], ["School ID", model.school.schoolId],
@@ -89,7 +119,7 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     ["Generated", model.generatedAt],
     ["Data Quality", "Blank numeric cells mean unknown/not entered. A recorded 0 remains numeric zero. NDA in Word means not entered or unavailable."],
     ["Financial Plan Rows", model.financialRows.length], ["AIP Activities", model.aipRows.length],
-    ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],
+    ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],\n    ["Narrative Sections Drafted", narrativeSections.filter(([, value]) => value.text.trim()).length],\n    ["Planning Team Members", model.narrative.planningTeam.length],
     ["Flagged Values", model.missingOrFlaggedValues]
   ]);
   for (const issue of model.issues) notes.addRow([issue.severity.toUpperCase(), issue.message]);
