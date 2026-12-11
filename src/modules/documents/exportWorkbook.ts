@@ -130,7 +130,9 @@ export async function exportSipWorkbook(model: DocumentExportModel): Promise<Blo
     ["Generated", model.generatedAt],
     ["Data Quality", "Blank numeric cells mean unknown/not entered. A recorded 0 remains numeric zero. NDA in Word means not entered or unavailable."],
     ["Financial Plan Rows", model.financialRows.length], ["AIP Activities", model.aipRows.length],
-    ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],\n    ["Narrative Sections Drafted", narrativeSections.filter(([, value]) => value.text.trim()).length],\n    ["Planning Team Members", model.narrative.planningTeam.length],
+    ["PPA Records", model.ppaRows.length], ["Funding Allocations", model.fundingRows.length],
+    ["Narrative Sections Drafted", narrativeSections.filter(([, value]) => value.text.trim()).length],
+    ["Planning Team Members", model.narrative.planningTeam.length],
     ["Flagged Values", model.missingOrFlaggedValues]
   ]);
   for (const issue of model.issues) notes.addRow([issue.severity.toUpperCase(), issue.message]);
