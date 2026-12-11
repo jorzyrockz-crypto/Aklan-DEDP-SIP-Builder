@@ -43,7 +43,8 @@
       "title": "Percentage of public school teachers who completed training on content and pedagogy",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "sourceRow": 6
     },
     {
       "id": "stock_o1_2",
@@ -56,7 +57,8 @@
       "components": [
         "Certificate Programs",
         "Scholarship Programs"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o1_3",
@@ -65,7 +67,8 @@
       "title": "Percentage of learners with complete textbooks",
       "scope": "school",
       "applicabilityNotes": "Elementary",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "sourceRow": 6
     },
     {
       "id": "stock_o1_4",
@@ -74,7 +77,8 @@
       "title": "Percentage of public school teachers provided with a laptop",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "sourceRow": 6
     },
     {
       "id": "stock_o1_5",
@@ -83,7 +87,8 @@
       "title": "Percentage of public schools meeting the minimum standard ratio for teacher to student ratio",
       "scope": "school",
       "applicabilityNotes": "Elementary and secondary",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "sourceRow": 6
     },
     {
       "id": "stock_o1_6",
@@ -92,7 +97,8 @@
       "title": "Percentage of public schools with at least one Amdinistrative Officer",
       "scope": "school",
       "applicabilityNotes": "Elementary and secondary",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "sourceRow": 6
     },
     {
       "id": "stock_o1_7",
@@ -101,7 +107,8 @@
       "title": "Number of SDOs with ideal interquartile ratio (IQR) on teacher deployment",
       "scope": "division",
       "applicabilityNotes": "SDO-level; not a school performance measure",
-      "sourceSheet": "Stock Taking -Outcome 1"
+      "sourceSheet": "Stock Taking -Outcome 1",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_1",
@@ -115,7 +122,8 @@
         "Kindergarten",
         "Elementary",
         "Secondary (G7-G12)"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_2",
@@ -124,7 +132,8 @@
       "title": "Percentage of learners who completed Grade 6 / Grade 10 / Grade 12- Completion Rate",
       "scope": "school",
       "applicabilityNotes": "Grade 6 component applies to K–6",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_3",
@@ -133,7 +142,8 @@
       "title": "Percentage of severly wasted and wasted learners in public elementary schools provided with meals through School-Based Feeding Program",
       "scope": "school",
       "applicabilityNotes": "Elementary",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_4",
@@ -142,7 +152,8 @@
       "title": "Percentage of resolved bullying incidents",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_5",
@@ -151,7 +162,8 @@
       "title": "Percentage of learners with bullying and child abuse cases being acted upon",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_6",
@@ -160,7 +172,8 @@
       "title": "Percentage of public schools with a functional child protection committee",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_7",
@@ -169,7 +182,8 @@
       "title": "Percentage of public schools with a functional school governing council",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_8",
@@ -178,7 +192,8 @@
       "title": "Percentage of public schools with a guidance advocate",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_9",
@@ -187,7 +202,8 @@
       "title": "Percentage of public schools with a guidance office",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_10",
@@ -196,7 +212,8 @@
       "title": "Percentage of public schools with a health clinic",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_11",
@@ -205,7 +222,8 @@
       "title": "Percentage of public schools with ideal classroom to student ratio",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_12",
@@ -214,7 +232,8 @@
       "title": "Percentage of public schools with electricity",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_13",
@@ -223,7 +242,8 @@
       "title": "Percentage of public schools with libraries",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_14",
@@ -232,7 +252,8 @@
       "title": "Percentage of public schools with functional libraries",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_15",
@@ -241,7 +262,8 @@
       "title": "Percentage of public schools with faculty rooms",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_16",
@@ -250,7 +272,8 @@
       "title": "Percentage of schools with decreased out-of-school rate",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_17",
@@ -259,7 +282,8 @@
       "title": "Percentage of five-year old learners in school - Net Intake Rate",
       "scope": "school",
       "applicabilityNotes": "Kindergarten",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_18",
@@ -268,7 +292,8 @@
       "title": "Percentage of schools with increased retention rate",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_19",
@@ -277,7 +302,8 @@
       "title": "Percentage of schools with decreased school leaver rate",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_20",
@@ -292,7 +318,8 @@
         "Elementary (G3 to G4)",
         "Elementary (G6 to G7)",
         "Junior High School (G10 to G11)"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_21",
@@ -301,7 +328,8 @@
       "title": "Percentage of learners in situation of disadvantage (disparity) transitioned to the next key stage",
       "scope": "school",
       "applicabilityNotes": "All school levels; disaggregate applicable learner groups",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_22",
@@ -310,7 +338,8 @@
       "title": "Percentage of learners Gender Parity Index in Completion Rate",
       "scope": "school",
       "applicabilityNotes": "Grade 6 completion component applies to K–6",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_23",
@@ -319,7 +348,8 @@
       "title": "Percentage of learners in situation of disadvantage continue to participate in education",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_24",
@@ -333,7 +363,8 @@
         "Functional Literacy",
         "Numeracy",
         "21st Century Skills"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_25",
@@ -342,7 +373,8 @@
       "title": "Percentage of affected and displaced learners retained",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_26",
@@ -351,7 +383,8 @@
       "title": "Percentage of evaluated learners that are happy and satisfied with basic experience in accordance with the provision of RBE (Rights Based Education)",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_27",
@@ -360,7 +393,8 @@
       "title": "Percentage of learners with 100% knowledge to their rights TO and IN education in accordance with the provision of RBE (Rights Based Education)",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_28",
@@ -369,7 +403,8 @@
       "title": "Percentage of schools compliant to RBE (Rights Based Education) in the learning environment",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_29",
@@ -378,7 +413,8 @@
       "title": "Percentage of schools with very satisfactory Learners Satisfaction Rating on RBE (Rights Based Education)",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_30",
@@ -387,7 +423,8 @@
       "title": "Percentage of RO Personnel who have at least 80% knowledge on child rights and RBE",
       "scope": "regional",
       "applicabilityNotes": "Regional Office personnel; not a school performance measure",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_31",
@@ -396,7 +433,8 @@
       "title": "Percentage of SDO Personnel who have at least 80% knowledge on child rights and RBE",
       "scope": "division",
       "applicabilityNotes": "SDO personnel; not a school performance measure",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_32",
@@ -405,7 +443,8 @@
       "title": "Percentage of learners equipped with capacities on what to do before, during and after a disaster/emergency",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_33",
@@ -414,7 +453,8 @@
       "title": "Percentage of learners who are in safe school",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_34",
@@ -423,7 +463,8 @@
       "title": "Percentage of learners who has improved health statistics (BMI)",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_35",
@@ -432,7 +473,8 @@
       "title": "Percentage of learners who has improved physical fitness level",
       "scope": "school",
       "applicabilityNotes": "All school levels",
-      "sourceSheet": "Stock Taking- outcome 2"
+      "sourceSheet": "Stock Taking- outcome 2",
+      "sourceRow": 6
     },
     {
       "id": "stock_o2_36",
@@ -449,7 +491,8 @@
         "Seat",
         "Science and Mathematics Equipment",
         "ICT Package/E-Classroom"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_1",
@@ -458,7 +501,8 @@
       "title": "Percentage of Schools Division Offices confered with level 3 PRIME-HRM accreditation",
       "scope": "division",
       "applicabilityNotes": "SDO-level; not a school performance measure",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_2",
@@ -467,7 +511,8 @@
       "title": "Number of SDOs provided with innovation funds",
       "scope": "division",
       "applicabilityNotes": "SDO-level; not a school performance measure",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_3",
@@ -476,7 +521,8 @@
       "title": "Number of public schools provided with school grants (innovation funds for schools)",
       "scope": "school",
       "applicabilityNotes": "School-level",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_4",
@@ -485,7 +531,8 @@
       "title": "Percentage of schools provided with research funds",
       "scope": "school",
       "applicabilityNotes": "School-level",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_5",
@@ -494,7 +541,8 @@
       "title": "Percentage of schools with improved SBM level of practice",
       "scope": "school",
       "applicabilityNotes": "School-level",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_6",
@@ -503,7 +551,8 @@
       "title": "Percentage of schools attained very satisfactory or higher rating in the OPCRF",
       "scope": "school",
       "applicabilityNotes": "School-level",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_7",
@@ -512,7 +561,8 @@
       "title": "Percentage of schools who have very satisfactory or satisfactory rating in the Client Satisfcation Survey from internal and external stakeholders",
       "scope": "school",
       "applicabilityNotes": "School-level",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_8",
@@ -525,7 +575,8 @@
       "components": [
         "SDOs",
         "Functional Divisions"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_9",
@@ -538,7 +589,8 @@
       "components": [
         "Local Partners (at least 50%)",
         "International Partners (at least 30%)"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_10",
@@ -547,7 +599,8 @@
       "title": "Percentage of utilization rate in Special Education Fund provided by LGU",
       "scope": "school",
       "applicabilityNotes": "School/Local Government context; confirm school attribution and denominator",
-      "sourceSheet": "Stock taking- Outcome 3"
+      "sourceSheet": "Stock taking- Outcome 3",
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_11",
@@ -561,7 +614,8 @@
         "JDVP",
         "SHS Voucher",
         "ESC"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o3_12",
@@ -573,7 +627,8 @@
       "sourceSheet": "Stock taking- Outcome 3",
       "components": [
         "Teacher Subsidy (TSS)"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_1",
@@ -588,7 +643,8 @@
         "English",
         "Filipino",
         "Mathematics"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_2",
@@ -604,7 +660,8 @@
         "Filipino",
         "Science",
         "Mathematics"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_3",
@@ -620,7 +677,8 @@
         "Filipino",
         "Science",
         "Mathematics"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_4",
@@ -638,7 +696,8 @@
         "Humanities",
         "Social Studies",
         "Humanities"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_5",
@@ -653,7 +712,8 @@
         "English",
         "Filipino",
         "Mathematics"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_6",
@@ -669,7 +729,8 @@
         "Filipino",
         "Science",
         "Mathematics"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_7",
@@ -685,7 +746,8 @@
         "Filipino",
         "Science",
         "Mathematics"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_8",
@@ -703,7 +765,8 @@
         "Humanities",
         "Social Studies",
         "Humanities"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_9",
@@ -717,7 +780,8 @@
         "English",
         "Mathematics",
         "Science"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o4_10",
@@ -732,7 +796,8 @@
         "Employment",
         "Entrepreneurship",
         "Middle Level Skills Training"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o5_1",
@@ -744,7 +809,8 @@
       "sourceSheet": "Stock Taking Outcome 5",
       "components": [
         "Percentage of passers in the National Certification (NC) assessments"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_o5_2",
@@ -758,7 +824,8 @@
         "Percentage of passers in the Alternative Learning System Basic Literacy Program",
         "OUT-OF-SCHOOL CHILDREN - Completed Sessions - ALS (ages 13-16)",
         "OUT-OF-SCHOOL YOUTH - Completed Sessions - ALS (ages 17 and above)"
-      ]
+      ],
+      "sourceRow": 6
     },
     {
       "id": "stock_l_1",
@@ -767,7 +834,8 @@
       "title": "Percentage of Schools that are Implementing Units",
       "scope": "school",
       "applicabilityNotes": "Confirm whether school is an Implementing Unit",
-      "sourceSheet": "Stock Taking-Strategic Levers"
+      "sourceSheet": "Stock Taking-Strategic Levers",
+      "sourceRow": 6
     },
     {
       "id": "stock_l_2",
@@ -776,7 +844,8 @@
       "title": "Percentage share of SEF in the overall school budget",
       "scope": "school",
       "applicabilityNotes": "School budget context; requires comparable budget denominator",
-      "sourceSheet": "Stock Taking-Strategic Levers"
+      "sourceSheet": "Stock Taking-Strategic Levers",
+      "sourceRow": 6
     },
     {
       "id": "stock_l_3",
@@ -785,7 +854,8 @@
       "title": "Number of classrooms built through PPP",
       "scope": "school",
       "applicabilityNotes": "School-level; only where PPP applies",
-      "sourceSheet": "Stock Taking-Strategic Levers"
+      "sourceSheet": "Stock Taking-Strategic Levers",
+      "sourceRow": 6
     },
     {
       "id": "stock_l_4",
@@ -794,7 +864,8 @@
       "title": "Number of schools with solar panels (off-grid schools without electricity)",
       "scope": "conditional",
       "applicabilityNotes": "Elementary component exists; applies to off-grid schools without electricity",
-      "sourceSheet": "Stock Taking-Strategic Levers"
+      "sourceSheet": "Stock Taking-Strategic Levers",
+      "sourceRow": 6
     }
   ]
 }
