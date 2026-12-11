@@ -1,6 +1,7 @@
 import type { DataValue, SchoolSIP } from "./sip";
 import { validateFundingAllocation } from "./finance";
 import { findIndicator } from "./indicatorCatalog";
+import { findStockTakingIndicator } from "./qbedpStocktaking";
 
 export interface ValidationIssue {
   severity: "error" | "warning";
@@ -32,6 +33,16 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
       out.push(...validateDataValue(target.baseline, `targets.${id}.baseline`));
       target.targets.forEach((v, i) => out.push(...validateDataValue(v, `targets.${id}.targets.${i}`)));
     }
+  }
+  const stockReviewIds = new Set<string>();
+  for (const [i, review] of (sip.stockTakingReviews ?? []).entries()) {
+    if (stockReviewIds.has(review.id)) out.push({ severity: "error", path: `stockTakingReviews.${i}.id`, message: "Duplicate stock-taking decision IDs are not allowed." });
+    stockReviewIds.add(review.id);
+    const indicator = findStockTakingIndicator(review.indicatorId);
+    if (!indicator) out.push({ severity: "error", path: `stockTakingReviews.${i}.indicatorId`, message: "Stock-taking decision references an indicator outside the source workbook." });
+    else if (indicator.scope === "division" || indicator.scope === "regional") out.push({ severity: "error", path: `stockTakingReviews.${i}.indicatorId`, message: "Division and Regional Office indicators cannot be entered as school-level stock-taking decisions." });
+    if (!review.reason.trim()) out.push({ severity: "error", path: `stockTakingReviews.${i}.reason`, message: "Each Stop / Continue / Modify decision requires a reason or justification." });
+    if (!["stop", "continue", "modify"].includes(review.action)) out.push({ severity: "error", path: `stockTakingReviews.${i}.action`, message: "Stock-taking action must be Stop, Continue, or Modify." });
   }
   const ppaIds = new Set(sip.planningPPAs.map(p => p.id));
   const challengeIds = new Set(sip.challenges.map(challenge => challenge.id));
