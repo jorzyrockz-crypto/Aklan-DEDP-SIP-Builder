@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { findIndicator } from "../../domain/indicatorCatalog";
 import { isMissing } from "../../domain/validation";
+import { getIndicators } from "../../domain/indicatorCatalog";
 import type { DataSource, DataStatus, DataValue, SchoolSIP, TargetRecord } from "../../domain/sip";
 
 const statusOptions: DataStatus[] = ["missing", "unverified", "verified", "estimated"];
@@ -31,10 +32,10 @@ function DataValueEditor({ label, value, onChange }: { label: string; value: Dat
 }
 export function TargetsWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: (next: SchoolSIP) => void }) {
   const [query,setQuery] = useState("");
-  const years = [0,1,2].map(offset => sip.school.planningStartYear + offset);
+  const years = Array.from({ length: Math.max(1, sip.school.planningEndYear - sip.school.planningStartYear + 1) }, (_, offset) => sip.school.planningStartYear + offset);
   const records = Object.values(sip.targets).filter(t => t.source !== "NA");
   const metrics = useMemo(() => {
-    const values = records.flatMap(r => [r.baseline,...r.targets]);
+    const values = records.flatMap(r => [r.baseline, ...years.map((_, index) => r.targets[index] ?? { value: null, status: "missing" as const, source: "none" as const })]);
     return { complete: values.filter(v => !isMissing(v) && v.status === "verified").length,
       missing: values.filter(isMissing).length, flagged: values.filter(v => !isMissing(v) && v.status !== "verified").length, total: values.length };
   }, [records]);
@@ -66,8 +67,8 @@ export function TargetsWorkspace({ sip, onChange }: { sip: SchoolSIP; onChange: 
         {record.source === "NA" ? <label className="na-reason">Reason for not applicable<input value={record.naReason ?? ""} onChange={e=>updateRecord({...record,naReason:e.target.value})} placeholder="Explain why this indicator does not apply"/></label> :
           <div className="target-value-grid">
             <DataValueEditor label="Baseline" value={record.baseline} onChange={v=>updateRecord({...record,baseline:v})}/>
-            {record.targets.map((value,index)=><DataValueEditor key={years[index]} label={String(years[index])+" target"} value={value} onChange={v=>{
-              const next=[...record.targets] as TargetRecord["targets"];next[index]=v;updateRecord({...record,targets:next});
+            {years.map((year,index)=><DataValueEditor key={year} label={String(year)+" target"} value={record.targets[index] ?? { value: null, status: "missing", source: "none" }} onChange={v=>{
+              const next=years.map((_,i)=>record.targets[i] ?? { value: null, status: "missing" as const, source: "none" as const });next[index]=v;updateRecord({...record,targets:next});
             }}/>)}
           </div>}
         <label className="target-remarks">Remarks<input value={record.remarks} onChange={e=>updateRecord({...record,remarks:e.target.value})} placeholder="Clarification, assumptions, or notes"/></label>
