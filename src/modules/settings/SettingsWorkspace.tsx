@@ -1,0 +1,81 @@
+import { useRef, useState } from "react";
+import { createLocalBackup, restoreLocalBackup } from "../../data/backup";
+import { parseBackupText, type BackupInspection } from "../../domain/backup";
+
+export function SettingsWorkspace() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [inspection, setInspection] = useState<BackupInspection | null>(null);
+  const [mode, setMode] = useState<"skip-existing" | "replace-existing">("skip-existing");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function downloadBackup() {
+    setBusy(true); setMessage("");
+    try {
+      const backup = await createLocalBackup();
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `aklan-dedp-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      setMessage(`Backup created with ${backup.schools.length} school record(s).`);
+    } catch {
+      setMessage("Backup could not be created. Your local data has not been changed.");
+    } finally { setBusy(false); }
+  }
+
+  async function inspectFile(file?: File) {
+    setMessage(""); setInspection(null);
+    if (!file) return;
+    try { setInspection(parseBackupText(await file.text())); }
+    catch { setInspection({ backup: null, errors: ["The selected file could not be read."], warnings: [] }); }
+  }
+
+  async function restore() {
+    if (!inspection?.backup || inspection.errors.length) return;
+    setBusy(true); setMessage("");
+    try {
+      const result = await restoreLocalBackup(inspection.backup, mode);
+      setMessage(`Restore complete: ${result.imported} added, ${result.replaced} replaced, ${result.skipped} skipped.`);
+      setInspection(null);
+      if (inputRef.current) inputRef.current.value = "";
+    } catch {
+      setMessage("Restore failed. The database transaction was rolled back; existing records were not partially imported.");
+    } finally { setBusy(false); }
+  }
+
+  return <section className="panel">
+    <p className="eyebrow">LOCAL DATA & PORTABILITY</p>
+    <h2>Backup and restore</h2>
+    <p className="muted">Your SIP records are stored in this browser on this device. Export a backup regularly and keep a copy in a secure location. A backup is a JSON file and does not require an internet connection.</p>
+    <div className="settings-card">
+      <h3>Export local records</h3>
+      <p>Download all school SIP records currently saved in this browser.</p>
+      <button type="button" disabled={busy} onClick={() => void downloadBackup()}>{busy ? "Working…" : "Download backup (.json)"}</button>
+    </div>
+    <div className="settings-card">
+      <h3>Restore from backup</h3>
+      <p>Choose a backup file to inspect it before importing. Existing records are skipped by default.</p>
+      <input ref={inputRef} type="file" accept=".json,application/json" onChange={event => void inspectFile(event.target.files?.[0])}/>
+      {inspection && <>
+        {inspection.errors.map((error, index) => <p className="field-warning" key={index}>{error}</p>)}
+        {inspection.warnings.map((warning, index) => <p className="muted" key={index}>{warning}</p>)}
+        {inspection.backup && <div className="restore-preview">
+          <strong>{inspection.backup.schools.length} school record(s) found</strong>
+          <span>Exported: {new Date(inspection.backup.exportedAt).toLocaleString()}</span>
+          <label>When a school record already exists
+            <select value={mode} onChange={event => setMode(event.target.value as typeof mode)}>
+              <option value="skip-existing">Skip existing records (safer)</option>
+              <option value="replace-existing">Replace existing records</option>
+            </select>
+          </label>
+          <button type="button" disabled={busy || inspection.errors.length > 0} onClick={() => void restore()}>{busy ? "Restoring…" : "Restore inspected backup"}</button>
+        </div>}
+      </>}
+    </div>
+    {message && <p role="status" className="success-line">{message}</p>}
+    <p className="muted small">Restoring does not merge individual fields. Choose “replace” only when you intend the backup copy to replace the matching school record. Keep the original backup unchanged until you verify the restored data.</p>
+  </section>;
+}
