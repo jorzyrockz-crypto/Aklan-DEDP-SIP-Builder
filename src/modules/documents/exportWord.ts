@@ -1,5 +1,5 @@
 import {
-  AlignmentType, BorderStyle, Document, HeadingLevel, Packer, Paragraph, Table, TextRun,
+  AlignmentType, BorderStyle, Document, HeadingLevel, PageOrientation, Packer, Paragraph, Table, TextRun,
   TableCell, TableRow, WidthType
 } from "docx";
 import type { DocumentExportModel } from "../../domain/documentExport";
@@ -74,7 +74,7 @@ export function buildSipWordDocument(model: DocumentExportModel): Document {
   children.push(new Paragraph({ text: `Export generated: ${new Date(model.generatedAt).toLocaleString()}` }));
   for (const issue of model.issues) children.push(new Paragraph({ text: `${issue.severity.toUpperCase()}: ${issue.message}` }));
   children.push(new Paragraph({ text: "END OF DOCUMENT", alignment: AlignmentType.CENTER, spacing: { before: 300 } }));
-  return new Document({ sections: [{ properties: { page: { margin: { top: 720, right: 720, bottom: 720, left: 720 } } }, children }] });
+  return new Document({ sections: [{ properties: { page: { size: { orientation: PageOrientation.LANDSCAPE }, margin: { top: 600, right: 600, bottom: 600, left: 600 } } }, children }] });
 }
 export async function exportSipDocx(model: DocumentExportModel): Promise<Blob> {
   return Packer.toBlob(buildSipWordDocument(model));
