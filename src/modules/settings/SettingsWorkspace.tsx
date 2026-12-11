@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
 import { createLocalBackup, restoreLocalBackup } from "../../data/backup";
-import { parseBackupText, type BackupInspection } from "../../domain/backup";
+import { parseBackup, type BackupEnvelope } from "../../domain/backup";
+
+type Inspection = { backup: BackupEnvelope; warnings: string[] } | { errors: string[] };
 
 export function SettingsWorkspace() {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [inspection, setInspection] = useState<BackupInspection | null>(null);
+  const [inspection, setInspection] = useState<Inspection | null>(null);
   const [mode, setMode] = useState<"skip-existing" | "replace-existing">("skip-existing");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,16 +31,21 @@ export function SettingsWorkspace() {
   async function inspectFile(file?: File) {
     setMessage(""); setInspection(null);
     if (!file) return;
-    try { setInspection(parseBackupText(await file.text())); }
-    catch { setInspection({ backup: null, errors: ["The selected file could not be read."], warnings: [] }); }
+    try {
+      const result = parseBackup(await file.text());
+      setInspection(result.ok ? { backup: result.backup, warnings: result.warnings } : { errors: result.issues.map(issue => issue.message) });
+    } catch {
+      setInspection({ errors: ["The selected file could not be read."] });
+    }
   }
 
   async function restore() {
-    if (!inspection?.backup || inspection.errors.length) return;
+    if (!inspection || !("backup" in inspection)) return;
+    if (mode === "replace-existing" && !window.confirm("Replace matching school records with the selected backup? This cannot be undone from this screen.")) return;
     setBusy(true); setMessage("");
     try {
       const result = await restoreLocalBackup(inspection.backup, mode);
-      setMessage(`Restore complete: ${result.imported} added, ${result.replaced} replaced, ${result.skipped} skipped.`);
+      setMessage(`Restore complete: ${result.imported} added, ${result.replaced} replaced, ${result.skipped} skipped, ${result.conflicts} school/year conflicts skipped.`);
       setInspection(null);
       if (inputRef.current) inputRef.current.value = "";
     } catch {
@@ -49,7 +56,7 @@ export function SettingsWorkspace() {
   return <section className="panel">
     <p className="eyebrow">LOCAL DATA & PORTABILITY</p>
     <h2>Backup and restore</h2>
-    <p className="muted">Your SIP records are stored in this browser on this device. Export a backup regularly and keep a copy in a secure location. A backup is a JSON file and does not require an internet connection.</p>
+    <p className="muted">Your SIP records are stored in this browser on this device. Export a backup regularly and keep a copy in a secure location. A backup is a versioned JSON file and does not require an internet connection.</p>
     <div className="settings-card">
       <h3>Export local records</h3>
       <p>Download all school SIP records currently saved in this browser.</p>
@@ -59,23 +66,21 @@ export function SettingsWorkspace() {
       <h3>Restore from backup</h3>
       <p>Choose a backup file to inspect it before importing. Existing records are skipped by default.</p>
       <input ref={inputRef} type="file" accept=".json,application/json" onChange={event => void inspectFile(event.target.files?.[0])}/>
-      {inspection && <>
-        {inspection.errors.map((error, index) => <p className="field-warning" key={index}>{error}</p>)}
-        {inspection.warnings.map((warning, index) => <p className="muted" key={index}>{warning}</p>)}
-        {inspection.backup && <div className="restore-preview">
-          <strong>{inspection.backup.schools.length} school record(s) found</strong>
-          <span>Exported: {new Date(inspection.backup.exportedAt).toLocaleString()}</span>
-          <label>When a school record already exists
-            <select value={mode} onChange={event => setMode(event.target.value as typeof mode)}>
-              <option value="skip-existing">Skip existing records (safer)</option>
-              <option value="replace-existing">Replace existing records</option>
-            </select>
-          </label>
-          <button type="button" disabled={busy || inspection.errors.length > 0} onClick={() => void restore()}>{busy ? "Restoring…" : "Restore inspected backup"}</button>
-        </div>}
-      </>}
+      {inspection && "errors" in inspection && inspection.errors.map((error, index) => <p className="field-warning" key={index}>{error}</p>)}
+      {inspection && "warnings" in inspection && inspection.warnings.map((warning, index) => <p className="muted" key={index}>{warning}</p>)}
+      {inspection && "backup" in inspection && <div className="restore-preview">
+        <strong>{inspection.backup.schools.length} school record(s) found</strong>
+        <span>Exported: {inspection.backup.exportedAt ? new Date(inspection.backup.exportedAt).toLocaleString() : "Unknown"}</span>
+        <label>When a school record already exists
+          <select value={mode} onChange={event => setMode(event.target.value as typeof mode)}>
+            <option value="skip-existing">Skip existing records (safer)</option>
+            <option value="replace-existing">Replace existing records</option>
+          </select>
+        </label>
+        <button type="button" disabled={busy || inspection.backup.schools.length === 0} onClick={() => void restore()}>{busy ? "Restoring…" : "Restore inspected backup"}</button>
+      </div>}
     </div>
     {message && <p role="status" className="success-line">{message}</p>}
-    <p className="muted small">Restoring does not merge individual fields. Choose “replace” only when you intend the backup copy to replace the matching school record. Keep the original backup unchanged until you verify the restored data.</p>
+    <p className="muted small">Restore does not merge individual fields. A matching School ID and School Year is treated as a duplicate even if its internal record ID differs. Keep the original backup unchanged until you verify restored data.</p>
   </section>;
 }
