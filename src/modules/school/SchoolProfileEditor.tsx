@@ -39,8 +39,8 @@ export function SchoolProfileEditor({ sip, onChange }: { sip: SchoolSIP; onChang
       <label>District<input value={sip.school.district} onChange={e => updateProfile({district:e.target.value})}/></label>
       <label>School head<input value={sip.school.schoolHead} onChange={e => updateProfile({schoolHead:e.target.value})}/></label>
       <label>School level<select value={sip.school.schoolLevel} onChange={e => updateProfile({schoolLevel:e.target.value as SchoolSIP["school"]["schoolLevel"]})}><option value="K6">K–6</option><option value="K10">K–10</option><option value="K12">K–12</option><option value="SEC">Secondary</option></select></label>
-      <label>SIP planning start year<input type="number" min="2000" max="2100" value={sip.school.planningStartYear} onChange={e => updateProfile({planningStartYear:Number(e.target.value)})}/></label>
-      <label>SIP planning end year<input type="number" min={sip.school.planningStartYear} max="2100" value={sip.school.planningEndYear} onChange={e => updateProfile({planningEndYear:Math.max(sip.school.planningStartYear,Number(e.target.value))})}/></label>
+      <label>SIP planning start year<input type="number" min="2000" max="2100" value={sip.school.planningStartYear} onChange={e => updateProfile({planningStartYear:Math.min(2100,Math.max(2000,Number(e.target.value || sip.school.planningStartYear)))})}/></label>
+      <label>SIP planning end year<input type="number" min={sip.school.planningStartYear} max="2100" value={sip.school.planningEndYear} onChange={e => updateProfile({planningEndYear:Math.min(2100,Math.max(sip.school.planningStartYear,Number(e.target.value || sip.school.planningEndYear)))})}/></label>
     </div>
     <p className="muted small">Changing the planning period resizes annual target fields and the Financial Plan while preserving existing entries by year position. Newly added years start blank.</p>
     <p className="muted small">Directory entries remain marked for review because the source is SY 2024–2025. Selection does not certify that the details are current.</p>
