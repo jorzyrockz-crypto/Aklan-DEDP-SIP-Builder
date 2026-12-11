@@ -1,4 +1,5 @@
 import type { DataValue, SchoolSIP } from "./sip";
+import { validateFundingAllocation } from "./finance";
 
 export interface ValidationIssue {
   severity: "error" | "warning";
@@ -38,6 +39,12 @@ export function validateSchoolSIP(sip: SchoolSIP): ValidationIssue[] {
         if (amount !== null && (!Number.isSafeInteger(amount) || amount < 0)) out.push({ severity: "error", path: `financialPlan.lines.${i}.allocations.${field}`, message: "Funding amounts must be non-negative integer centavos or null." });
       }
     }
+  }
+  const lineIds = new Set(sip.financialPlan.lines.map(line => line.id));
+  for (const [i, activity] of sip.financialPlan.aipActivities.entries()) {
+    if (!ppaIds.has(activity.ppaId)) out.push({ severity: "error", path: `financialPlan.aipActivities.${i}.ppaId`, message: "AIP activity must link to an existing planning PPA." });
+    if (activity.financialPlanLineId && !lineIds.has(activity.financialPlanLineId)) out.push({ severity: "error", path: `financialPlan.aipActivities.${i}.financialPlanLineId`, message: "AIP activity references a missing financial plan line." });
+    activity.allocations.forEach((allocation, j) => validateFundingAllocation(allocation).forEach(message => out.push({ severity: "error", path: `financialPlan.aipActivities.${i}.allocations.${j}`, message })));
   }
   const ids = sip.financialPlan.aipActivities.map(a => a.id);
   if (new Set(ids).size !== ids.length) out.push({ severity: "error", path: "financialPlan.aipActivities", message: "Duplicate AIP activity IDs are not allowed." });
