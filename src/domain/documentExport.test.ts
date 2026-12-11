@@ -10,6 +10,7 @@ const sip: SchoolSIP = {
     schoolYear: "2026-2027", planningStartYear: 2026, planningEndYear: 2028
   },
   targets: {}, ppas: [], challenges: [{ id: "challenge-1", indicatorId: "QBEDP-1", title: "Low reading proficiency", keyMajorChallenge: "Persistent reading proficiency gap", immediateChallenge: "Limited guided reading sessions", baseline: { value: 10, status: "verified", source: "school-record", evidence: "Reading assessment" }, target: { value: 20, status: "unverified", source: "manual-entry" }, actual: { value: null, status: "missing", source: "none" }, gapAnalysis: "Baseline below target", challengeStatement: "Limited guided reading sessions", rootCauses: [{ id: "cause-1", statement: "Limited reading materials", evidence: "Inventory", category: "Learning resources" }], strategicDirections: ["Strengthen guided reading"], status: "draft" }],
+  stockTakingReviews: [{ id: "stock-1", indicatorId: "stock_o1_1", component: "", action: "continue", attributedPAPs: "Project SALIKSIK Guro", reason: "Retain the intervention after review." }],
   swotEntries: [{ id: "swot-1", category: "weakness", title: "Reading gap", description: "Reading proficiency remains below target.", evidence: "Reading assessment", indicatorId: "QBEDP-1", rootCause: "", strategicResponse: "", status: "validated", attributedInterventions: "Project Basa" }],
   organizationalSwotEntries: [{ id: "org-1", category: "opportunity", title: "Community reading partners", description: "Local volunteers are available.", evidence: "Consultation minutes", rootCause: "", strategicResponse: "", status: "draft", scope: "organizational" }],
   planningPPAs: [{
@@ -57,6 +58,11 @@ describe("document export mapping", () => {
     expect(model.financialRows[0].strategy).toBe("Strengthen foundational literacy");
     expect(model.financialRows[0].ppaCode).toBe("PPA-01");
     expect(model.aipRows[0].linkedPPA).toBe("PPA-01");
+  });
+
+  it("exports stock-taking decisions with their source indicator", () => {
+    const model = buildDocumentExportModel(sip);
+    expect(model.stockTakingRows[0]).toMatchObject({ indicatorId: "stock_o1_1", action: "continue", attributedPAPs: "Project SALIKSIK Guro", sourceSheet: "Stock Taking -Outcome 1", sourceRow: 6 });
   });
 
   it("exports workbook-aligned challenge fields and root-cause evidence", () => {
