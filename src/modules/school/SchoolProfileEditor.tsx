@@ -14,8 +14,7 @@ export function SchoolProfileEditor({ sip, onChange }: { sip: SchoolSIP; onChang
     const nextTargets = Object.fromEntries(Object.entries(sip.targets).map(([id, record]) => [
       id, { ...record, targets: Array.from({ length: targetCount }, (_, index) => record.targets[index] ?? { value: null, status: "missing" as const, source: "none" as const }) }
     ]));
-    onChange({ ...sip, school: nextSchool, targets: nextTargets,
-      financialPlan: { ...sip.financialPlan, periodStart: nextSchool.planningStartYear, periodEnd: nextSchool.planningEndYear } });
+    onChange({ ...sip, school: nextSchool, targets: nextTargets });
   }
   function chooseSchool(school: SchoolDirectoryEntry) {
     updateProfile({ name: school.name, schoolId: school.schoolId, district: school.district });
