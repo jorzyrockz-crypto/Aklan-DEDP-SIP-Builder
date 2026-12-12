@@ -4,7 +4,7 @@ import type { SchoolSIP } from "../../domain/sip";
 import { buildDocumentExportModel } from "../../domain/documentExport";
 import { patchMasterTemplate } from "./ooxmlTemplatePatcher";
 
-type MasterState = { fileName: string; bytes: ArrayBuffer } | null;
+type MasterState = { bytes: ArrayBuffer } | null;
 
 export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
   const [busy, setBusy] = useState<"word" | "excel" | "master" | null>(null);
@@ -24,7 +24,7 @@ export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
       // An empty patch validates the 13-sheet / 13-drawing structure without
       // touching Division reference data or any pre-populated template cells.
       const checked = patchMasterTemplate(bytes, {});
-      setMaster({ fileName: file.name, bytes });
+      setMaster({ bytes });
       setMasterMessage(`Verified: 13 worksheets and ${checked.drawingPartCount} DrawingML parts. No template cells were changed.`);
     } catch (error) {
       setMaster(null);
@@ -58,6 +58,8 @@ export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
       anchor.download = filename;
       anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      setMasterMessage(error instanceof Error ? error.message : "The export could not be prepared. Please try again.");
     } finally { setBusy(null); }
   }
 
