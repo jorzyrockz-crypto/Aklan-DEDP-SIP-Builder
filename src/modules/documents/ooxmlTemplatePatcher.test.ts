@@ -17,7 +17,7 @@ function fixture(): ArrayBuffer {
   files["xl/styles.xml"] = strToU8("<styleSheet/>");
   sheetNames.forEach((_, index) => {
     const cells = index === 0
-      ? '<c r="A1" s="4"/><c r="B1" s="5"><f>1+1</f><v>2</v></c>'
+      ? '<c r="A1" s="4"/><c r="B1" s="5"><f>1+1</f><v>2</v></c><c r="C1" s="6"><f/></c>'
       : '<c r="A1" s="4"/>';
     files[`xl/worksheets/sheet${index + 1}.xml`] = strToU8(`<worksheet><sheetData><row r="1">${cells}</row></sheetData></worksheet>`);
     files[`xl/drawings/drawing${index + 1}.xml`] = strToU8(`<xdr:wsDr id="${index + 1}"/>`);
@@ -53,6 +53,8 @@ describe("OOXML template patcher", () => {
   it("refuses to overwrite formula cells", () => {
     expect(() => patchMasterTemplate(fixture(), { Sheet2: { B1: "overwrite" } }))
       .toThrow("Refusing to overwrite formula cell Sheet2!B1.");
+    expect(() => patchMasterTemplate(fixture(), { Sheet2: { C1: "overwrite" } }))
+      .toThrow("Refusing to overwrite formula cell Sheet2!C1.");
   });
 
   it("refuses unknown or absent cells", () => {
