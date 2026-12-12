@@ -65,7 +65,7 @@ function replaceCellValue(xml: string, sheet: string, address: string, value: Te
   assertNoFormula(cellXml, sheet, address);
   const attrs = match[1];
   if (value === null || value === "") {
-    const clearedAttrs = attrs.replace(/\\s+t="[^"]*"/, "");
+    const clearedAttrs = attrs.replace(/\s+t="[^"]*"/, "");
     const replacement = `<c${clearedAttrs}/>`;
     return xml.replace(cellXml, replacement);
   }
