@@ -3,6 +3,7 @@ import type { ChangeEvent } from "react";
 import type { SchoolSIP } from "../../domain/sip";
 import { buildDocumentExportModel } from "../../domain/documentExport";
 import { patchMasterTemplate } from "./ooxmlTemplatePatcher";
+import { appendSchoolDataToMaster } from "./appendSchoolDataToMaster";
 
 type MasterState = { bytes: ArrayBuffer } | null;
 
@@ -47,10 +48,11 @@ export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
         filename = `${safeName(sip.school.name)}-SIP.xlsx`;
       } else {
         if (!master) throw new Error("Upload and verify the official master template first.");
-        const result = patchMasterTemplate(master.bytes, {});
+        const result = appendSchoolDataToMaster(master.bytes, model);
         const output = result.bytes.buffer.slice(result.bytes.byteOffset, result.bytes.byteOffset + result.bytes.byteLength) as ArrayBuffer;
         blob = new Blob([output], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-        filename = `${safeName(sip.school.name)}-DEDP-SIP-Master-Template.xlsx`;
+        filename = `${safeName(sip.school.name)}-DEDP-SIP-Master-with-School-Data.xlsx`;
+        setMasterMessage(`Appended ${result.appendedRows} school-data records in "${result.worksheetName}". All 13 original worksheets and ${result.preservedDrawingParts} drawing parts were retained.`);
       }
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
@@ -71,11 +73,11 @@ export function DocumentStudio({ sip }: { sip: SchoolSIP }) {
     </div>
     <div className="master-template-box">
       <h3>Official DEDP-SIP Excel master template</h3>
-      <p className="muted">Upload the Division-issued workbook. The app checks its worksheet order and DrawingML parts before allowing a preservation copy to be downloaded.</p>
+      <p className="muted">Upload the Division-issued workbook. The app checks its worksheet order and DrawingML parts then adds a separate school-data appendix without changing the original template worksheets.</p>
       <input ref={inputRef} type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={chooseMaster} aria-label="Upload official DEDP SIP master template" />
       {masterMessage && <p className={master ? "success-line small" : "issue-line small"} role="status">{masterMessage}</p>}
-      {master && <button className="secondary" disabled={busy !== null} onClick={() => void download("master")}>{busy === "master" ? "Preparing master…" : "Download verified master copy"}</button>}
-      <p className="muted small">Important: this preservation copy does not yet insert school SIP data. The master contains pre-filled Division reference content, so data-cell mapping is being kept separate until each destination is verified.</p>
+      {master && <button className="secondary" disabled={busy !== null} onClick={() => void download("master")}>{busy === "master" ? "Preparing master…" : "Download master + school data appendix"}</button>}
+      <p className="muted small">School-specific information is placed in a clearly labelled appendix worksheet. The 13 official worksheets, pre-filled Division references, formulas, and drawings are not used as unverified write targets. This appendix supplements the official workbook; it does not replace the Division required cell-by-cell forms.</p>
     </div>
     <div className="quality-summary"><strong>{model.missingOrFlaggedValues}</strong><span>values missing or needing verification</span></div>
     {model.issues.length > 0 && <ul className="issue-list">{model.issues.map((issue, i) => <li key={i} data-severity={issue.severity}>{issue.message}</li>)}</ul>}
