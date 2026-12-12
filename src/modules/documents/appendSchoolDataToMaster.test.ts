@@ -30,7 +30,7 @@ function model(): DocumentExportModel {
       vision: field, mission: field, coreValues: field, schoolIntroduction: field, access: field,
       equityInclusion: field, quality: field, resilienceWellbeing: field, governance: field,
       monitoringEvaluation: field, riskManagement: field, planningTeam: [], monitoringItems: [],
-      monitoringReviews: [], riskItems: [], crossSWOTItems: [{ details: { source: "school record" } }]
+      monitoringReviews: [], riskItems: [], crossSWOTItems: [{ id: "cross-1", quadrant: "SO", linkedEntryIds: ["linked-1"], strategy: "Build on strengths", evidence: "School record" }]
     } as DocumentExportModel["narrative"],
     issues: [], generatedAt: "2026-12-12T00:00:00.000Z", missingOrFlaggedValues: 0
   };
@@ -53,7 +53,7 @@ describe("appendSchoolDataToMaster", () => {
     expect(workbook).toContain('name="School SIP Data Appendix"');
     expect(appendix).toContain("Sample Elementary School");
     expect(appendix).toContain("School narrative");
-    expect(appendix).toContain('{"source":"school record"}');
+    expect(appendix).toContain('["linked-1"]');
     expect(appendix).not.toContain("[object Object]");
     expect(strFromU8(output["[Content_Types].xml"])).toContain('/xl/worksheets/sheet14.xml');
   });
