@@ -11,12 +11,6 @@ export interface TemplatePatchResult {
   drawingPartCount: number;
 }
 
-const XML_NS = {
-  main: "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
-  rel: "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
-  packageRel: "http://schemas.openxmlformats.org/package/2006/relationships",
-};
-
 function requiredFile(files: Record<string, Uint8Array>, path: string): string {
   const data = files[path];
   if (!data) throw new Error(`Template package is missing required part: ${path}`);
