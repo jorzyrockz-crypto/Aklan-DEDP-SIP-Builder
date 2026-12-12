@@ -7,7 +7,7 @@ import {
 describe("DEDP-SIP master template contract", () => {
   it("records the 13 source worksheets in their original order", () => {
     expect(DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames).toHaveLength(13);
-    expect(DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames[0]).toBe("Reminders");
+    expect(DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames[0]).toBe("Sheet2");
     expect(DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames.at(-1)).toBe("Financial Plan");
   });
 
@@ -22,7 +22,7 @@ describe("DEDP-SIP master template contract", () => {
 
   it("flags missing, renamed, or reordered worksheets", () => {
     const issues = inspectTemplateContract({
-      worksheetNames: ["Reminders", "Dashboard", "Financial Plan"],
+      worksheetNames: ["Sheet2", "Dashboard", "Financial Plan"],
       drawingPartCount: 13,
     });
     expect(issues.map((issue) => issue.code)).toContain("WORKSHEET_COUNT");
