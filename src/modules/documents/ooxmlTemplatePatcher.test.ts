@@ -6,7 +6,7 @@ import { patchMasterTemplate } from "./ooxmlTemplatePatcher";
 function fixture(): ArrayBuffer {
   const files: Record<string, Uint8Array> = {};
   const sheetNames = DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames;
-  const relationships = sheetNames.map((name, index) =>
+  const relationships = sheetNames.map((_, index) =>
     `<Relationship Id="rId${index + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${index + 1}.xml"/>`
   ).join("");
   const sheets = sheetNames.map((name, index) =>
