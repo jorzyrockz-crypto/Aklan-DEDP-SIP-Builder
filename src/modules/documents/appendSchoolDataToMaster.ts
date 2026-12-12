@@ -63,7 +63,7 @@ function buildRows(model: DocumentExportModel): AppendixRow[] {
     const id = r.code || `PPA ${i + 1}`;
     for (const [field, value] of Object.entries(r)) add("STRATEGIC INTERVENTIONS / PPA", id, field, typeof value === "number" ? value : String(value ?? ""));
   });
-  model.financialRows.forEach((r, i) => {
+  model.financialRows.forEach((r) => {
     const id = r.ppaCode + " — " + r.objective;
     add("FINANCIAL PLAN", id, "QBEDP outcome", r.outcome);
     add("FINANCIAL PLAN", id, "Indicator ID", r.indicatorId);
