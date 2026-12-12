@@ -50,7 +50,7 @@ function workbookSheetParts(files: Record<string, Uint8Array>): Map<string, stri
 }
 
 function assertNoFormula(cellXml: string, sheet: string, address: string): void {
-  if (/<f(?:\s|>)/.test(cellXml)) {
+  if (/<f(?:\s|\/?>)/.test(cellXml)) {
     throw new Error(`Refusing to overwrite formula cell ${sheet}!${address}.`);
   }
 }
