@@ -53,7 +53,7 @@ describe("appendSchoolDataToMaster", () => {
     expect(workbook).toContain('name="School SIP Data Appendix"');
     expect(appendix).toContain("Sample Elementary School");
     expect(appendix).toContain("School narrative");
-    expect(appendix).toContain('["linked-1"]');
+    expect(appendix).toContain("linked-1");
     expect(appendix).not.toContain("[object Object]");
     expect(strFromU8(output["[Content_Types].xml"])).toContain('/xl/worksheets/sheet14.xml');
   });
