@@ -29,6 +29,14 @@ function textCell(address: string, value: CellValue): string {
   if (typeof value === "number" && Number.isFinite(value)) return `<c r="${address}"><v>${value}</v></c>`;
   return `<c r="${address}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(String(value))}</t></is></c>`;
 }
+function displayValue(value: unknown): CellValue {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "string" || typeof value === "number") return value;
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  // Preserve nested structures as readable JSON rather than silently emitting
+  // the unhelpful JavaScript default string "[object Object]".
+  try { return JSON.stringify(value); } catch { return "[Unserializable value]"; }
+}
 function columnName(index: number): string {
   let n = index + 1, result = "";
   while (n > 0) { const rem = (n - 1) % 26; result = String.fromCharCode(65 + rem) + result; n = Math.floor((n - 1) / 26); }
@@ -49,11 +57,11 @@ function buildRows(model: DocumentExportModel): AppendixRow[] {
   }
   model.stockTakingRows.forEach((r, i) => {
     const id = r.indicatorId || `Stock-taking ${i + 1}`;
-    for (const [field, value] of Object.entries(r)) add("STOCK TAKING", id, field, typeof value === "number" ? value : String(value ?? ""));
+    for (const [field, value] of Object.entries(r)) add("STOCK TAKING", id, field, displayValue(value));
   });
   model.swotRows.forEach((r, i) => {
     const id = r.title || `SWOT entry ${i + 1}`;
-    for (const [field, value] of Object.entries(r)) add("SWOT ANALYSIS", id, field, String(value ?? ""));
+    for (const [field, value] of Object.entries(r)) add("SWOT ANALYSIS", id, field, displayValue(value));
   });
   model.challengeRows.forEach((r, i) => {
     const id = r.indicatorId || `Challenge ${i + 1}`;
