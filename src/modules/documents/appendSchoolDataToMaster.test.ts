@@ -23,7 +23,7 @@ function fixture(): ArrayBuffer {
 function model(): DocumentExportModel {
   const field = { text: "School narrative", evidence: "School records", status: "reviewed" as const };
   return {
-    school: { name: "Sample Elementary School", schoolId: "123456", schoolLevel: "elementary", district: "Balete", planningStartYear: 2026, planningEndYear: 2035 } as DocumentExportModel["school"],
+    school: { name: "Sample Elementary School", schoolId: "123456", schoolLevel: "elementary", district: "Balete", planningStartYear: 2026, planningEndYear: 2035 } as unknown as DocumentExportModel["school"],
     fiscalYears: [2026, 2027], swotRows: [], stockTakingRows: [], challengeRows: [], ppaRows: [],
     financialRows: [], aipRows: [], fundingRows: [],
     narrative: {
