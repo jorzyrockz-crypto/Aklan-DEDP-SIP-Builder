@@ -57,15 +57,17 @@ function assertNoFormula(cellXml: string, sheet: string, address: string): void 
 
 function replaceCellValue(xml: string, sheet: string, address: string, value: TemplateCellValue): string {
   const escaped = address.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`<c\\b([^>]*\\br="${escaped}"[^>]*)>([\\s\\S]*?)<\\/c>`);
+  // Support both populated cells and self-closing styled blank cells.
+  const pattern = new RegExp(`<c\\\\b([^>]*\\\\br="${escaped}"[^>]*?)(?:\\\\s*\\\\/\\\\s*>|>([\\\\s\\\\S]*?)<\\\\/c>)`);
   const match = xml.match(pattern);
   if (!match) throw new Error(`Cell ${sheet}!${address} does not exist in the master template; refusing to create an unstyled cell.`);
   const cellXml = match[0];
   assertNoFormula(cellXml, sheet, address);
   const attrs = match[1];
   if (value === null || value === "") {
-    const cleared = cellXml.replace(/\s+t="[^"]*"/, "").replace(/<v>[\s\S]*?<\/v>/, "").replace(/<is>[\s\S]*?<\/is>/, "");
-    return xml.replace(cellXml, cleared);
+    const clearedAttrs = attrs.replace(/\\s+t="[^"]*"/, "");
+    const replacement = `<c${clearedAttrs}/>`;
+    return xml.replace(cellXml, replacement);
   }
   let body: string;
   let typeAttr: string;
