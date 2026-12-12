@@ -58,7 +58,7 @@ function assertNoFormula(cellXml: string, sheet: string, address: string): void 
 function replaceCellValue(xml: string, sheet: string, address: string, value: TemplateCellValue): string {
   const escaped = address.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // Support both populated cells and self-closing styled blank cells.
-  const pattern = new RegExp(`<c\\\\b([^>]*\\\\br="${escaped}"[^>]*?)(?:\\\\s*\\\\/\\\\s*>|>([\\\\s\\\\S]*?)<\\\\/c>)`);
+  const pattern = new RegExp(`<c\\b([^>]*\\br="${escaped}"[^>]*?)(?:\\s*\\/\\s*>|>([\\s\\S]*?)<\\/c>)`);
   const match = xml.match(pattern);
   if (!match) throw new Error(`Cell ${sheet}!${address} does not exist in the master template; refusing to create an unstyled cell.`);
   const cellXml = match[0];
