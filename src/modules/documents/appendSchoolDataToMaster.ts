@@ -139,10 +139,10 @@ export function appendSchoolDataToMaster(master: ArrayBuffer, model: DocumentExp
   const sheetMatches = [...workbook.matchAll(/<sheet\b([^>]*)\/?\s*>/g)];
   const names = sheetMatches.map(m => attr(m[1], "name") ?? "");
   const drawings = Object.keys(files).filter(path => /^xl\/drawings\/drawing\d+\.xml$/.test(path)).length;
-  const issues = inspectTemplateContract({ worksheetNames: names, drawingPartCount: drawings });
-  if (issues.length) throw new Error(`Master template failed structural checks: ${issues.map(i => i.message).join(" ")}`);
   const worksheetName = "School SIP Data Appendix";
   if (names.includes(worksheetName)) throw new Error(`The workbook already contains "${worksheetName}". Start from the original Division master template to avoid duplicate appendices.`);
+  const issues = inspectTemplateContract({ worksheetNames: names, drawingPartCount: drawings });
+  if (issues.length) throw new Error(`Master template failed structural checks: ${issues.map(i => i.message).join(" ")}`);
   const relationshipIds = [...rels.matchAll(/\bId="rId(\d+)"/g)].map(m => Number(m[1]));
   const relId = `rId${Math.max(0, ...relationshipIds) + 1}`;
   const sheetIds = sheetMatches.map(m => Number(attr(m[1], "sheetId") ?? 0));
