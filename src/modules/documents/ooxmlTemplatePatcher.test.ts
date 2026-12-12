@@ -1,21 +1,49 @@
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { describe, expect, it } from "vitest";
+import { DEDP_SIP_TEMPLATE_CONTRACT } from "../../domain/excelTemplateContract";
 import { patchMasterTemplate } from "./ooxmlTemplatePatcher";
 
 function fixture(): ArrayBuffer {
-  const files: Record<string, Uint8Array> = {
-    "xl/workbook.xml": new TextEncoder().encode(`<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Reminders" sheetId="1" r:id="rId1"/></sheets></workbook>`),
-    "xl/_rels/workbook.xml.rels": new TextEncoder().encode(`<Relationships><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`),
-    "xl/worksheets/sheet1.xml": new TextEncoder().encode(`<worksheet><sheetData><row r="1"><c r="A1" s="4" t="s"><v>0</v></c><c r="B1"><f>1+1</f><v>2</v></c></row></sheetData></worksheet>`),
-    "xl/styles.xml": new TextEncoder().encode("<styleSheet/>"),
-  };
-  // This focused test replaces the contract's 13-sheet/drawing validation
-  // with the real workbook fixture in integration tests; here we assert the
-  // production preconditions fail closed on incomplete masters.
-  return new TextEncoder().encode(JSON.stringify(Object.keys(files))).buffer;
+  const files: Record<string, Uint8Array> = {};
+  const sheetNames = DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames;
+  const relationships = sheetNames.map((name, index) =>
+    `<Relationship Id="rId${index + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${index + 1}.xml"/>`
+  ).join("");
+  const sheets = sheetNames.map((name, index) =>
+    `<sheet name="${name}" sheetId="${index + 1}" r:id="rId${index + 1}"/>`
+  ).join("");
+  files["xl/workbook.xml"] = strToU8(`<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets}</sheets></workbook>`);
+  files["xl/_rels/workbook.xml.rels"] = strToU8(`<Relationships>${relationships}</Relationships>`);
+  files["xl/styles.xml"] = strToU8("<styleSheet/>");
+  sheetNames.forEach((_, index) => {
+    const cells = index === 0
+      ? '<c r="A1" s="4"/><c r="B1" s="5"><f>1+1</f><v>2</v></c>'
+      : '<c r="A1" s="4"/>';
+    files[`xl/worksheets/sheet${index + 1}.xml`] = strToU8(`<worksheet><sheetData><row r="1">${cells}</row></sheetData></worksheet>`);
+    files[`xl/drawings/drawing${index + 1}.xml`] = strToU8(`<xdr:wsDr id="${index + 1}"/>`);
+  });
+  const bytes = zipSync(files);
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
 }
 
 describe("OOXML template patcher", () => {
-  it("exports a patcher that rejects non-workbook input rather than fabricating output", () => {
-    expect(() => patchMasterTemplate(fixture(), { Reminders: { A1: "School name" } })).toThrow();
+  it("writes into self-closing blank cells while retaining their style and drawings", () => {
+    const result = patchMasterTemplate(fixture(), { Sheet2: { A1: "Oquendo Elementary School" } });
+    const output = unzipSync(result.bytes);
+    const sheet = strFromU8(output["xl/worksheets/sheet1.xml"]);
+    expect(sheet).toContain('<c r="A1" s="4" t="inlineStr"><is><t xml:space="preserve">Oquendo Elementary School</t></is></c>');
+    expect(strFromU8(output["xl/drawings/drawing13.xml"])).toBe('<xdr:wsDr id="13"/>');
+    expect(result.changedCells).toBe(1);
+    expect(result.drawingPartCount).toBe(13);
+  });
+
+  it("refuses to overwrite formula cells", () => {
+    expect(() => patchMasterTemplate(fixture(), { Sheet2: { B1: "overwrite" } }))
+      .toThrow("Refusing to overwrite formula cell Sheet2!B1.");
+  });
+
+  it("refuses unknown or absent cells", () => {
+    expect(() => patchMasterTemplate(fixture(), { Unknown: { A1: "x" } })).toThrow("Unknown template worksheet");
+    expect(() => patchMasterTemplate(fixture(), { Sheet2: { Z99: "x" } })).toThrow("does not exist in the master template");
   });
 });
