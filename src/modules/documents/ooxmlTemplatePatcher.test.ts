@@ -37,6 +37,19 @@ describe("OOXML template patcher", () => {
     expect(result.drawingPartCount).toBe(13);
   });
 
+  it("clears an existing value without removing its cell style", () => {
+    const source = fixture();
+    const files = unzipSync(new Uint8Array(source));
+    files["xl/worksheets/sheet1.xml"] = strToU8('<worksheet><sheetData><row r="1"><c r="A1" s="4" t="inlineStr"><is><t>old value</t></is></c><c r="B1" s="5"><f>1+1</f><v>2</v></c></row></sheetData></worksheet>');
+    const prepared = zipSync(files);
+    const input = prepared.buffer.slice(prepared.byteOffset, prepared.byteOffset + prepared.byteLength);
+    const result = patchMasterTemplate(input, { Sheet2: { A1: null } });
+    const output = unzipSync(result.bytes);
+    const sheet = strFromU8(output["xl/worksheets/sheet1.xml"]);
+    expect(sheet).toContain('<c r="A1" s="4"/>');
+    expect(sheet).not.toContain("old value");
+  });
+
   it("refuses to overwrite formula cells", () => {
     expect(() => patchMasterTemplate(fixture(), { Sheet2: { B1: "overwrite" } }))
       .toThrow("Refusing to overwrite formula cell Sheet2!B1.");
