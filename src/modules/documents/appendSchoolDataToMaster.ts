@@ -24,6 +24,36 @@ function required(files: Record<string, Uint8Array>, path: string): string {
 function attr(xml: string, name: string): string | undefined {
   return xml.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 }
+function decodeXml(value: string): string {
+  return value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+}
+function normalizePackagePath(path: string): string {
+  const parts: string[] = [];
+  for (const part of path.replace(/\\/g, "/").split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") parts.pop();
+    else parts.push(part);
+  }
+  return parts.join("/");
+}
+function resolveOriginalWorksheetParts(workbook: string, rels: string): Map<string, string> {
+  const targets = new Map<string, string>();
+  for (const match of rels.matchAll(/<Relationship\\b([^>]*)\\/?\\s*>/g)) {
+    const attrs = Object.fromEntries([...match[1].matchAll(/([\\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
+    if (attrs.Id && attrs.Target && attrs.Type?.endsWith("/worksheet")) {
+      const target = attrs.Target.startsWith("/") ? attrs.Target.slice(1) : `xl/${attrs.Target}`;
+      targets.set(attrs.Id, normalizePackagePath(target));
+    }
+  }
+  const result = new Map<string, string>();
+  for (const match of workbook.matchAll(/<sheet\\b([^>]*)\\/?\\s*>/g)) {
+    const attrs = Object.fromEntries([...match[1].matchAll(/([\\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
+    const name = attrs.name;
+    const part = attrs["r:id"] ? targets.get(attrs["r:id"]) : undefined;
+    if (name && part) result.set(name, part);
+  }
+  return result;
+}
 function textCell(address: string, value: CellValue): string {
   if (value === null || value === "") return `<c r="${address}"/>`;
   if (typeof value === "number" && Number.isFinite(value)) return `<c r="${address}"><v>${value}</v></c>`;
@@ -146,6 +176,9 @@ export function appendSchoolDataToMaster(master: ArrayBuffer, model: DocumentExp
   const contentTypes = required(files, "[Content_Types].xml");
   const sheetMatches = [...workbook.matchAll(/<sheet\b([^>]*)\/?\s*>/g)];
   const names = sheetMatches.map(m => attr(m[1], "name") ?? "");
+  const originalWorksheetParts = resolveOriginalWorksheetParts(workbook, rels);
+  if (names.some(name => !originalWorksheetParts.has(name))) throw new Error("A source worksheet has no valid workbook relationship.");
+  for (const part of originalWorksheetParts.values()) required(files, part);
   const drawings = Object.keys(files).filter(path => /^xl\/drawings\/drawing\d+\.xml$/.test(path)).length;
   const worksheetName = "School SIP Data Appendix";
   if (names.includes(worksheetName)) throw new Error(`The workbook already contains "${worksheetName}". Start from the original Division master template to avoid duplicate appendices.`);
@@ -167,11 +200,8 @@ export function appendSchoolDataToMaster(master: ArrayBuffer, model: DocumentExp
   files["[Content_Types].xml"] = strToU8(contentTypes.replace("</Types>", `<Override PartName="/${sheetPath}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`));
   const rows = buildRows(model);
   files[sheetPath] = strToU8(worksheetXml(rows));
-  // Assert all original template worksheet parts and drawings remain present.
-  for (let i = 1; i <= DEDP_SIP_TEMPLATE_CONTRACT.worksheetNames.length; i++) {
-    const originalPart = `xl/worksheets/sheet${i}.xml`;
-    required(files, originalPart);
-  }
+  // Assert all relationship-resolved original worksheet parts and drawings remain present.
+  for (const originalPart of originalWorksheetParts.values()) required(files, originalPart);
   for (let i = 1; i <= DEDP_SIP_TEMPLATE_CONTRACT.requiredDrawingParts; i++) required(files, `xl/drawings/drawing${i}.xml`);
   return { bytes: zipSync(files, { level: 6 }), worksheetName, worksheetCount: names.length + 1, appendedRows: rows.length, preservedDrawingParts: drawings };
 }
