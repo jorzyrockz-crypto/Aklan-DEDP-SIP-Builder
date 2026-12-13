@@ -40,7 +40,7 @@ function resolveOriginalWorksheetParts(workbook: string, rels: string): Map<stri
   const targets = new Map<string, string>();
   for (const match of rels.matchAll(/<Relationship\s+([^>]+)>/g)) {
     const attrs = Object.fromEntries([...match[1].matchAll(/([\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
-    if (attrs.Id && attrs.Target && attrs.Type?.endsWith("/worksheet")) {
+    if (attrs.Id && attrs.Target && attrs.TargetMode !== "External") {
       const target = attrs.Target.startsWith("/") ? attrs.Target.slice(1) : `xl/${attrs.Target}`;
       targets.set(attrs.Id, normalizePackagePath(target));
     }
