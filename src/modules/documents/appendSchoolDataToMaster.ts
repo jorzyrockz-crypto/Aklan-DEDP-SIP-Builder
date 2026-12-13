@@ -22,7 +22,7 @@ function required(files: Record<string, Uint8Array>, path: string): string {
   return strFromU8(bytes);
 }
 function attr(xml: string, name: string): string | undefined {
-  return xml.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+  return xml.match(new RegExp(`\b${name}="([^"]*)"`))?.[1];
 }
 function decodeXml(value: string): string {
   return value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
@@ -38,16 +38,16 @@ function normalizePackagePath(path: string): string {
 }
 function resolveOriginalWorksheetParts(workbook: string, rels: string): Map<string, string> {
   const targets = new Map<string, string>();
-  for (const match of rels.matchAll(/<Relationship\\b([^>]*)\\/?\\s*>/g)) {
-    const attrs = Object.fromEntries([...match[1].matchAll(/([\\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
+  for (const match of rels.matchAll(/<Relationship\b([^>]*)\\/?\\s*>/g)) {
+    const attrs = Object.fromEntries([...match[1].matchAll(/([\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
     if (attrs.Id && attrs.Target && attrs.Type?.endsWith("/worksheet")) {
       const target = attrs.Target.startsWith("/") ? attrs.Target.slice(1) : `xl/${attrs.Target}`;
       targets.set(attrs.Id, normalizePackagePath(target));
     }
   }
   const result = new Map<string, string>();
-  for (const match of workbook.matchAll(/<sheet\\b([^>]*)\\/?\\s*>/g)) {
-    const attrs = Object.fromEntries([...match[1].matchAll(/([\\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
+  for (const match of workbook.matchAll(/<sheet\b([^>]*)\\/?\\s*>/g)) {
+    const attrs = Object.fromEntries([...match[1].matchAll(/([\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
     const name = attrs.name;
     const part = attrs["r:id"] ? targets.get(attrs["r:id"]) : undefined;
     if (name && part) result.set(name, part);
