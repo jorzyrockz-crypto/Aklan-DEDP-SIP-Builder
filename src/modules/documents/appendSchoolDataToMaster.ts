@@ -38,7 +38,7 @@ function normalizePackagePath(path: string): string {
 }
 function resolveOriginalWorksheetParts(workbook: string, rels: string): Map<string, string> {
   const targets = new Map<string, string>();
-  for (const match of rels.matchAll(/<Relationship\b([^>]*)\/?\s*>/g)) {
+  for (const match of rels.matchAll(/<Relationship\s+([^>]+)>/g)) {
     const attrs = Object.fromEntries([...match[1].matchAll(/([\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
     if (attrs.Id && attrs.Target && attrs.Type?.endsWith("/worksheet")) {
       const target = attrs.Target.startsWith("/") ? attrs.Target.slice(1) : `xl/${attrs.Target}`;
@@ -46,7 +46,7 @@ function resolveOriginalWorksheetParts(workbook: string, rels: string): Map<stri
     }
   }
   const result = new Map<string, string>();
-  for (const match of workbook.matchAll(/<sheet\b([^>]*)\/?\s*>/g)) {
+  for (const match of workbook.matchAll(/<sheet\s+([^>]+)>/g)) {
     const attrs = Object.fromEntries([...match[1].matchAll(/([\w:]+)="([^"]*)"/g)].map(m => [m[1], decodeXml(m[2])]));
     const name = attrs.name;
     const part = attrs["r:id"] ? targets.get(attrs["r:id"]) : undefined;
@@ -174,7 +174,7 @@ export function appendSchoolDataToMaster(master: ArrayBuffer, model: DocumentExp
   const workbook = required(files, "xl/workbook.xml");
   const rels = required(files, "xl/_rels/workbook.xml.rels");
   const contentTypes = required(files, "[Content_Types].xml");
-  const sheetMatches = [...workbook.matchAll(/<sheet\b([^>]*)\/?\s*>/g)];
+  const sheetMatches = [...workbook.matchAll(/<sheet\s+([^>]+)>/g)];
   const names = sheetMatches.map(m => attr(m[1], "name") ?? "");
   const originalWorksheetParts = resolveOriginalWorksheetParts(workbook, rels);
   if (names.some(name => !originalWorksheetParts.has(name))) throw new Error("A source worksheet has no valid workbook relationship.");
