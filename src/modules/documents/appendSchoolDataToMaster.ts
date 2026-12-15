@@ -81,8 +81,8 @@ function buildRows(model: DocumentExportModel): AppendixRow[] {
   add("SCHOOL PROFILE", model.school.name, "District", model.school.district);
   add("SCHOOL PROFILE", model.school.name, "Planning period", `${model.school.planningStartYear}–${model.school.planningEndYear}`);
   for (const [key, value] of Object.entries(model.school)) {
-    if (!["name", "schoolId", "schoolLevel", "district", "planningStartYear", "planningEndYear"].includes(key) && (typeof value === "string" || typeof value === "number")) {
-      add("SCHOOL PROFILE", model.school.name, key, value);
+    if (!["name", "schoolId", "schoolLevel", "district", "planningStartYear", "planningEndYear"].includes(key)  ) {
+      add("SCHOOL PROFILE", model.school.name, key, displayValue(value));
     }
   }
   model.stockTakingRows.forEach((r, i) => {
@@ -99,7 +99,7 @@ function buildRows(model: DocumentExportModel): AppendixRow[] {
   });
   model.ppaRows.forEach((r, i) => {
     const id = r.code || `PPA ${i + 1}`;
-    for (const [field, value] of Object.entries(r)) add("STRATEGIC INTERVENTIONS / PPA", id, field, typeof value === "number" ? value : String(value ?? ""));
+    for (const [field, value] of Object.entries(r)) add("STRATEGIC INTERVENTIONS / PPA", id, field, displayValue(value));
   });
   model.financialRows.forEach((r) => {
     const id = r.ppaCode + " — " + r.objective;
@@ -142,11 +142,11 @@ function buildRows(model: DocumentExportModel): AppendixRow[] {
     add("SIP NARRATIVE", name, "Evidence", field.evidence);
     add("SIP NARRATIVE", name, "Review status", field.status);
   });
-  narrative.planningTeam.forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("PLANNING TEAM", String(i + 1), field, String(value ?? ""))));
+  narrative.planningTeam.forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("PLANNING TEAM", String(i + 1), field, displayValue(value))));
   narrative.monitoringItems.forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("SMEA MONITORING", String(i + 1), field, String(value ?? ""))));
   (narrative.monitoringReviews ?? []).forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("SMEA REVIEW LOG", String(i + 1), field, String(value ?? ""))));
   narrative.riskItems.forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("RISK MANAGEMENT", String(i + 1), field, String(value ?? ""))));
-  narrative.crossSWOTItems.forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("CROSS-SWOT", String(i + 1), field, Array.isArray(value) ? value.join(", ") : String(value ?? ""))));
+  narrative.crossSWOTItems.forEach((item, i) => Object.entries(item).forEach(([field, value]) => add("CROSS-SWOT", String(i + 1), field, displayValue(value))));
   model.issues.forEach((issue, i) => add("EXPORT VALIDATION", String(i + 1), issue.severity, issue.message));
   add("EXPORT VALIDATION", "Summary", "Missing or flagged values", model.missingOrFlaggedValues);
   add("EXPORT VALIDATION", "Summary", "Generated at", model.generatedAt);
