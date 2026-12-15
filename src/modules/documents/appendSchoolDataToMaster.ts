@@ -22,7 +22,7 @@ function required(files: Record<string, Uint8Array>, path: string): string {
   return strFromU8(bytes);
 }
 function attr(xml: string, name: string): string | undefined {
-  return xml.match(new RegExp(`\b${name}="([^"]*)"`))?.[1];
+  return xml.match(new RegExp(`\\b${name}="([^"]*)"` ))?.[1];
 }
 function decodeXml(value: string): string {
   return value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
